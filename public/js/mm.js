@@ -336,6 +336,47 @@
             update();
         });
 
+        /* ---------- Phone swipe rails for long card lists ----------
+           On phones these lists scroll sideways instead of stacking into
+           very long pages. Desktop is untouched (the CSS lives in a
+           max-width: 767px block). Add a selector here to rail a list. */
+        var PHONE_RAILS = [
+            '#torahGrid', '#calendarGrid', '#give .donation-grid',
+            '.events-grid', '.ministry-prayers-grid', '.programs-grid', '.tuition-grid',
+            '.category-grid', '.stories-grid', '#coursesGrid', '.materials-grid',
+            '.campaigns-grid', '.testimonies-grid', '#conflictList', '.feed-grid', '.prayer-grid',
+            '.work-grid', '.crises-grid', '.respond-grid', '.services-grid', '.operations-grid',
+            '.publications-grid', '.testimonials-grid', '#toursGrid', '.sites-grid', '.pathways-grid', '.teachings-grid'
+        ];
+        var NARROW_RAILS = ['#calendarGrid', '#give .donation-grid'];
+        var railList = document.querySelectorAll(PHONE_RAILS.join(','));
+        Array.prototype.forEach.call(railList, function (rail) {
+            if (rail.classList.contains('mm-xrail')) return;
+            rail.classList.add('mm-xrail');
+            if (NARROW_RAILS.some(function (s) { return rail.matches(s); })) rail.classList.add('mm-xrail--narrow');
+            var bar = document.createElement('div');
+            bar.className = 'mm-xbar';
+            bar.setAttribute('aria-hidden', 'true');
+            bar.innerHTML = '<i></i>';
+            rail.parentNode.insertBefore(bar, rail.nextSibling);
+            var thumb = bar.firstChild, raf = 0;
+            function paint() {
+                raf = 0;
+                var max = rail.scrollWidth - rail.clientWidth;
+                if (max < 6) { bar.hidden = true; return; }
+                bar.hidden = false;
+                var share = rail.clientWidth / rail.scrollWidth;
+                thumb.style.width = Math.max(14, share * 100) + '%';
+                thumb.style.transform = 'translateX(' + ((rail.scrollLeft / max) * (1 / share - 1) * 100) + '%)';
+            }
+            function soon() { if (!raf) raf = requestAnimationFrame(paint); }
+            rail.addEventListener('scroll', soon, { passive: true });
+            window.addEventListener('resize', soon);
+            if (window.MutationObserver) new MutationObserver(function () { rail.scrollLeft = 0; soon(); }).observe(rail, { childList: true });
+            soon();
+            setTimeout(soon, 600);
+        });
+
         /* ---------- Footer year ---------- */
         document.querySelectorAll('[data-mm-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 

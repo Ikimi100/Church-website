@@ -413,7 +413,7 @@ const torahPortions = [
 // Cards shown in the default (non-search) view: 3 on desktop, 2 on phone.
 const torahPhoneQuery = window.matchMedia('(max-width: 768px)');
 function getTorahVisibleCount() {
-    return torahPhoneQuery.matches ? 2 : 3;
+    return torahPhoneQuery.matches ? 6 : 3;
 }
 
 function parseTorahDate(str) {

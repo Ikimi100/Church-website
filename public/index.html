@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
-    <link rel="stylesheet" href="css/mm.css?v=20261130">
+    <link rel="stylesheet" href="css/mm.css?v=20261201">
 </head>
 <body data-page="index">
     <!-- Film Grain Overlay -->
@@ -256,105 +256,35 @@
     </section>
 
     <!-- New Here Section -->
-    <section style="background: var(--color-bg-elevated); position: relative; overflow: hidden;">
-        <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 50%, rgba(212,175,55,0.04) 0%, transparent 60%); pointer-events:none;"></div>
+    <section class="mm-new" id="new-here">
         <div class="section-header">
             <span class="section-eyebrow">First Time Here?</span>
             <h2 class="section-title">New to Messianic Realities?</h2>
             <p class="section-subtitle">Welcome. Here's how to get connected and find your place in this family.</p>
         </div>
-
-        <div id="new-here-grid" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; padding:0 4% 2rem;">
-
-            <div style="background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:24px; padding:2.5rem 2rem; text-align:center; transition:all 0.4s ease; position:relative; overflow:hidden;"
-                 onmouseover="this.style.borderColor='rgba(212,175,55,0.25)'; this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.3)'"
-                 onmouseout="this.style.borderColor='var(--glass-border)'; this.style.transform=''; this.style.boxShadow=''">
-                <div style="width:64px; height:64px; background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(107,33,168,0.1)); border:1px solid rgba(212,175,55,0.2); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:1.75rem; color:var(--color-gold);">
-                    <i class="fas fa-play-circle"></i>
-                </div>
-                <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--color-gold); opacity:0.3; line-height:1; margin-bottom:0.5rem;">01</div>
-                <h3 style="font-size:1.2rem; font-weight:600; margin-bottom:0.75rem;">Watch a Service</h3>
-                <p style="color:var(--color-text-secondary); font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem;">Start by watching one of our Sunday services online. Experience the worship and teaching before you visit in person.</p>
-                <a href="#live" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.5rem; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); border-radius:100px; color:var(--color-gold); text-decoration:none; font-size:0.85rem; font-weight:600; transition:all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(212,175,55,0.2)'"
-                   onmouseout="this.style.background='rgba(212,175,55,0.1)'">
-                    Watch Now <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div style="background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:24px; padding:2.5rem 2rem; text-align:center; transition:all 0.4s ease; position:relative; overflow:hidden;"
-                 onmouseover="this.style.borderColor='rgba(212,175,55,0.25)'; this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.3)'"
-                 onmouseout="this.style.borderColor='var(--glass-border)'; this.style.transform=''; this.style.boxShadow=''">
-                <div style="width:64px; height:64px; background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(107,33,168,0.1)); border:1px solid rgba(212,175,55,0.2); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:1.75rem; color:var(--color-gold);">
-                    <i class="fas fa-praying-hands"></i>
-                </div>
-                <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--color-gold); opacity:0.3; line-height:1; margin-bottom:0.5rem;">02</div>
-                <h3 style="font-size:1.2rem; font-weight:600; margin-bottom:0.75rem;">Submit a Prayer Request</h3>
-                <p style="color:var(--color-text-secondary); font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem;">Have a need? Our prayer team intercedes for every request. You are not alone — we stand with you in faith.</p>
-                <a href="prayer_request.html" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.5rem; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); border-radius:100px; color:var(--color-gold); text-decoration:none; font-size:0.85rem; font-weight:600; transition:all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(212,175,55,0.2)'"
-                   onmouseout="this.style.background='rgba(212,175,55,0.1)'">
-                    Pray With Us <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div style="background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:24px; padding:2.5rem 2rem; text-align:center; transition:all 0.4s ease; position:relative; overflow:hidden;"
-                 onmouseover="this.style.borderColor='rgba(212,175,55,0.25)'; this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.3)'"
-                 onmouseout="this.style.borderColor='var(--glass-border)'; this.style.transform=''; this.style.boxShadow=''">
-                <div style="width:64px; height:64px; background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(107,33,168,0.1)); border:1px solid rgba(212,175,55,0.2); border-radius:20px; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:1.75rem; color:var(--color-gold);">
-                    <i class="fas fa-users"></i>
-                </div>
-                <div style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:var(--color-gold); opacity:0.3; line-height:1; margin-bottom:0.5rem;">03</div>
-                <h3 style="font-size:1.2rem; font-weight:600; margin-bottom:0.75rem;">Join the Assembly</h3>
-                <p style="color:var(--color-text-secondary); font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem;">Visit us in person at the Holy Ghost Assembly. Services every Sunday at 8AM, 10:30AM & 5PM WAT. You belong here.</p>
-                <a href="holy_ghost_assembly.html" style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.6rem 1.5rem; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.2); border-radius:100px; color:var(--color-gold); text-decoration:none; font-size:0.85rem; font-weight:600; transition:all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(212,175,55,0.2)'"
-                   onmouseout="this.style.background='rgba(212,175,55,0.1)'">
-                    Plan a Visit <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <style>
-            @media (max-width: 768px) {
-                #new-here-grid {
-                    grid-template-columns: repeat(2, 1fr) !important;
-                    gap: 0.75rem !important;
-                    padding: 0 2% 2rem !important;
-                }
-                #new-here-grid > div {
-                    padding: 1.25rem 0.9rem !important;
-                    border-radius: 16px !important;
-                }
-                /* Third step spans the full width below the first two */
-                #new-here-grid > div:nth-child(3) {
-                    grid-column: 1 / -1 !important;
-                }
-                #new-here-grid > div > div:first-child {
-                    width: 44px !important;
-                    height: 44px !important;
-                    font-size: 1.1rem !important;
-                    margin-bottom: 0.85rem !important;
-                }
-                #new-here-grid > div > div:nth-child(2) {
-                    font-size: 1.9rem !important;
-                    margin-bottom: 0.25rem !important;
-                }
-                #new-here-grid > div h3 {
-                    font-size: 0.95rem !important;
-                    margin-bottom: 0.5rem !important;
-                }
-                #new-here-grid > div p {
-                    font-size: 0.74rem !important;
-                    line-height: 1.45 !important;
-                    margin-bottom: 1rem !important;
-                }
-                #new-here-grid > div a {
-                    padding: 0.5rem 1rem !important;
-                    font-size: 0.72rem !important;
-                }
-            }
-        </style>
+        <ol class="mm-steps">
+            <li class="mm-step">
+                <span class="mm-step-ico" aria-hidden="true"><i class="fas fa-play-circle"></i></span>
+                <span class="mm-step-n" aria-hidden="true">01</span>
+                <h3>Watch a Service</h3>
+                <p>Start by watching one of our Sunday services online. Experience the worship and teaching before you visit in person.</p>
+                <a class="mm-step-go" href="#live">Watch Now <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="mm-step">
+                <span class="mm-step-ico" aria-hidden="true"><i class="fas fa-praying-hands"></i></span>
+                <span class="mm-step-n" aria-hidden="true">02</span>
+                <h3>Submit a Prayer Request</h3>
+                <p>Have a need? Our prayer team intercedes for every request. You are not alone — we stand with you in faith.</p>
+                <a class="mm-step-go" href="prayer_request.html">Pray With Us <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+            <li class="mm-step">
+                <span class="mm-step-ico" aria-hidden="true"><i class="fas fa-users"></i></span>
+                <span class="mm-step-n" aria-hidden="true">03</span>
+                <h3>Join the Assembly</h3>
+                <p>Visit us in person at the Holy Ghost Assembly. Services every Sunday at 8AM, 10:30AM &amp; 5PM WAT. You belong here.</p>
+                <a class="mm-step-go" href="holy_ghost_assembly.html">Plan a Visit <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </li>
+        </ol>
     </section>
 
     <!-- Torah Portions Schedule Section (NEW) -->
@@ -591,7 +521,7 @@
     <!-- Live Service Section -->
     <section class="live-section" id="live">
         <div class="section-header">
-            <span class="section-eyebrow">Sundays · 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span>
+            <span class="section-eyebrow"><span class="mm-dsk">Sundays · 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span><span class="mm-mob">Live every Sunday</span></span>
             <h2 class="section-title">Join Us Live</h2>
             <p class="section-subtitle">Experience the power of God in real-time with believers around the world.</p>
         </div>
@@ -718,48 +648,21 @@
     </section>
 
     <!-- Newsletter Section -->
-    <section style="background: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(107,33,168,0.06) 100%); border-top:1px solid rgba(212,175,55,0.08); border-bottom:1px solid rgba(212,175,55,0.08); padding:5rem 4%;">
-        <div style="max-width:680px; margin:0 auto; text-align:center;">
-            <span style="display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.25em; color:var(--color-gold); margin-bottom:1rem;">Stay Connected</span>
-            <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:400; line-height:1.15; margin-bottom:1rem; background:linear-gradient(to bottom,#fff,rgba(240,240,245,0.7)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
-                Get Word, Updates & Teachings<br>Delivered to Your Inbox
-            </h2>
-            <p style="color:var(--color-text-secondary); font-size:1rem; line-height:1.7; margin-bottom:2rem;">
-                Join thousands of believers who receive weekly teachings, prayer prompts, and ministry updates. No spam — only fire.
-            </p>
-            <form id="newsletterForm" onsubmit="handleNewsletter(event)" style="display:flex; gap:0.75rem; max-width:520px; margin:0 auto; flex-wrap:wrap;">
+    <section class="mm-news" id="newsletter">
+        <div class="mm-news-in">
+            <span class="mm-news-k">Stay Connected</span>
+            <h2>Get Word, Updates &amp; Teachings <span class="mm-br">Delivered to Your Inbox</span></h2>
+            <p class="mm-news-lead">Join thousands of believers who receive weekly teachings, prayer prompts, and ministry updates. No spam — only fire.</p>
+            <form id="newsletterForm" class="mm-news-form" onsubmit="handleNewsletter(event)">
                 <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <input
-                    type="text"
-                    placeholder="Your first name"
-                    id="nlName"
-                    required
-                    style="flex:1; min-width:140px; padding:0.9rem 1.25rem; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.2); border-radius:12px; color:var(--color-text); font-family:'Space Grotesk',sans-serif; font-size:0.95rem; outline:none; transition:border-color 0.3s ease;"
-                    onfocus="this.style.borderColor='rgba(212,175,55,0.5)'"
-                    onblur="this.style.borderColor='rgba(212,175,55,0.2)'"
-                />
-                <input
-                    type="email"
-                    placeholder="Your email address"
-                    id="nlEmail"
-                    required
-                    style="flex:2; min-width:200px; padding:0.9rem 1.25rem; background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.2); border-radius:12px; color:var(--color-text); font-family:'Space Grotesk',sans-serif; font-size:0.95rem; outline:none; transition:border-color 0.3s ease;"
-                    onfocus="this.style.borderColor='rgba(212,175,55,0.5)'"
-                    onblur="this.style.borderColor='rgba(212,175,55,0.2)'"
-                />
-                <button type="submit"
-                    style="padding:0.9rem 1.75rem; background:linear-gradient(135deg,var(--color-gold),#b8941f); border:none; border-radius:12px; color:#050508; font-family:'Space Grotesk',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all 0.3s ease; white-space:nowrap;"
-                    onmouseover="this.style.opacity='0.9'; this.style.transform='translateY(-2px)'"
-                    onmouseout="this.style.opacity='1'; this.style.transform=''">
-                    Subscribe <i class="fas fa-arrow-right" style="margin-left:0.4rem;"></i>
-                </button>
+                <label class="mm-sr" for="nlName">First name</label>
+                <input type="text" id="nlName" placeholder="Your first name" autocomplete="given-name" required>
+                <label class="mm-sr" for="nlEmail">Email address</label>
+                <input type="email" id="nlEmail" placeholder="Your email address" autocomplete="email" inputmode="email" required>
+                <button type="submit">Subscribe <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </form>
-            <p style="margin-top:1rem; font-size:0.78rem; color:var(--color-text-muted);">
-                <i class="fas fa-lock" style="margin-right:0.3rem;"></i>We respect your privacy. Unsubscribe at any time.
-            </p>
-            <div id="nlSuccess" style="display:none; margin-top:1.5rem; padding:1rem 1.5rem; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.2); border-radius:12px; color:var(--color-gold); font-weight:600;">
-                <i class="fas fa-check-circle" style="margin-right:0.5rem;"></i>You're subscribed! Welcome to the family.
-            </div>
+            <p class="mm-news-note"><i class="fas fa-lock" aria-hidden="true"></i> We respect your privacy. Unsubscribe at any time.</p>
+            <div id="nlSuccess" class="mm-news-ok" style="display:none;"><i class="fas fa-check-circle" aria-hidden="true"></i> You're subscribed! Welcome to the family.</div>
         </div>
     </section>
 
@@ -921,7 +824,7 @@
     </script>
 
     <!-- Scripts -->
-    <script src="script.js?v=20260623"></script>
+    <script src="script.js?v=20261201"></script>
 <script>
 window.addEventListener('load', () => {
     const loader = document.getElementById('loader');
@@ -930,6 +833,6 @@ window.addEventListener('load', () => {
     }
 });
 </script>
-<script src="js/mm.js?v=20261130" defer></script>
+<script src="js/mm.js?v=20261201" defer></script>
 </body>
 </html>

@@ -342,14 +342,16 @@ footer.mmf::before, footer.mmf::after { content: none !important; display: none 
 
 @media (max-width: 1023px) { .mmf-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) {
-    footer.mmf { text-align: center; }
-    .mmf-grid { grid-template-columns: 1fr 1fr; gap: 34px 18px; }
+    footer.mmf { padding-top: 44px !important; }
+    .mmf-wrap { padding: 0 20px; }
+    .mmf-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
     .mmf-brand, .mmf-contact-col { grid-column: 1 / -1; }
-    .mmf-brand .mmh-brand { justify-content: center; margin-left: auto; margin-right: auto; }
-    .mmf-brand p { margin-left: auto; margin-right: auto; }
-    .mmf-social, .mmf-cta { justify-content: center; }
-    .mmf-contact li { grid-template-columns: 1fr; justify-items: center; gap: 4px; }
-    .mmf-bottom { flex-direction: column; justify-content: center; text-align: center; }
+    .mmf-brand p { font-size: 0.92rem; margin-bottom: 16px; }
+    .mmf h2 { margin-bottom: 14px !important; }
+    .mmf li { margin-bottom: 9px; font-size: 0.9rem; }
+    .mmf-contact li { grid-template-columns: 20px 1fr; gap: 10px; }
+    .mmf-cta .mm-btn { flex: 1 1 0; }
+    .mmf-bottom { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 32px; padding: 18px 0 22px; }
 }
 
 /* =====================================================================
@@ -658,3 +660,482 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
 
 /* Toast messages are display-only: never let an invisible one block taps */
 .toast, #toast { pointer-events: none !important; }
+
+/* =====================================================================
+   HOME · "NEW HERE" STEPS + NEWSLETTER (clean markup, same desktop look)
+   ===================================================================== */
+.mm-new { position: relative; overflow: hidden; background: var(--color-bg-elevated, #0a0a0a); }
+.mm-new::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 60%); }
+.mm-steps {
+    position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem;
+    max-width: 1200px; margin: 0 auto; padding: 0 4% 2rem; list-style: none;
+}
+.mm-step {
+    position: relative; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 2.5rem 2rem;
+    list-style: none; text-align: center; border-radius: 24px;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.03)); border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+    transition: border-color .4s ease, transform .4s ease, box-shadow .4s ease;
+}
+@media (hover: hover) { .mm-step:hover { border-color: rgba(212, 175, 55, 0.25); transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); } }
+.mm-step-ico {
+    display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 0 1.5rem; border-radius: 20px;
+    font-size: 1.75rem; color: var(--mm-gold); background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(107, 33, 168, 0.1));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+.mm-step-n { margin-bottom: 0.5rem; font: 300 3rem/1 var(--mm-serif); color: var(--mm-gold); opacity: 0.3; }
+.mm-step h3 { margin: 0 0 0.75rem !important; font-size: 1.2rem !important; font-weight: 600 !important; }
+.mm-step p { margin: 0 0 1.5rem; color: var(--color-text-secondary, #b0b0c0); font-size: 0.95rem; line-height: 1.7; }
+.mm-step-go {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: auto; padding: 0.6rem 1.5rem; border-radius: 100px;
+    background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.2); color: var(--mm-gold) !important;
+    text-decoration: none !important; font-size: 0.85rem; font-weight: 600; transition: background-color .3s ease;
+}
+.mm-step-go:hover { background: rgba(212, 175, 55, 0.2); }
+
+.mm-news {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.06) 0%, rgba(107, 33, 168, 0.06) 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.08); border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+.mm-news-in { max-width: 680px; margin: 0 auto; text-align: center; }
+.mm-news-k { display: inline-block; margin-bottom: 1rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.25em; color: var(--mm-gold); }
+.mm-news h2 {
+    margin: 0 0 1rem !important; font: 400 clamp(2rem, 4vw, 3rem)/1.15 var(--mm-serif) !important;
+    background: linear-gradient(to bottom, #fff, rgba(240, 240, 245, 0.7)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.mm-br { display: block; }
+.mm-news-lead { margin: 0 0 2rem; color: var(--color-text-secondary, #b0b0c0); font-size: 1rem; line-height: 1.7; }
+.mm-news-form { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 520px; margin: 0 auto; }
+.mm-news-form input:not(.mm-hp) {
+    flex: 1 1 140px; min-width: 0; padding: 0.9rem 1.25rem; border-radius: 12px; outline: none;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); color: var(--color-text, #fff);
+    font: 400 0.95rem var(--mm-sans); transition: border-color .3s ease;
+}
+.mm-news-form #nlEmail { flex: 2 1 200px; }
+.mm-news-form input:focus { border-color: rgba(212, 175, 55, 0.5); }
+.mm-news-form button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.9rem 1.75rem; border: 0; border-radius: 12px;
+    background: linear-gradient(135deg, var(--mm-gold), #b8941f); color: #050508; font: 700 0.95rem var(--mm-sans);
+    cursor: pointer; white-space: nowrap; transition: opacity .3s ease, transform .3s ease;
+}
+.mm-news-form button:hover { opacity: 0.9; transform: translateY(-2px); }
+.mm-news-note { margin: 1rem 0 0; font-size: 0.78rem; color: var(--color-text-muted, #71717a); }
+.mm-news-ok { margin-top: 1.5rem; padding: 1rem 1.5rem; border-radius: 12px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.2); color: var(--mm-gold); font-weight: 600; }
+@media (max-width: 1023px) and (min-width: 768px) { .mm-steps { gap: 1rem; padding: 0; } .mm-step { padding: 2rem 1.25rem; } }
+
+/* Phone swipe-rail progress bar (added by js/mm.js) */
+.mm-xbar { display: none; }
+
+/* =====================================================================
+   PHONE LAYOUT SYSTEM (≤ 767px)
+   One side margin, one type scale, left-aligned headings, one button
+   style. Long stacks of cards become swipe rails, compact lists or
+   two-up grids so pages stay short and tidy.
+   ===================================================================== */
+@media (max-width: 767px) {
+    :root { --mm-g: 20px; }
+
+    /* ---- 1. One side margin everywhere ---- */
+    body section:not(.mmhero) { padding-left: var(--mm-g) !important; padding-right: var(--mm-g) !important; }
+    body section .section-header { padding-left: 0 !important; padding-right: 0 !important; }
+    .mm-min, .mm-shelf { margin-left: calc(-1 * var(--mm-g)) !important; margin-right: calc(-1 * var(--mm-g)) !important; }
+    .mm-rail-ctrl { padding: 0; }
+
+    /* ---- 2. Section headings: left aligned, one scale ---- */
+    body section:not([class*="cta"]) .section-header { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; }
+    body section:not([class*="cta"]) .section-header > * { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+    body section:not([class*="cta"]) .section-eyebrow { justify-content: flex-start !important; }
+    body .section-eyebrow {
+        gap: 10px !important; margin-bottom: 14px !important; font-size: 0.68rem !important; letter-spacing: 0.24em !important; line-height: 1.4 !important;
+    }
+    body section:not([class*="cta"]) .section-eyebrow::after { display: none !important; }
+    body .section-eyebrow::before, body .section-eyebrow::after { width: 22px !important; flex: 0 0 22px !important; }
+    body section .section-header .section-title, body section .section-header h2 {
+        font-size: clamp(1.95rem, 8.4vw, 2.3rem) !important; line-height: 1.1 !important; margin: 0 0 12px !important; letter-spacing: -0.005em !important;
+    }
+    body section .section-header .section-subtitle, body section .section-header > p {
+        font-size: 1rem !important; line-height: 1.6 !important; margin-top: 0 !important; margin-bottom: 0 !important; max-width: 34em !important;
+    }
+
+    /* ---- 3. Page heroes: left aligned like the home page ---- */
+    .about-hero-content, .page-hero-content, .give-hero-content, .prayer-hero-content, .school-hero-content,
+    .classroom-hero-content, .gr-hero-content, .compassion-hero-content, .hla-hero-content,
+    section.hero > .hero-content, .study-hero .hero-content {
+        text-align: left !important; align-items: flex-start !important; width: 100% !important; max-width: none !important;
+        margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
+    }
+    .about-hero-content > *, .page-hero-content > *, .give-hero-content > *, .prayer-hero-content > *, .school-hero-content > *,
+    .classroom-hero-content > *, .gr-hero-content > *, .compassion-hero-content > *, .hla-hero-content > *,
+    section.hero > .hero-content > *, section.hero > .hero-content > div > *, .study-hero .hero-content > * {
+        text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; max-width: none !important;
+    }
+    .hero-eyebrow, .compassion-hero-eyebrow, .gr-hero-eyebrow, .page-hero-content > .section-eyebrow {
+        display: flex !important; justify-content: flex-start !important; align-items: center !important; gap: 10px !important;
+        margin-bottom: 16px !important; font-size: 0.68rem !important; letter-spacing: 0.24em !important; line-height: 1.4 !important; text-align: left !important;
+    }
+    .hero-eyebrow .eyebrow-line, .compassion-hero-eyebrow .eyebrow-line, .gr-hero-eyebrow .eyebrow-line, .page-hero-content > .section-eyebrow > div { width: 22px !important; flex: 0 0 22px !important; }
+    .hero-eyebrow .eyebrow-line:last-child, .compassion-hero-eyebrow .eyebrow-line:last-child, .gr-hero-eyebrow .eyebrow-line:last-child,
+    .page-hero-content > .section-eyebrow > div:last-child { display: none !important; }
+    .about-hero-content h1, .page-hero-content h1, .give-hero-content h1, .prayer-hero-content h1, .school-hero-content h1,
+    .classroom-hero-content h1, .gr-hero-content h1, .compassion-hero-content h1, .hla-hero-content h1, section.hero > .hero-content h1 {
+        font-size: clamp(2.4rem, 10.6vw, 2.95rem) !important; line-height: 1.04 !important; margin: 0 0 16px !important; letter-spacing: -0.01em !important; text-align: left !important;
+    }
+    .about-hero-content > p, .page-hero-content > p, .give-hero-content > p, .prayer-hero-content > p, .school-hero-content > p,
+    .classroom-hero-content > p, .gr-hero-content > p, .compassion-hero-content > p, .hla-hero-content > p,
+    section.hero > .hero-content p.hero-subtitle, section.hero > .hero-content > div > p {
+        font-size: 1rem !important; line-height: 1.62 !important; margin-top: 0 !important; margin-bottom: 14px !important;
+    }
+    .hero-scripture, .prayer-hero-verse {
+        margin: 6px 0 4px !important; padding: 2px 0 2px 16px !important; border-left: 2px solid rgba(212, 175, 55, 0.45) !important;
+        font-size: 1.05rem !important; line-height: 1.55 !important; text-align: left !important;
+    }
+    .prayer-hero-verse cite, .prayer-hero-verse p { text-align: left !important; }
+
+    /* ---- 4. One button style for hero and call-to-action buttons ---- */
+    body .hero-actions, body .cta-buttons, body .gr-hero-actions {
+        display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important;
+        gap: 10px !important; width: 100% !important; margin-top: 22px !important;
+    }
+    body .hero-actions > a, body .hero-actions > button, body .cta-buttons > a, body .cta-buttons > button, body .gr-hero-actions > a {
+        display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important;
+        width: 100% !important; min-width: 0 !important; height: 50px !important; min-height: 50px !important; margin: 0 !important; padding: 0 20px !important;
+        border-radius: 999px !important; font: 600 0.9rem/1 var(--mm-sans) !important; letter-spacing: 0.02em !important; text-transform: none !important;
+        box-shadow: none !important; transform: none !important; white-space: nowrap !important; text-decoration: none !important;
+    }
+    body .hero-actions > .btn-primary, body .cta-buttons > .btn-primary, body .gr-hero-actions > .btn-primary, body .hero-actions > .checkout-btn {
+        background: linear-gradient(135deg, var(--mm-gold-2), var(--mm-gold) 55%, var(--mm-gold-3)) !important; color: #140f02 !important; border: 0 !important;
+    }
+    body .hero-actions > .btn-secondary, body .cta-buttons > .btn-secondary, body .gr-hero-actions > .btn-secondary {
+        background: rgba(255, 255, 255, 0.03) !important; color: var(--mm-text) !important; border: 1px solid var(--mm-line-2) !important;
+    }
+    body .hero-actions > .btn-primary::before, body .hero-actions > .btn-secondary::before, body .cta-buttons > .btn::before { display: none !important; }
+
+    /* ---- 5. Hero numbers: one tidy two-by-two strip ---- */
+    body .impact-strip, body .school-stats, body .classroom-stats, body section.hero .hero-stats, body .hero-stats-bar, body .hla-stats {
+        display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; width: 100% !important;
+        margin: 30px 0 0 !important; padding: 0 !important; border: 0 !important; border-top: 1px solid var(--mm-line-2) !important;
+        background: none !important; box-shadow: none !important;
+    }
+    body .impact-strip > *, body .school-stats > *, body .classroom-stats > *, body section.hero .hero-stats > *, body .hero-stats-bar > *, body .hla-stats > * {
+        margin: 0 !important; padding: 16px 0 14px !important; min-height: 0 !important; text-align: left !important;
+        border: 0 !important; border-bottom: 1px solid var(--mm-line) !important; border-radius: 0 !important;
+        background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    body .impact-strip > :nth-child(even), body .school-stats > :nth-child(even), body .classroom-stats > :nth-child(even),
+    body section.hero .hero-stats > :nth-child(even), body .hero-stats-bar > :nth-child(even), body .hla-stats > :nth-child(even) {
+        padding-left: 16px !important; border-left: 1px solid var(--mm-line) !important;
+    }
+    body .impact-number, body .school-stats .stat-number, body .classroom-stats .stat-number, body section.hero .hero-stats .stat-number,
+    body .hero-stat-number, body .hla-stat-number {
+        margin: 0 !important; font-family: var(--mm-serif) !important; font-size: 2rem !important; font-weight: 500 !important; line-height: 1 !important; text-align: left !important;
+    }
+    body .impact-label, body .school-stats .stat-label, body .classroom-stats .stat-label, body section.hero .hero-stats .stat-label,
+    body .hero-stat-label, body .hla-stat-label {
+        margin: 7px 0 0 !important; font: 600 0.64rem/1.35 var(--mm-sans) !important; letter-spacing: 0.16em !important;
+        text-transform: uppercase !important; color: var(--mm-text-3) !important; text-align: left !important;
+    }
+    body section.hero .hero-stats .stat-icon { display: none !important; }
+
+    /* ---- 6. Swipe rails (js/mm.js marks the long card lists) ---- */
+    body .mm-xrail {
+        display: flex !important; flex-wrap: nowrap !important; flex-direction: row !important; align-items: stretch !important; gap: 12px !important;
+        grid-template-columns: none !important; overflow-x: auto !important; overflow-y: hidden !important; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scroll-padding-inline: var(--mm-g); -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        width: auto !important; max-width: none !important; margin-left: calc(-1 * var(--mm-g)) !important; margin-right: calc(-1 * var(--mm-g)) !important;
+        padding: 4px var(--mm-g) 6px !important;
+    }
+    body .mm-xrail::-webkit-scrollbar { display: none; }
+    body .mm-xrail > * {
+        flex: 0 0 84% !important; width: 84% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important;
+        scroll-snap-align: start; opacity: 1 !important; transform: none !important; grid-column: auto !important;
+    }
+    body .mm-xrail--narrow > * { flex-basis: 74% !important; width: 74% !important; }
+    .mm-xbar { display: block; position: relative; width: 72px; height: 3px; margin: 18px auto 0; border-radius: 3px; background: var(--mm-line-2); overflow: hidden; }
+    .mm-xbar[hidden] { display: none; }
+    .mm-xbar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; background: var(--mm-gold); }
+}
+
+/* Show-on-phone / show-on-desktop text swaps */
+.mm-mob { display: none; }
+@media (max-width: 767px) { .mm-dsk { display: none !important; } .mm-mob { display: inline; } }
+
+/* =====================================================================
+   PHONE · HOME PAGE
+   ===================================================================== */
+@media (max-width: 767px) {
+    /* Hero: the whole photo (raised hands + seal) on top, words beneath */
+    .mmhero { min-height: 0; justify-content: flex-start; padding-top: calc(var(--mmh-h) + 84vw); }
+    .mmhero-media { inset: var(--mmh-h) 0 auto 0; height: 150vw; }
+    .mmhero-media img { object-position: 50% 0%; }
+    .mmhero::before {
+        background: linear-gradient(180deg, rgba(5, 4, 3, 0) calc(var(--mmh-h) + 52vw), rgba(5, 4, 3, 0.8) calc(var(--mmh-h) + 92vw), #050403 calc(var(--mmh-h) + 140vw));
+    }
+    .mmhero-inner { padding: 0 var(--mm-g) 30px; }
+    .mmhero-status { margin-bottom: 16px; }
+    .mmhero h1 { font-size: clamp(2.5rem, 11.4vw, 3.3rem) !important; line-height: 0.98 !important; margin-bottom: 14px !important; }
+    .mmhero-lead { margin-bottom: 22px; font-size: 1rem; line-height: 1.6; }
+    .mmhero-ctas .mm-btn { height: 50px; min-height: 50px; padding: 0 14px; font: 600 0.9rem/1 var(--mm-sans); letter-spacing: 0.02em; text-transform: none; }
+
+    /* Quick actions */
+    .mmq { padding: 4px var(--mm-g) 28px; }
+    .mmq ul { gap: 16px 6px; }
+    .mmq a { font-size: 0.74rem; }
+    .mmq a i { width: 56px; height: 56px; border-radius: 17px; font-size: 1.15rem; }
+    .mm-manifesto { padding: 0 var(--mm-g) 18px; }
+
+    /* Ministries rail: a little shorter */
+    .mm-min-card { height: min(420px, 108vw); }
+
+    /* New here: one tidy list instead of cramped boxes */
+    .mm-steps {
+        display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden;
+        border: 1px solid var(--mm-line); border-radius: 20px; background: rgba(255, 255, 255, 0.02);
+    }
+    .mm-step {
+        display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: start;
+        padding: 18px; text-align: left; border: 0; border-radius: 0; background: none;
+    }
+    .mm-step + .mm-step { border-top: 1px solid var(--mm-line); }
+    .mm-step > * { grid-column: 2; }
+    .mm-step-ico { grid-column: 1; grid-row: 1 / span 3; width: 44px; height: 44px; margin: 0; border-radius: 13px; font-size: 1.05rem; }
+    .mm-step-n { display: none; }
+    .mm-step h3 { margin: 1px 0 5px !important; font: 600 1.02rem/1.3 var(--mm-sans) !important; color: var(--mm-text) !important; }
+    .mm-step p { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.55; }
+    .mm-step-go { justify-self: start; margin: 0; padding: 0; background: none; border: 0; font-size: 0.88rem; }
+
+    /* Torah: search on one line, this week first, swipe for the next weeks */
+    .torah-container { padding: 0 !important; }
+    .torah-search { flex-wrap: nowrap; gap: 8px; max-width: none; margin: 0 0 18px; }
+    .torah-search-btn { display: none !important; }
+    .torah-search-box { height: 50px; padding: 0 18px; border-radius: 999px; }
+    .torah-search-box input { font-size: 16px !important; }
+    .torah-reset-btn { height: 50px; padding: 0 16px; border-radius: 999px; font-size: 0.85rem; }
+    .torah-grid .torah-card { padding: 22px 18px !important; border-radius: 20px !important; }
+    .torah-card h3 { font-size: 1.6rem !important; margin-bottom: 14px !important; }
+    .torah-week-badge { margin-bottom: 14px !important; }
+    .torah-current-badge { position: static !important; display: inline-flex !important; margin: 0 6px 12px 0 !important; vertical-align: top; }
+    .torah-week-badge { margin-bottom: 12px !important; }
+    .torah-hebrew-name { position: static !important; display: block !important; margin: 0 0 2px !important; font-size: 1.3rem !important; line-height: 1.2; }
+    .torah-readings { gap: 8px !important; }
+    .torah-reading { padding: 10px 12px !important; gap: 12px !important; align-items: center !important; }
+    .torah-reading-icon { width: 34px !important; height: 34px !important; font-size: 0.85rem !important; }
+    .torah-date { margin-top: 14px !important; }
+    .torah-study-link { margin-top: 14px !important; }
+
+    /* Calendar: compact switch + swipe rail */
+    .calendar-container { padding: 0 !important; }
+    .calendar-filters {
+        display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 4px !important; width: auto !important;
+        margin: 0 0 18px !important; padding: 4px !important; border-radius: 999px; border: 1px solid var(--mm-line-2); background: rgba(255, 255, 255, 0.03);
+    }
+    .calendar-filters .filter-btn {
+        flex: 0 0 auto !important; width: auto !important; height: 38px !important; min-height: 0 !important; padding: 0 16px !important; margin: 0 !important;
+        border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important;
+        font-size: 0.82rem !important; color: var(--mm-text-2) !important;
+    }
+    .calendar-filters .filter-btn.active { background: var(--mm-gold) !important; color: #140f02 !important; }
+    .calendar-filters .filter-btn::before { display: none !important; }
+    .calendar-card { padding: 20px 18px !important; border-radius: 20px !important; }
+    .calendar-card .calendar-description { font-size: 0.9rem !important; line-height: 1.55 !important; }
+
+    /* Resources: even tiles, no lonely last tile */
+    #resources .main-grid > .grid-card:last-child:nth-child(even) { grid-column: 1 / -1; }
+
+    /* Live */
+    .live-container { padding: 0 !important; }
+    .live-section .video-wrapper > p { font-size: 0.88rem !important; line-height: 1.6; text-align: left !important; }
+
+    /* Give: swipe through the three ways to give */
+    #give .donation-card {
+        display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+        padding: 22px 20px !important; text-align: left !important; border-radius: 20px !important;
+    }
+    #give .donation-icon { margin: 0 0 14px !important; }
+    #give .donation-card h3 { margin: 0 0 8px !important; font-size: 1.55rem !important; }
+    #give .donation-card p { margin: 0 0 16px !important; font-size: 0.92rem !important; line-height: 1.55 !important; text-align: left !important; }
+    #give .amount-buttons { justify-content: flex-start !important; flex-wrap: wrap !important; gap: 8px !important; margin: 0 0 16px !important; }
+    #give .amount-btn { min-height: 40px; padding: 0 14px !important; font-size: 0.85rem !important; }
+    #give .donate-btn { width: 100% !important; height: 48px !important; margin-top: auto !important; }
+
+    /* Newsletter */
+    .mm-news-in { text-align: left; }
+    .mm-news-k { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.68rem; letter-spacing: 0.24em; }
+    .mm-news-k::before { content: ''; width: 22px; height: 1px; background: var(--mm-gold); opacity: 0.7; }
+    .mm-news h2 { font-size: clamp(1.95rem, 8.4vw, 2.3rem) !important; line-height: 1.1 !important; }
+    .mm-br { display: inline; }
+    .mm-news-lead { margin-bottom: 22px; }
+    .mm-news-form { flex-direction: column; gap: 10px; max-width: none; }
+    .mm-news-form input:not(.mm-hp), .mm-news-form button { flex: 0 0 auto !important; width: 100%; height: 52px; padding-top: 0; padding-bottom: 0; }
+    .mm-news-form button { border-radius: 999px; }
+    .mm-news-form input:not(.mm-hp) { border-radius: 14px; }
+}
+
+/* =====================================================================
+   PHONE · INNER PAGES
+   ===================================================================== */
+@media (max-width: 767px) {
+    /* ---- Short icon cards → one tidy list (icon on the left) ---- */
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) {
+        display: flex !important; flex-direction: column !important; gap: 0 !important; grid-template-columns: none !important;
+        width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important;
+        border: 1px solid var(--mm-line) !important; border-radius: 20px !important; background: rgba(255, 255, 255, 0.02) !important; overflow: hidden !important;
+    }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) > * {
+        display: grid !important; grid-template-columns: 42px minmax(0, 1fr) !important; column-gap: 14px !important; row-gap: 0 !important;
+        align-items: start !important; justify-items: start !important; width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
+        margin: 0 !important; padding: 18px !important; text-align: left !important; cursor: auto;
+        border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; opacity: 1 !important;
+    }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) > * + * { border-top: 1px solid var(--mm-line) !important; }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > * {
+        grid-column: 2 !important; margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; max-width: none !important;
+    }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > :first-child {
+        grid-column: 1 !important; grid-row: 1 / span 6 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+        width: 42px !important; height: 42px !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 12px !important;
+        font-family: var(--mm-sans) !important; font-size: 0.95rem !important; font-weight: 600 !important; font-style: normal !important; line-height: 1 !important;
+        color: var(--mm-gold) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
+        background: rgba(212, 175, 55, 0.1) !important; border: 1px solid rgba(212, 175, 55, 0.22) !important; box-shadow: none !important;
+    }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > :first-child i { font-size: 1rem !important; margin: 0 !important; }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) :is(h3, h4) {
+        margin: 1px 0 4px !important; padding: 0 !important; font: 600 1rem/1.3 var(--mm-sans) !important; letter-spacing: 0 !important;
+        color: var(--mm-text) !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-align: left !important;
+    }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) p {
+        margin: 0 !important; font-size: 0.9rem !important; line-height: 1.55 !important; color: var(--mm-text-2) !important; text-align: left !important;
+        display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important;
+    }
+    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
+             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > :is(a, button, span, div):not(:first-child) { margin-top: 10px !important; }
+    body .faith-card > div:last-child, body .report-feature > div:last-child { margin-top: 0 !important; }
+    body .resource-arrow { display: none !important; }
+
+    /* ---- People: two-up portrait grid ---- */
+    body :is(.team-grid, .faculty-grid) { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; max-width: none !important; }
+    body :is(.team-card, .faculty-card) { border-radius: 16px !important; transform: none !important; opacity: 1 !important; min-width: 0; }
+    body :is(.team-card-image, .faculty-image) { height: auto !important; aspect-ratio: 4 / 5; }
+    body :is(.team-card-image, .faculty-image) img { width: 100% !important; height: 100% !important; object-fit: cover; }
+    body :is(.team-card-content, .faculty-info) { padding: 12px 12px 14px !important; text-align: left !important; }
+    body :is(.team-card-content, .faculty-info) :is(h3, h4) { margin: 0 0 4px !important; font: 600 0.98rem/1.25 var(--mm-sans) !important; text-align: left !important; }
+    body :is(.team-card-content .role, .faculty-role) { margin: 0 0 6px !important; font-size: 0.6rem !important; letter-spacing: 0.12em !important; line-height: 1.4 !important; text-align: left !important; }
+    body :is(.team-card-content, .faculty-info) p {
+        margin: 0 !important; font-size: 0.8rem !important; line-height: 1.5 !important; text-align: left !important;
+        display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    body :is(.team-card-content, .faculty-info) :is(.team-social, .social-links, .faculty-social) { justify-content: flex-start !important; }
+
+    /* ---- Store: two-up product grid ---- */
+    body #booksContainer { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+    body #booksContainer .book-card { flex-direction: column !important; border-radius: 16px !important; min-width: 0; }
+    body #booksContainer .book-cover { width: 100% !important; min-height: 0 !important; aspect-ratio: 3 / 4; }
+    body #booksContainer .book-cover-inner { width: 74%; height: 80%; }
+    body #booksContainer .book-front { padding: 10px; }
+    body #booksContainer .book-cover-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    body #booksContainer .book-cover-title { font-size: 0.82rem; }
+    body #booksContainer .book-cover-subtitle { font-size: 0.48rem; }
+    body #booksContainer .book-cover-line { margin: 6px 0; }
+    body #booksContainer .book-content { padding: 12px 12px 14px !important; }
+    body #booksContainer .book-meta { gap: 4px; margin-bottom: 6px; }
+    body #booksContainer .book-category { padding: 3px 8px; font-size: 0.56rem; }
+    body #booksContainer .book-badge, body #booksContainer .book-subtitle, body #booksContainer .book-description { display: none !important; }
+    body #booksContainer .book-title { margin-bottom: 8px; font-size: 1.08rem; line-height: 1.2; }
+    body #booksContainer .book-footer { flex-direction: row !important; align-items: center !important; justify-content: space-between; flex-wrap: nowrap; gap: 6px; }
+    body #booksContainer .book-price { font-size: 1.25rem; line-height: 1; }
+    body #booksContainer .book-price .original { display: block; margin: 0 0 2px; font-size: 0.72rem; }
+    body #booksContainer .book-actions { gap: 6px; }
+    body #booksContainer :is(.btn-read, .btn-add-cart) { width: 36px; height: 36px; padding: 0 !important; justify-content: center; font-size: 0 !important; gap: 0; border-radius: 50%; }
+    body #booksContainer :is(.btn-read, .btn-add-cart) i { font-size: 0.85rem; }
+    body[data-page="items"] .search-section { padding-top: 8px !important; padding-bottom: 8px !important; }
+    body[data-page="items"] .filter-pills {
+        flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scrollbar-width: none;
+        margin: 0 calc(-1 * var(--mm-g)); padding: 2px var(--mm-g); width: calc(100% + 2 * var(--mm-g)) !important; min-width: 0; max-width: none !important;
+    }
+    body[data-page="items"] .search-container { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+    body[data-page="items"] .filter-pills::-webkit-scrollbar { display: none; }
+    body[data-page="items"] .filter-pill { flex: 0 0 auto !important; height: 40px; }
+    body[data-page="items"] .sort-dropdown, body[data-page="items"] .sort-dropdown select { width: 100%; }
+    body[data-page="items"] .results-bar { padding: 14px 0 !important; }
+    body[data-page="items"] .books-section { padding-top: 0 !important; }
+
+    /* ---- Assorted inner-page fixes ---- */
+    body .about-preview-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+    body .about-preview-stats .stat-item { padding: 14px 6px !important; }
+    body .about-preview-stats .stat-number { font-size: 1.7rem !important; }
+    body .about-preview-stats .stat-label { font-size: 0.6rem !important; letter-spacing: 0.1em !important; }
+    body[data-page="prayer_request"] form > div[style*="grid"] { grid-template-columns: 1fr !important; gap: 0 !important; }
+    body[data-page="prayer_request"] form label { min-height: 0 !important; }
+    body .categories-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    body .categories-grid .category-card { height: 128px !important; min-height: 0 !important; }
+    body .categories-grid .category-title { font-size: 1.05rem !important; }
+    body #booksGrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+    body #booksGrid .book-card { padding: 14px 6px !important; border-radius: 14px !important; }
+    body #booksGrid .book-name { font-size: 0.98rem !important; }
+    body .pathways-grid, body .teachings-grid { gap: 12px; }
+}
+@media (max-width: 767px) {
+    body .prayer-form-container { padding: 24px 18px !important; border-radius: 20px !important; }
+    body .prayer-main { padding-left: 0 !important; padding-right: 0 !important; }
+}
+@media (max-width: 767px) {
+    /* Headings: steady line spacing */
+    body section h2 { line-height: 1.12 !important; }
+    body section h3 { line-height: 1.28 !important; }
+
+    /* Every .btn on a page: one shape, sentence case */
+    body section :is(a, button).btn {
+        min-height: 48px; border-radius: 999px !important; font-family: var(--mm-sans) !important; font-weight: 600 !important;
+        font-size: 0.9rem !important; letter-spacing: 0.02em !important; text-transform: none !important;
+    }
+    body section .cta-button { max-width: 100%; white-space: nowrap; justify-content: center; }
+    body section .cta-inner .cta-button, body section .cta-content .cta-button { width: 100%; padding: 0 20px !important; height: 52px; font-size: 0.92rem !important; }
+
+    /* Filter chip rows: one swipeable line, never a centred pile */
+    body :is(.tours-filters, .category-tabs, .course-tabs) {
+        display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 8px !important; overflow-x: auto; scrollbar-width: none;
+        width: calc(100% + 2 * var(--mm-g)) !important; max-width: none !important; margin-left: calc(-1 * var(--mm-g)) !important; margin-right: calc(-1 * var(--mm-g)) !important;
+        padding: 2px var(--mm-g) !important;
+    }
+    body :is(.tours-filters, .category-tabs, .course-tabs)::-webkit-scrollbar { display: none; }
+    body :is(.tours-filters, .category-tabs, .course-tabs) > * { flex: 0 0 auto !important; width: auto !important; margin: 0 !important; white-space: nowrap; }
+
+    /* Giving: frequency switch as a neat 2 × 2 */
+    body .frequency-toggle { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; border-radius: 18px !important; width: 100% !important; }
+    body .frequency-toggle .freq-btn { width: auto !important; border-radius: 12px !important; }
+
+    /* Weekly Torah study pages */
+    body[data-page^="weekly-"] .hero-meta { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    body[data-page^="weekly-"] .meta-divider, body[data-page^="weekly-"] .scroll-indicator { display: none !important; }
+    body[data-page^="weekly-"] .meta-date { white-space: nowrap; }
+    body[data-page^="weekly-"] .readings-bar { margin-top: -32px !important; padding: 0 var(--mm-g) !important; }
+    body[data-page^="weekly-"] .readings-inner { display: block !important; margin-top: 0 !important; padding: 4px 16px !important; border-radius: 20px !important; }
+    body[data-page^="weekly-"] .reading-card {
+        display: grid !important; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 14px; align-items: center;
+        padding: 14px 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; transform: none !important; box-shadow: none !important;
+    }
+    body[data-page^="weekly-"] .reading-card + .reading-card { border-top: 1px solid var(--mm-line) !important; }
+    body[data-page^="weekly-"] .reading-card::before { display: none !important; }
+    body[data-page^="weekly-"] .reading-icon { grid-column: 1; grid-row: 1 / span 2; width: 44px !important; height: 44px !important; margin: 0 !important; border-radius: 12px !important; font-size: 1.05rem !important; }
+    body[data-page^="weekly-"] .reading-label { grid-column: 2; grid-row: 1; margin: 0 0 2px !important; font-size: 0.64rem !important; }
+    body[data-page^="weekly-"] .reading-text { grid-column: 2; grid-row: 2; font-size: 1.3rem !important; line-height: 1.15 !important; }
+    body[data-page^="weekly-"] .reading-ref { grid-column: 3; grid-row: 1 / span 2; margin: 0 !important; font-size: 0.86rem !important; text-align: right; white-space: nowrap; }
+    body[data-page^="weekly-"] .study-content { padding: 36px var(--mm-g) 8px !important; }
+    body[data-page^="weekly-"] .content-section { padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 0 !important; padding-right: 0 !important; margin-bottom: 44px !important; }
+}
+@media (max-width: 767px) {
+    /* About: full portrait of the pastors, no repeated name over the photo */
+    body .founder-image { height: auto !important; min-height: 0 !important; aspect-ratio: 4 / 5; border-radius: 20px !important; overflow: hidden; }
+    body .founder-image img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 18%; }
+    body .founder-image-badge { display: none !important; }
+    body .founder-hero { gap: 22px !important; }
+    /* Compassion Works intro: read left to right like the rest */
+    body .mission-container, body .mission-container > * { text-align: left !important; }
+}
+@media (max-width: 767px) { body .mission-container p { font-size: 1rem !important; line-height: 1.7 !important; } }

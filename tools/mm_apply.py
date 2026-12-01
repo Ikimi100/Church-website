@@ -9,7 +9,7 @@ just refreshes them from the templates below.
 import re, glob, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-VER = '20261130'
+VER = '20261201'
 BRAND = 'Messianic Realities'
 SKIP = {'admin.html'}
 # Change this when the new domain is connected, then run the script again.

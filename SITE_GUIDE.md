@@ -17,6 +17,16 @@ Plain HTML/CSS/JS in `public/`. There is no build step.
 | Domain for link previews | `SITE_URL` in `tools/mm_apply.py`, then run it. Also update `public/sitemap.xml` and `public/robots.txt` |
 | Torah schedule / feast calendar | `torahPortions` and `calendarEvents` in `public/script.js` |
 
+## Phone layout (screens up to 767px wide)
+All phone rules sit in `max-width: 767px` blocks at the end of `css/mm.css`, so the desktop look is never affected.
+- **Side margin:** 20px on every page (`--mm-g`).
+- **Headings and page heroes:** left aligned on phones; end-of-page call-to-action blocks stay centred.
+- **Buttons** in heroes and call-to-action blocks share one shape (pill, 50px tall, sentence case).
+- **Long lists of big cards** scroll sideways on phones with a small gold progress bar. The list of rails is `PHONE_RAILS` in `js/mm.js`; add a selector there to rail another list.
+- **Short icon cards** (values, ministries, steps, curriculum and similar) become one tidy list. The selectors are in the "Short icon cards" rule in `mm.css`.
+- **People** (leaders, faculty) and **store products** show two per row.
+- To show different words on phone and desktop, wrap them in `<span class="mm-dsk">…</span><span class="mm-mob">…</span>`.
+
 ## After editing a template, or adding a page
 ```
 python3 tools/mm_apply.py      # puts the shared header, footer, icons and share tags on every page
