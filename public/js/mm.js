@@ -367,15 +367,41 @@
            On phones these lists scroll sideways instead of stacking into
            very long pages. Desktop is untouched (the CSS lives in a
            max-width: 767px block). Add a selector here to rail a list. */
-        var PHONE_RAILS = [
-            '.events-grid', '.ministry-prayers-grid', '.programs-grid', '.tuition-grid',
+        /* ---------- Phone feature grids (same layout as Quick Access) ----------
+           On phones each list below becomes a grid: the first card wide,
+           the rest as two-up tiles, and the last card wide when it would
+           otherwise sit alone. Works with filters that hide cards. */
+        var PHONE_GRIDS = [
+            '.events-grid', '.ministry-cards', '.ministry-prayers-grid', '.programs-grid', '.tuition-grid',
             '.category-grid', '.stories-grid', '#coursesGrid', '.materials-grid',
-            '.campaigns-grid', '.testimonies-grid', '#conflictList', '.feed-grid', '.prayer-grid',
-            '.work-grid', '.crises-grid', '.respond-grid', '.services-grid', '.operations-grid',
-            '.publications-grid', '.testimonials-grid', '#toursGrid', '.sites-grid', '.pathways-grid', '.teachings-grid'
+            '.campaigns-grid', '.testimonies-grid', '#impact .impact-grid', '#conflictList', '.feed-grid', '.prayer-grid',
+            '.work-grid', '.crises-grid', '.respond-grid', '.services-grid', '.operations-grid', '.publications-grid',
+            '.testimonials-grid', '#toursGrid', '.sites-grid', '.experience-grid',
+            '.pathways-grid', '.teachings-grid', '.resource-grid', '.values-grid', '.team-grid', '.faculty-grid',
+            '#downloads > div:not(.section-header)', '#booksContainer', '.collections-grid', '.categories-grid', '#worldMap'
         ];
+        Array.prototype.forEach.call(document.querySelectorAll(PHONE_GRIDS.join(',')), function (grid) {
+            grid.classList.add('mm-bento');
+            var raf = 0;
+            function layout() {
+                raf = 0;
+                if (!grid.classList.contains('mm-bento')) grid.classList.add('mm-bento'); /* some lists reset their class when they re-render */
+                var kids = Array.prototype.filter.call(grid.children, function (k) { return getComputedStyle(k).display !== 'none'; });
+                kids.forEach(function (k, i) {
+                    var wide = i === 0 || (i === kids.length - 1 && kids.length % 2 === 0);
+                    if (k.classList.contains('mm-b-wide') !== wide) k.classList.toggle('mm-b-wide', wide);
+                    if (k.classList.contains('mm-b-tile') === wide) k.classList.toggle('mm-b-tile', !wide);
+                });
+            }
+            function soon() { if (!raf) raf = requestAnimationFrame(layout); }
+            if (window.MutationObserver) new MutationObserver(soon).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+            layout();
+        });
+
+        /* Swipe rails (none in use now; add a selector to make a list scroll sideways on phones) */
+        var PHONE_RAILS = [];
         var NARROW_RAILS = [];
-        var railList = document.querySelectorAll(PHONE_RAILS.join(','));
+        var railList = PHONE_RAILS.length ? document.querySelectorAll(PHONE_RAILS.join(',')) : [];
         Array.prototype.forEach.call(railList, function (rail) {
             if (rail.classList.contains('mm-xrail')) return;
             rail.classList.add('mm-xrail');

@@ -981,47 +981,38 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
    ===================================================================== */
 @media (max-width: 767px) {
     /* ---- Short icon cards → one tidy list (icon on the left) ---- */
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) {
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) {
         display: flex !important; flex-direction: column !important; gap: 0 !important; grid-template-columns: none !important;
         width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important;
         border: 1px solid var(--mm-line) !important; border-radius: 20px !important; background: rgba(255, 255, 255, 0.02) !important; overflow: hidden !important;
     }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) > * {
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) > * {
         display: grid !important; grid-template-columns: 42px minmax(0, 1fr) !important; column-gap: 14px !important; row-gap: 0 !important;
         align-items: start !important; justify-items: start !important; width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
         margin: 0 !important; padding: 18px !important; text-align: left !important; cursor: auto;
         border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important; opacity: 1 !important;
     }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) > * + * { border-top: 1px solid var(--mm-line) !important; }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > * {
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) > * + * { border-top: 1px solid var(--mm-line) !important; }
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) > * > * {
         grid-column: 2 !important; margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; max-width: none !important;
     }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > :first-child {
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) > * > :first-child {
         grid-column: 1 !important; grid-row: 1 / span 6 !important; display: flex !important; align-items: center !important; justify-content: center !important;
         width: 42px !important; height: 42px !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 12px !important;
         font-family: var(--mm-sans) !important; font-size: 0.95rem !important; font-weight: 600 !important; font-style: normal !important; line-height: 1 !important;
         color: var(--mm-gold) !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important;
         background: rgba(212, 175, 55, 0.1) !important; border: 1px solid rgba(212, 175, 55, 0.22) !important; box-shadow: none !important;
     }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > :first-child i { font-size: 1rem !important; margin: 0 !important; }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) :is(h3, h4) {
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) > * > :first-child i { font-size: 1rem !important; margin: 0 !important; }
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) :is(h3, h4) {
         margin: 1px 0 4px !important; padding: 0 !important; font: 600 1rem/1.3 var(--mm-sans) !important; letter-spacing: 0 !important;
         color: var(--mm-text) !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-align: left !important;
     }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) p {
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) p {
         margin: 0 !important; font-size: 0.9rem !important; line-height: 1.55 !important; color: var(--mm-text-2) !important; text-align: left !important;
         display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important;
     }
-    body :is(.values-grid, .faith-grid, .service-strip-grid, .ministry-cards, .steps-grid, .curriculum-grid, #downloads > div:not(.section-header),
-             .collections-grid, .report-features, .experience-grid, .resource-grid) > * > :is(a, button, span, div):not(:first-child) { margin-top: 10px !important; }
+    body :is(.faith-grid, .service-strip-grid, .steps-grid, .curriculum-grid, .report-features) > * > :is(a, button, span, div):not(:first-child) { margin-top: 10px !important; }
     body .faith-card > div:last-child, body .report-feature > div:last-child { margin-top: 0 !important; }
     body .resource-arrow { display: none !important; }
 
@@ -1339,4 +1330,263 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
     #give .donation-card:first-child .amount-buttons { margin: 0 0 14px !important; }
     #give .donate-btn { width: 100% !important; height: 42px !important; margin-top: auto !important; padding: 0 8px !important; font-size: 0.7rem !important; }
     #give .donation-card:first-child .donate-btn { height: 48px !important; font-size: 0.78rem !important; }
+}
+
+/* =====================================================================
+   PHONE · FEATURE GRIDS ON EVERY PAGE (same idea as Quick Access)
+   js/mm.js adds .mm-bento to each list, .mm-b-wide to the first card
+   (and the last when it would sit alone) and .mm-b-tile to the rest.
+   ===================================================================== */
+@media (max-width: 767px) {
+    body .mm-bento {
+        display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: auto !important;
+        gap: 10px !important; width: auto !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+        padding: 0 !important; overflow: visible !important; border: 0 !important; background: none !important; border-radius: 0 !important;
+        scroll-snap-type: none !important;
+    }
+    body .mm-bento > * {
+        min-width: 0 !important; width: auto !important; max-width: none !important; margin: 0 !important;
+        transform: none !important; opacity: 1 !important; animation: none !important; grid-column: auto !important; flex: none !important;
+    }
+    body .mm-bento > .mm-b-wide { grid-column: 1 / -1 !important; }
+    body .mm-bento > .mm-b-tile, body .mm-bento > .mm-b-wide { border-radius: 16px !important; overflow: hidden; }
+
+    /* ---------- 1. Text & icon cards ---------- */
+    body .mm-bento > :is(.ministry-prayer-card, .material-card, .prayer-card, .respond-card, .service-card, .testimony-card, .testimonial-card,
+        .conflict-card, .ministry-card, .value-card, .collection-card, .experience-card, .resource-card, .impact-card, .program-card, .tuition-card),
+    body .category-grid.mm-bento > .category-card, body #downloads > .mm-bento > div {
+        display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important;
+        height: auto !important; min-height: 0 !important; text-align: left !important; box-shadow: none !important;
+    }
+    body .mm-bento > .mm-b-tile:is(.ministry-prayer-card, .material-card, .prayer-card, .respond-card, .service-card,
+        .testimony-card, .testimonial-card, .conflict-card, .ministry-card, .value-card, .collection-card, .experience-card,
+        .resource-card, .impact-card, .program-card, .tuition-card) { padding: 14px !important; }
+    body .mm-bento > .mm-b-wide:is(.ministry-prayer-card, .material-card, .prayer-card, .respond-card, .service-card,
+        .testimony-card, .testimonial-card, .conflict-card, .ministry-card, .value-card, .collection-card, .experience-card,
+        .resource-card, .impact-card, .program-card, .tuition-card) {
+        padding: 20px !important;
+        background-image: radial-gradient(120% 120% at 100% 0%, rgba(212, 175, 55, 0.12), transparent 60%) !important;
+        border-color: var(--mm-gold-line) !important;
+    }
+    body #downloads > .mm-bento > .mm-b-tile, body .category-grid.mm-bento > .mm-b-tile { padding: 14px !important; }
+    body .category-grid.mm-bento > .mm-b-wide { padding: 20px !important; }
+    body #downloads > .mm-bento > .mm-b-wide { padding: 20px !important; border-color: var(--mm-gold-line) !important; }
+    body .mm-bento > * > * { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; }
+    /* icons */
+    body .mm-bento > * > :is(.ministry-card-icon, .category-icon, .material-icon, .prayer-icon, .respond-icon, .service-icon,
+        .experience-icon, .resource-icon, .impact-icon, .program-icon, .tuition-icon, .collection-icon, .value-number) {
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        width: 38px !important; height: 38px !important; min-width: 0 !important; margin: 0 0 10px !important; padding: 0 !important;
+        border-radius: 11px !important; font-size: 0.9rem !important; line-height: 1 !important;
+        background: rgba(212, 175, 55, 0.1) !important; border: 1px solid rgba(212, 175, 55, 0.24) !important; color: var(--mm-gold) !important;
+        font-family: var(--mm-sans) !important; font-weight: 600 !important; opacity: 1 !important; -webkit-text-fill-color: currentColor !important; box-shadow: none !important;
+    }
+    body .mm-bento > .mm-b-wide > :is(.ministry-card-icon, .category-icon, .material-icon, .prayer-icon, .respond-icon, .service-icon,
+        .experience-icon, .resource-icon, .impact-icon, .program-icon, .tuition-icon, .collection-icon, .value-number) { width: 46px !important; height: 46px !important; font-size: 1.05rem !important; }
+    body .mm-bento > * > :is(.ministry-card-icon, .category-icon, .material-icon, .prayer-icon, .respond-icon, .service-icon,
+        .experience-icon, .resource-icon, .impact-icon, .program-icon, .tuition-icon, .collection-icon) i { font-size: inherit !important; }
+    body #downloads > .mm-bento > * > div:first-child { width: 38px !important; height: 38px !important; margin: 0 0 10px !important; border-radius: 11px !important; font-size: 0.9rem !important; }
+    /* headings */
+    body .mm-bento > .mm-b-tile > :is(h3, h4), body .mm-bento > .mm-b-tile .conflict-title {
+        margin: 0 0 6px !important; font-family: var(--mm-sans) !important; font-size: 0.98rem !important; font-weight: 600 !important;
+        line-height: 1.25 !important; letter-spacing: 0 !important; color: var(--mm-text) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
+    }
+    body .mm-bento > .mm-b-wide > :is(h3, h4) { margin: 0 0 8px !important; font-size: 1.45rem !important; line-height: 1.15 !important; }
+    /* text */
+    body .mm-bento > .mm-b-tile > p, body .mm-bento > .mm-b-tile .conflict-desc {
+        margin: 0 0 10px !important; font-size: 0.8rem !important; line-height: 1.5 !important;
+        display: -webkit-box !important; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    body .mm-bento > .mm-b-wide > p { margin: 0 0 12px !important; font-size: 0.92rem !important; line-height: 1.6 !important; }
+    body #downloads > .mm-bento > .mm-b-tile > h3 { margin: 0 0 6px !important; font-size: 0.98rem !important; }
+    body #downloads > .mm-bento > .mm-b-tile > p { margin: 0 0 10px !important; font-size: 0.8rem !important; line-height: 1.5 !important; }
+    /* links and buttons sit at the bottom */
+    body .mm-bento > * > :is(a, button):last-child, body .mm-bento > * > .category-impact:last-child,
+    body .mm-bento > * > .collection-count:last-child { margin-top: auto !important; }
+    body .mm-bento > .mm-b-tile > :is(button, a):is(.pray-btn, .prayer-btn, .program-btn, .crisis-btn) {
+        width: 100% !important; height: 38px !important; min-height: 0 !important; padding: 0 8px !important; justify-content: center !important;
+        font-size: 0.74rem !important; letter-spacing: 0.04em !important;
+    }
+    body .mm-bento > .mm-b-tile > :is(.material-link, .respond-link, .service-link) { font-size: 0.78rem !important; }
+    body .mm-bento > .mm-b-tile > .category-impact { font-size: 0.72rem !important; line-height: 1.4 !important; }
+    body .mm-bento > .mm-b-tile > .card-tag { margin-bottom: 10px !important; padding: 5px 9px !important; font-size: 0.56rem !important; }
+    /* never again: prayer counter */
+    body .mm-bento > .mm-b-tile .prayer-count { margin: 4px 0 0 !important; font-size: 1.5rem !important; line-height: 1 !important; }
+    body .mm-bento > .mm-b-tile .prayer-count + div { margin-bottom: 10px !important; font-size: 0.68rem !important; }
+    /* testimonies */
+    body .mm-bento > .mm-b-tile :is(.testimony-text, .testimonial-text) {
+        margin: 0 0 12px !important; font-size: 0.86rem !important; line-height: 1.5 !important;
+        display: -webkit-box !important; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    body .mm-bento > .mm-b-wide :is(.testimony-text, .testimonial-text) { font-size: 1.05rem !important; line-height: 1.55 !important; }
+    body .mm-bento > .mm-b-tile :is(.testimony-author, .testimonial-author) { margin-top: auto !important; gap: 8px !important; }
+    body .mm-bento > .mm-b-tile :is(.testimony-avatar, .testimonial-avatar) { width: 30px !important; height: 30px !important; flex: 0 0 30px !important; }
+    body .mm-bento > .mm-b-tile :is(.testimony-name, .testimonial-name) { font-size: 0.78rem !important; }
+    body .mm-bento > .mm-b-tile :is(.testimony-role, .testimonial-trip) { font-size: 0.66rem !important; line-height: 1.35 !important; }
+    body .mm-bento > .mm-b-tile .testimonial-stars { margin-bottom: 8px !important; font-size: 0.7rem !important; }
+    /* never again: conflict reports */
+    body .mm-bento > .conflict-card .conflict-header { flex-direction: column-reverse !important; align-items: flex-start !important; gap: 8px !important; margin-bottom: 6px !important; }
+    body .mm-bento > .mm-b-tile .conflict-badge { padding: 3px 8px !important; font-size: 0.58rem !important; }
+    body .mm-bento > .mm-b-tile .conflict-meta { flex-direction: column !important; gap: 2px !important; margin-bottom: 8px !important; font-size: 0.68rem !important; }
+    body .mm-bento > .mm-b-tile .conflict-meta span { font-size: 0.68rem !important; }
+    body .mm-bento > .mm-b-tile .conflict-footer { margin-top: auto !important; padding-top: 8px !important; }
+    body .mm-bento > .mm-b-tile .conflict-source { display: none !important; }
+    body .mm-bento > .mm-b-tile .conflict-action { font-size: 0.74rem !important; }
+    /* gospel revolution: impact numbers */
+    body .mm-bento > .impact-card .impact-number { font-size: 1.7rem !important; line-height: 1 !important; }
+    body .mm-bento > .mm-b-wide.impact-card { display: grid !important; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center !important; }
+    body .mm-bento > .mm-b-wide.impact-card > .impact-icon { grid-row: 1 / span 2; margin: 0 !important; }
+    body .mm-bento > .mm-b-wide.impact-card .impact-number { font-size: 2.1rem !important; }
+    body .mm-bento > .impact-card .impact-label { font-size: 0.64rem !important; letter-spacing: 0.14em !important; }
+    /* ministry school: programs & fees keep their checklists, smaller */
+    body .mm-bento > :is(.program-card, .tuition-card) > :is(.program-badge, .program-duration) { margin: 0 0 10px !important; padding: 4px 10px !important; font-size: 0.62rem !important; }
+    body .mm-bento > .mm-b-tile:is(.program-card, .tuition-card) > :is(ul, .program-features, .tuition-features) { width: 100%; margin: 0 0 12px !important; padding: 0 !important; }
+    body .mm-bento > .mm-b-tile:is(.program-card, .tuition-card) li {
+        gap: 6px !important; padding: 5px 0 !important; font-size: 0.72rem !important; line-height: 1.35 !important; text-align: left !important;
+    }
+    body .mm-bento > .mm-b-tile:is(.program-card, .tuition-card) li i { font-size: 0.62rem !important; margin-top: 3px; }
+    body .mm-bento > .mm-b-tile.tuition-card .tuition-price { margin: 0 0 8px !important; font-size: 1.7rem !important; }
+    body .mm-bento > .mm-b-wide.tuition-card .tuition-price { font-size: 2.3rem !important; }
+    body .mm-bento > .mm-b-tile.program-card > p, body .mm-bento > .mm-b-tile.tuition-card > p { -webkit-line-clamp: 3; }
+    body .mm-bento > :is(.program-card, .tuition-card) .program-btn { width: 100% !important; text-align: center !important; }
+    body .mm-bento > .mm-b-wide:is(.program-card, .tuition-card) li { text-align: left !important; }
+
+    /* ---------- 2. Picture-on-top cards ---------- */
+    body .mm-bento > :is(.event-card, .story-card, .course-card, .campaign-card, .feed-card, .crisis-card, .publication-card, .tour-card, .site-card, .teaching-card) {
+        display: flex !important; flex-direction: column !important; height: auto !important; min-height: 0 !important; padding: 0 !important;
+    }
+    body .mm-bento > .mm-b-tile > :is(.event-card-image, .story-image, .course-image, .campaign-image, .feed-media, .crisis-image, .publication-cover, .tour-image, .site-image, .teaching-thumb) {
+        position: relative; height: 112px !important; min-height: 0 !important; aspect-ratio: auto !important; flex: 0 0 auto;
+    }
+    body .mm-bento > .mm-b-wide > :is(.event-card-image, .story-image, .course-image, .campaign-image, .feed-media, .crisis-image, .publication-cover, .tour-image, .site-image, .teaching-thumb) {
+        position: relative; height: 176px !important; min-height: 0 !important; aspect-ratio: auto !important; flex: 0 0 auto;
+    }
+    body .mm-bento > * > :is(.event-card-image, .story-image, .course-image, .campaign-image, .feed-media, .crisis-image, .publication-cover, .tour-image, .site-image, .teaching-thumb) > img {
+        width: 100% !important; height: 100% !important; object-fit: cover;
+    }
+    body .mm-bento > .mm-b-tile > :is(.event-card-content, .story-body, .course-body, .campaign-content, .feed-content, .crisis-content, .publication-info, .tour-body, .site-content, .teaching-info) {
+        display: flex !important; flex-direction: column !important; flex: 1 1 auto; padding: 12px !important; text-align: left !important;
+    }
+    body .mm-bento > .mm-b-wide > :is(.event-card-content, .story-body, .course-body, .campaign-content, .feed-content, .crisis-content, .publication-info, .tour-body, .site-content, .teaching-info) {
+        display: flex !important; flex-direction: column !important; padding: 16px 18px 18px !important; text-align: left !important;
+    }
+    body .mm-bento > .mm-b-tile :is(.event-card-content, .story-body, .course-body, .campaign-content, .feed-content, .crisis-content, .publication-info, .tour-body, .site-content, .teaching-info) :is(h3, h4) {
+        margin: 0 0 6px !important; font-family: var(--mm-sans) !important; font-size: 0.95rem !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: 0 !important;
+    }
+    body .mm-bento > .mm-b-wide :is(.event-card-content, .story-body, .course-body, .campaign-content, .feed-content, .crisis-content, .publication-info, .tour-body, .site-content, .teaching-info) :is(h3, h4) {
+        margin: 0 0 8px !important; font-size: 1.4rem !important; line-height: 1.15 !important;
+    }
+    body .mm-bento > .mm-b-tile :is(.event-card-content, .story-body, .campaign-content, .feed-content, .crisis-content, .publication-info, .tour-body, .site-content, .teaching-info) p {
+        margin: 0 0 8px !important; font-size: 0.76rem !important; line-height: 1.45 !important;
+        display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    body .mm-bento > .mm-b-wide :is(.event-card-content, .story-body, .campaign-content, .feed-content, .crisis-content, .publication-info, .tour-body, .site-content, .teaching-info) p {
+        margin: 0 0 10px !important; font-size: 0.88rem !important; line-height: 1.55 !important;
+        display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    /* small meta lines */
+    body .mm-bento > .mm-b-tile :is(.event-meta, .campaign-meta, .feed-header, .crisis-meta, .tour-meta, .course-teacher, .crisis-location, .teaching-category, .publication-tag) {
+        flex-wrap: wrap !important; gap: 2px 8px !important; margin: 0 0 6px !important; padding: 0 !important; border: 0 !important; font-size: 0.66rem !important;
+    }
+    body .mm-bento > .mm-b-tile :is(.event-meta, .campaign-meta, .feed-header, .crisis-meta, .tour-meta) * { font-size: 0.66rem !important; }
+    body .mm-bento > .mm-b-tile :is(.event-card-content, .campaign-content, .crisis-content) > :is(.campaign-meta, .crisis-meta) { margin-top: auto !important; }
+    /* buttons and footers */
+    body .mm-bento > .mm-b-tile :is(.event-btn, .crisis-btn, .tour-cta) {
+        width: 100% !important; height: 36px !important; min-height: 0 !important; margin-top: auto !important; padding: 0 8px !important;
+        justify-content: center !important; font-size: 0.72rem !important;
+    }
+    body .mm-bento > .mm-b-tile .tour-footer { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; margin-top: auto !important; padding-top: 8px !important; }
+    body .mm-bento > .mm-b-tile .tour-price { font-size: 1.15rem !important; line-height: 1.1 !important; }
+    body .mm-bento > .mm-b-tile .tour-price * { font-size: 0.66rem !important; }
+    body .mm-bento > .mm-b-tile :is(.feed-footer, .course-footer) { margin-top: auto !important; padding-top: 8px !important; gap: 6px !important; flex-wrap: wrap; }
+    body .mm-bento > .mm-b-tile .feed-actions, body .mm-bento > .mm-b-tile .course-arrow { display: none !important; }
+    body .mm-bento > .mm-b-tile .feed-verified { font-size: 0.64rem !important; }
+    body .mm-bento > .mm-b-tile .course-scripture { margin: 0 0 6px !important; font-size: 0.72rem !important; }
+    body .mm-bento > .mm-b-tile .course-progress { font-size: 0.66rem !important; }
+    body .mm-bento > .mm-b-tile .story-progress { margin-top: auto !important; }
+    body .mm-bento > .mm-b-tile .story-progress-header { font-size: 0.62rem !important; flex-wrap: wrap; gap: 2px 6px; }
+    body .mm-bento > .mm-b-tile .site-scripture { margin: 0 0 6px !important; font-size: 0.72rem !important; line-height: 1.4 !important; }
+    body .mm-bento > .mm-b-tile .site-highlights { display: none !important; }
+    body .mm-bento > .mm-b-wide .site-highlights { gap: 6px !important; }
+    /* badges on pictures */
+    body .mm-bento > .mm-b-tile :is(.event-date-badge) { transform: scale(0.75); transform-origin: top left; }
+    body .mm-bento > .mm-b-tile :is(.campaign-badge, .feed-media-badge, .crisis-urgency, .tour-badge, .course-sessions, .event-status) {
+        padding: 3px 8px !important; font-size: 0.56rem !important; top: 8px !important;
+    }
+    body .mm-bento > .mm-b-tile .teaching-duration { font-size: 0.56rem !important; }
+    body .mm-bento > .mm-b-tile .play-icon { width: 34px !important; height: 34px !important; font-size: 0.75rem !important; }
+    body .mm-bento > .mm-b-tile .feed-media-type { width: 28px !important; height: 28px !important; font-size: 0.7rem !important; }
+
+    /* ---------- 3. Picture-behind cards ---------- */
+    body .mm-bento > :is(.work-card, .operation-card, .pathway-card) { position: relative !important; height: 210px !important; min-height: 0 !important; }
+    body .mm-bento > .mm-b-wide:is(.work-card, .operation-card, .pathway-card) { height: 232px !important; }
+    body .mm-bento > * :is(.work-card-content, .operation-content, .pathway-content) { padding: 14px !important; transform: none !important; }
+    body .mm-bento > .mm-b-wide :is(.work-card-content, .operation-content, .pathway-content) { padding: 18px !important; }
+    body .mm-bento > * .work-card-arrow { display: none !important; }
+    body .mm-bento > * .work-icon { width: 34px !important; height: 34px !important; margin-bottom: 8px !important; font-size: 0.85rem !important; border-radius: 10px !important; }
+    body .mm-bento > .mm-b-tile :is(.work-card-content, .operation-content, .pathway-content) :is(h3, h4) {
+        margin: 0 0 4px !important; font-family: var(--mm-sans) !important; font-size: 0.98rem !important; font-weight: 600 !important; line-height: 1.25 !important;
+    }
+    body .mm-bento > .mm-b-wide :is(.work-card-content, .operation-content, .pathway-content) :is(h3, h4) { margin: 0 0 6px !important; font-size: 1.45rem !important; line-height: 1.12 !important; }
+    body .mm-bento > * :is(.work-card-content, .operation-content, .pathway-content) p {
+        margin: 0 !important; font-size: 0.76rem !important; line-height: 1.45 !important;
+        display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    body .mm-bento > .mm-b-wide :is(.work-card-content, .operation-content, .pathway-content) p { font-size: 0.86rem !important; -webkit-line-clamp: 3; }
+    body .mm-bento > * :is(.operation-badge, .pathway-tag) { margin-bottom: 6px !important; padding: 3px 8px !important; font-size: 0.56rem !important; }
+    body .mm-bento > .mm-b-tile .pathway-meta { display: none !important; }
+
+    /* ---------- 4. People: wide cards side by side, tiles in between ---------- */
+    body .mm-bento > .mm-b-wide:is(.team-card, .faculty-card) { display: grid !important; grid-template-columns: 42% minmax(0, 1fr); align-items: stretch; }
+    body .mm-bento > .mm-b-wide:is(.team-card, .faculty-card) > :is(.team-card-image, .faculty-image) { aspect-ratio: auto !important; height: 100% !important; min-height: 200px; }
+    body .mm-bento > .mm-b-wide:is(.team-card, .faculty-card) > :is(.team-card-content, .faculty-info) { display: flex; flex-direction: column; justify-content: center; padding: 16px !important; }
+    body .mm-bento > .mm-b-wide:is(.team-card, .faculty-card) :is(h3, h4) { font-size: 1.15rem !important; }
+    body .mm-bento > .mm-b-wide:is(.team-card, .faculty-card) p { -webkit-line-clamp: 6 !important; font-size: 0.84rem !important; }
+
+    /* ---------- 5. Store page: first and last book wide ---------- */
+    body #booksContainer > .mm-b-wide { flex-direction: row !important; min-height: 190px; }
+    body #booksContainer > .mm-b-wide:last-child { flex-direction: row-reverse !important; }
+    body #booksContainer > .mm-b-wide .book-cover { flex: 0 0 44%; width: 44% !important; aspect-ratio: auto !important; }
+    body #booksContainer > .mm-b-wide .book-content { display: flex; flex-direction: column; justify-content: center; padding: 16px !important; }
+    body #booksContainer > .mm-b-wide .book-title { font-size: 1.35rem; }
+    body #booksContainer > .mm-b-wide .book-subtitle { display: block !important; margin-bottom: 10px; font-size: 0.8rem; }
+
+    /* ---------- 6. Watch categories and store collections ---------- */
+    body .categories-grid.mm-bento > .category-card { height: 128px !important; }
+    body .categories-grid.mm-bento > .mm-b-wide { height: 150px !important; }
+    body .categories-grid.mm-bento > .mm-b-wide .category-title { font-size: 1.35rem !important; }
+}
+@media (max-width: 767px) {
+    /* Number strips (Global Response, Compassion Works): tidy two-by-two with hairlines */
+    body section.impact-section:not(#impact) .impact-grid {
+        display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; width: 100% !important; max-width: none !important;
+        margin: 0 !important; padding: 0 !important; border-top: 1px solid var(--mm-line-2) !important; background: none !important;
+    }
+    body section.impact-section:not(#impact) .impact-grid > .impact-divider { display: none !important; }
+    body section.impact-section:not(#impact) .impact-grid > :is(.impact-card, .impact-item) {
+        display: block !important; margin: 0 !important; padding: 18px 0 16px !important; min-height: 0 !important; height: auto !important; text-align: left !important;
+        border: 0 !important; border-bottom: 1px solid var(--mm-line) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+        transform: none !important; opacity: 1 !important;
+    }
+    body section.impact-section:not(#impact) .impact-grid > .impact-card:nth-child(even),
+    body section.impact-section:not(#impact) .impact-grid > .impact-item:nth-child(4n+3) { padding-left: 16px !important; border-left: 1px solid var(--mm-line) !important; }
+    body section.impact-section:not(#impact) .impact-grid > .impact-card::after { display: none !important; }
+    body section.impact-section:not(#impact) .impact-grid .impact-number { margin: 0 !important; font-family: var(--mm-serif) !important; font-size: 2.1rem !important; line-height: 1 !important; text-align: left !important; }
+    body section.impact-section:not(#impact) .impact-grid .impact-label {
+        margin: 8px 0 0 !important; font: 600 0.64rem/1.35 var(--mm-sans) !important; letter-spacing: 0.16em !important; text-transform: uppercase !important;
+        color: var(--mm-text-3) !important; text-align: left !important;
+    }
+    body section.impact-section:not(#impact) .impact-grid .impact-icon { display: none !important; }
+}
+@media (max-width: 767px) {
+    body #worldMap.mm-bento > * { text-align: left !important; align-items: flex-start !important; padding: 14px !important; }
+    body #worldMap.mm-bento > * * { text-align: left !important; justify-content: flex-start !important; }
+}
+@media (max-width: 767px) {
+    /* Cards hidden by a page filter (tours, courses…) stay hidden */
+    body .mm-bento.mm-bento.mm-bento > [style*="display: none"], body .mm-bento.mm-bento.mm-bento > [style*="display:none"] { display: none !important; }
+}
+@media (max-width: 767px) {
+    /* Store: the search/filter bar scrolls with the page (sticky it covered a third of the screen) */
+    body[data-page="items"] .search-section { position: static !important; top: auto !important; }
 }
