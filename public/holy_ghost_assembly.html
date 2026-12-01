@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Holy Ghost Assembly | Messianic Mandate</title>
+    <title>Holy Ghost Assembly | Messianic Realities</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -692,9 +692,24 @@
         display: none !important;
     }
 </style>
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Where the Spirit moves freely, lives are transformed, and the fire of God ignites a generation. Join us as we gather in the power and presence of the Holy…">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/holy_ghost_assembly.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Holy Ghost Assembly | Messianic Realities">
+    <meta property="og:description" content="Where the Spirit moves freely, lives are transformed, and the fire of God ignites a generation. Join us as we gather in the power and presence of the Holy…">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/holy_ghost_assembly.html">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="holy_ghost_assembly">
     <!-- Film Grain Overlay -->
     <div class="grain-overlay"></div>
     <div class="vignette"></div>
@@ -704,36 +719,32 @@
     <div class="cursor-dot" id="cursorDot"></div>
 
     <!-- Navigation -->
-    <nav id="navbar" class="scrolled" style="background: rgba(5,5,5,0.85); backdrop-filter: blur(20px);">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                <div class="logo-text">
-                    <span class="logo-title">Messianic Mandate</span>
-                    <span class="logo-subtitle">Powered by WHARM</span>
-                </div>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#ministries" class="nav-link">Ministries</a></li>
-                <li><a href="index.html#calendar" class="nav-link">Calendar</a></li>
-                <li><a href="index.html#resources" class="nav-link">Resources</a></li>
-                <li><a href="index.html#live" class="nav-link">Live</a></li>
-                <li><a href="index.html#give" class="nav-link">Give</a></li>
-                <li style="margin-left: 1rem;">
-                    <button class="nav-cta" onclick="window.location.href='about_church.html'">
-                        About the Church
-                    </button>
-                </li>
-            </ul>
+    <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="index.html#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="index.html#torah">Torah</a>
+            <a href="index.html#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
         </div>
-    </nav>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+<span id="navbar" hidden aria-hidden="true"></span>
 
     <!-- Page Hero -->
     <section class="page-hero" id="home">
         <div class="page-hero-bg">
-            <img src="images/holy-ghost-assembly.jpg" alt="Holy Ghost Assembly worship gathering">
+            <img src="images/opt/holy-ghost-assembly.webp" alt="Holy Ghost Assembly worship gathering" loading="lazy" decoding="async">
         </div>
         <div class="hero-particles" id="particles"></div>
 
@@ -798,7 +809,7 @@
             <!-- Event 1 -->
             <div class="event-card">
                 <div class="event-card-image">
-                    <img src="images/FB_IMG_1778417791684.jpg" alt="Global Holy Ghost Crusade">
+                    <img src="images/opt/FB_IMG_1778417791684.webp" alt="Global Holy Ghost Crusade" loading="lazy" decoding="async">
                     <div class="event-date-badge">
                         <span class="month">JUN</span>
                         <span class="day">15</span>
@@ -820,7 +831,7 @@
             <!-- Event 2 -->
             <div class="event-card">
                 <div class="event-card-image">
-                    <img src="images/FB_IMG_1778417807706.jpg" alt="Night of Divine Encounter">
+                    <img src="images/opt/FB_IMG_1778417807706.webp" alt="Night of Divine Encounter" loading="lazy" decoding="async">
                     <div class="event-date-badge">
                         <span class="month">MAY</span>
                         <span class="day">30</span>
@@ -842,7 +853,7 @@
             <!-- Event 3 -->
             <div class="event-card">
                 <div class="event-card-image">
-                    <img src="images/FB_IMG_1778417873326.jpg" alt="Leadership Summit">
+                    <img src="images/opt/FB_IMG_1778417873326.webp" alt="Leadership Summit" loading="lazy" decoding="async">
                     <div class="event-date-badge">
                         <span class="month">JUL</span>
                         <span class="day">10</span>
@@ -864,7 +875,7 @@
             <!-- Event 4 -->
             <div class="event-card">
                 <div class="event-card-image">
-                    <img src="images/FB_IMG_1778417815014.jpg" alt="Youth Fire Conference">
+                    <img src="images/opt/FB_IMG_1778417815014.webp" alt="Youth Fire Conference" loading="lazy" decoding="async">
                     <div class="event-date-badge">
                         <span class="month">AUG</span>
                         <span class="day">20</span>
@@ -886,7 +897,7 @@
             <!-- Event 5 -->
             <div class="event-card">
                 <div class="event-card-image">
-                    <img src="images/hassan-kibwana-Q3A3En_7HM4-unsplash.jpg" alt="Mission Trip Kenya">
+                    <img src="images/opt/hassan-kibwana-Q3A3En_7HM4-unsplash.webp" alt="Mission Trip Kenya" loading="lazy" decoding="async">
                     <div class="event-date-badge">
                         <span class="month">JUL</span>
                         <span class="day">25</span>
@@ -908,7 +919,7 @@
             <!-- Event 6 -->
             <div class="event-card">
                 <div class="event-card-image">
-                    <img src="images/emmanuel-offei-bOrjvtn7aY0-unsplash.jpg" alt="School of the Spirit">
+                    <img src="images/opt/emmanuel-offei-bOrjvtn7aY0-unsplash.webp" alt="School of the Spirit" loading="lazy" decoding="async">
                     <div class="event-date-badge">
                         <span class="month">SEP</span>
                         <span class="day">05</span>
@@ -933,12 +944,12 @@
     <section class="about-preview" id="about">
         <div class="about-preview-grid">
             <div class="about-preview-image">
-                <img src="images/holy-ghost-assembly.jpg" alt="Holy Ghost Assembly congregation">
+                <img src="images/opt/holy-ghost-assembly.webp" alt="Holy Ghost Assembly congregation" loading="lazy" decoding="async">
             </div>
             <div class="about-preview-content">
                 <span class="section-eyebrow" style="justify-content: flex-start; margin-bottom: 1.5rem;">Who We Are</span>
                 <h2>Rooted in Faith.<br>Reaching the World.</h2>
-                <p>Holy Ghost Assembly is the flagship congregation of Messianic Mandate. Founded under a divine mandate to raise a generation of Spirit-filled believers, we are a community where the supernatural is normal, faith is contagious, and every life is destined for greatness in God.</p>
+                <p>Holy Ghost Assembly is the flagship congregation of Messianic Realities. Founded under a divine mandate to raise a generation of Spirit-filled believers, we are a community where the supernatural is normal, faith is contagious, and every life is destined for greatness in God.</p>
 
                 <div class="about-preview-stats">
                     <div class="stat-item">
@@ -1096,63 +1107,59 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <div class="logo-icon"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                    <div class="logo-text">
-                        <span class="logo-title">Messianic Mandate</span>
-                        <span class="logo-subtitle">Powered by WHARM</span>
-                    </div>
-                </a>
+    <footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
                 <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-
-            <div class="footer-links">
-                <h4>Assembly</h4>
+            <div>
+                <h2>Explore</h2>
                 <ul>
-                    <li><a href="about_church.html">About the Church</a></li>
-                    <li><a href="#events">Upcoming Events</a></li>
-                    <li><a href="#about">Our Story</a></li>
-                    <li><a href="#">Service Times</a></li>
-                    <li><a href="#">Plan a Visit</a></li>
+                    <li><a href="about_church.html">About the church</a></li>
+                    <li><a href="index.html#ministries">Ministries</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="index.html#torah">Weekly Torah</a></li>
+                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>Connect</h4>
+            <div>
+                <h2>Get involved</h2>
                 <ul>
-                    <li><a href="#">Prayer Request</a></li>
-                    <li><a href="#">Testimonies</a></li>
-                    <li><a href="index.html#give">Give</a></li>
-                    <li><a href="#">Volunteer</a></li>
-                    <li><a href="#">Membership</a></li>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
+                    <li><a href="ministry_school.html">Ministry School</a></li>
+                    <li><a href="divine_episodes.html">Testimonies</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>Contact</h4>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</li>
-                    <li><i class="fas fa-phone"></i> +234 (0) 800 123 4567</li>
-                    <li><i class="fas fa-envelope"></i> assembly@whgrministry.org</li>
-                    <li><i class="fas fa-clock"></i> Sun: 8AM, 10:30AM & 5PM WAT</li>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
                 </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
             </div>
         </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Messianic Mandate. All rights reserved.</p>
-            <p>Holy Ghost Assembly — <i class="fas fa-fire" style="color: var(--color-gold);"></i> A Fire-Filled Community</p>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <!-- Modal -->
     <div class="modal" id="modal">
@@ -1242,12 +1249,7 @@
                 initParticles();
             }, 2000);
         });
-
-        // Scroll top button
-        const scrollTopBtn = document.getElementById('scrollTop');
-        window.addEventListener('scroll', () => {
-            scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
-        });
+        // Scroll-top button is handled by script.js
     </script>
 
     <!-- Phone: 2-up compact cards to match index 'Our Ministries' grid (20260621) -->
@@ -1285,6 +1287,6 @@
         .event-btn{font-size:0.72rem;}
       }
     </style>
-    <script src="site-mobile.js?v=2"></script>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>

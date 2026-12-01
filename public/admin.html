@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | Messianic Mandate</title>
+<title>Admin Dashboard | Messianic Realities</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="images/logowtb.png">
+<link rel="icon" type="image/png" href="images/opt/logowtb.webp">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -94,9 +94,9 @@
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
-    <img src="images/logowtb.png" alt="logo">
+    <img src="images/opt/logowtb.webp" alt="logo" loading="lazy" decoding="async">
     <h1>Admin Dashboard</h1>
-    <p>Messianic Mandate &middot; restricted access</p>
+    <p>Messianic Realities &middot; restricted access</p>
     <form id="loginForm">
       <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required>
       <div class="login-err" id="loginErr"></div>
@@ -108,7 +108,7 @@
 <!-- DASHBOARD -->
 <div id="dash" class="hidden">
   <div class="topnav">
-    <div class="brand"><img src="images/logowtb.png" alt=""> Admin</div>
+    <div class="brand"><img src="images/opt/logowtb.webp" alt="" loading="lazy" decoding="async"> Admin</div>
     <div class="right">
       <span class="tag" id="modeTag">Sample data</span>
       <button class="btn ghost" id="refreshBtn"><i class="fas fa-rotate"></i> Refresh</button>
@@ -130,7 +130,9 @@
     <!-- Tabs -->
     <div class="tabs" id="tabs">
       <button data-tab="orders" class="active"><i class="fas fa-sack-dollar"></i> Sales &amp; Donations</button>
+      <button data-tab="prayer_requests"><i class="fas fa-hands-praying"></i> Prayer requests</button>
       <button data-tab="registrations"><i class="fas fa-user-plus"></i> Registrations</button>
+      <button data-tab="subscribers"><i class="fas fa-envelope-open-text"></i> Newsletter</button>
       <button data-tab="expenses"><i class="fas fa-money-bill-transfer"></i> Expenses (out)</button>
     </div>
 
@@ -188,6 +190,21 @@ const COLUMNS = {
     {k:'detail',label:'Choice',fmt:(v,r)=>regDetail(r)},
     {k:'status',label:'Status',fmt:v=>pill(v,v)}
   ],
+  prayer_requests: [
+    {k:'createdAt',label:'Date',fmt:fmtDate},
+    {k:'name',label:'Name'},
+    {k:'email',label:'Email'},
+    {k:'phone',label:'Phone'},
+    {k:'category',label:'Category',fmt:v=>pill(v,v)},
+    {k:'title',label:'Title'},
+    {k:'request',label:'Request',fmt:v=>'<span class="req" title="'+esc(v)+'">'+esc(String(v||'').slice(0,140))+(String(v||'').length>140?'…':'')+'</span>'}
+  ],
+  subscribers: [
+    {k:'createdAt',label:'Date',fmt:fmtDate},
+    {k:'name',label:'Name'},
+    {k:'email',label:'Email'},
+    {k:'source',label:'Signed up on'}
+  ],
   expenses: [
     {k:'createdAt',label:'Date',fmt:fmtDate},
     {k:'reference',label:'Ref'},
@@ -214,6 +231,16 @@ const FILTERS = {
     {k:'status',label:'Status',type:'select',opts:[['','All'],['new','New']]},
     {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
   ],
+  prayer_requests: [
+    {k:'q',label:'Search',type:'text'},
+    {k:'category',label:'Category',type:'select',opts:[['','All'],['healing','Healing'],['financial','Financial'],['family','Family'],['deliverance','Deliverance'],['career','Career'],['salvation','Salvation'],['ministry','Ministry'],['other','Other']]},
+    {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
+  ],
+  subscribers: [
+    {k:'q',label:'Search',type:'text'},
+    {k:'source',label:'Signed up on',type:'select',opts:[['','All'],['home','Home page'],['store','Store page']]},
+    {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
+  ],
   expenses: [
     {k:'q',label:'Search',type:'text'},
     {k:'status',label:'Status',type:'select',opts:[['','All'],['paid','Paid'],['pending','Pending']]},
@@ -224,12 +251,14 @@ const FILTERS = {
 let OPT = null;
 
 function fmtDate(v){ const d=new Date(v); return d.toLocaleDateString(undefined,{year:'2-digit',month:'short',day:'numeric'}); }
-function pill(cls,txt){ return '<span class="pill '+cls+'">'+txt+'</span>'; }
+function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pill(cls,txt){ return '<span class="pill '+esc(String(cls||'').replace(/[^a-z0-9_-]/gi,''))+'">'+esc(txt)+'</span>'; }
 function labelOf(list,id){ const o=(list||[]).find(x=>x.id===id); return o?o.label:id; }
 function regDetail(r){
-  if(r.type==='event') return labelOf(OPT&&OPT.EVENTS,r.event)+(r.attendees?(' &middot; '+r.attendees+' pax'):'');
-  if(r.type==='program') return labelOf(OPT&&OPT.PROGRAMS,r.program);
-  if(r.type==='volunteer') return labelOf(OPT&&OPT.VOLUNTEER_ROLES,r.role);
+  if(r.type==='event') return esc(labelOf(OPT&&OPT.EVENTS,r.event))+(r.attendees?(' &middot; '+esc(r.attendees)+' pax'):'');
+  if(r.type==='program') return esc(labelOf(OPT&&OPT.PROGRAMS,r.program));
+  if(r.type==='volunteer') return esc(labelOf(OPT&&OPT.VOLUNTEER_ROLES,r.role));
   return '';
 }
 
@@ -255,7 +284,7 @@ async function loadSummary(){
     card('income','Income (in)','fa-arrow-down',money(d.incomeTotal),'Sales '+money(d.salesTotal)+' &middot; Donations '+money(d.donationsTotal)),
     card('expense','Expenses (out)','fa-arrow-up',money(d.expenseTotal),d.counts.expenses+' records'),
     card('net','Net balance','fa-scale-balanced',money(d.net),'Income minus expenses'),
-    card('','Activity','fa-list-check',d.counts.orders+' orders',d.counts.registrations+' registrations &middot; '+d.counts.pendingOrders+' pending')
+    card('','Activity','fa-list-check',plural(d.counts.prayer_requests||0,'prayer request'),plural(d.counts.registrations||0,'registration')+' &middot; '+plural(d.counts.subscribers||0,'subscriber'))
   ].join('');
   renderChart(d.months||[]);
 }
@@ -296,7 +325,7 @@ async function loadTable(){
   if(!d.rows.length){ $('#tbody').innerHTML='<tr><td colspan="'+cols.length+'"><div class="empty">No records match your filters.</div></td></tr>'; }
   else $('#tbody').innerHTML = d.rows.map(r=>'<tr>'+cols.map(c=>{
     const raw = r[c.k];
-    return '<td>'+(c.fmt?c.fmt(raw,r):(raw==null?'':raw))+'</td>';
+    return '<td>'+(c.fmt?c.fmt(raw,r):esc(raw))+'</td>';
   }).join('')+'</tr>').join('');
   $('#pageInfo').textContent = 'Showing '+d.rows.length+' of '+d.total+' &middot; page '+d.page+'/'+d.pages;
   $('#pageInfo').innerHTML = 'Showing '+d.rows.length+' of '+d.total+' &middot; page '+d.page+' / '+d.pages;
@@ -350,6 +379,6 @@ $('#loginForm').addEventListener('submit', async (e)=>{
 // auto-enter if token present
 if(token){ showDash(); boot().catch(()=>logout()); }
 </script>
-    <script src="site-mobile.js?v=2"></script>
+    
 </body>
 </html>

@@ -6,7 +6,7 @@ function initImageFallbacks() {
         img.addEventListener('error', () => {
             if (!img.dataset.fallbackApplied) {
                 img.dataset.fallbackApplied = '1';
-                img.src = 'images/hero-worship.jpg';
+                img.src = 'images/opt/hero-1000.webp';
             }
         });
     });
@@ -355,53 +355,58 @@ if (navbar) {
 
 // ==================== TORAH PORTIONS DATA ====================
 const torahPortions = [
-    { week: "Bereisheet", hebrew: "בראשית", torah: "Genesis 1:1–6:8", prophets: "Isaiah 42:5–43:10", gospel: "John 1:1-18", date: "October 18, 2025" },
-    { week: "Noach", hebrew: "נח", torah: "Genesis 6:9–11:32", prophets: "Isaiah 54:1–55:5", gospel: "Matthew 24:36-46", date: "October 25, 2025" },
-    { week: "Lech Lecha", hebrew: "לך לך", torah: "Genesis 12:1–17:27", prophets: "Isaiah 40:27–41:16", gospel: "Romans 4:1-25", date: "November 1, 2025" },
-    { week: "Vayera", hebrew: "וירא", torah: "Genesis 18:1–22:24", prophets: "2 Kings 4:1-37", gospel: "Luke 17:26-37", date: "November 8, 2025" },
-    { week: "Chayei Sarah", hebrew: "חיי שרה", torah: "Genesis 23:1–25:18", prophets: "1 Kings 1:1-31", gospel: "Matthew 1:1-17", date: "November 15, 2025" },
-    { week: "Toldot", hebrew: "תולדות", torah: "Genesis 25:19–28:9", prophets: "Malachi 1:1–2:7", gospel: "Romans 9:1-31", date: "November 22, 2025" },
-    { week: "Vayetzei", hebrew: "ויצא", torah: "Genesis 28:10–32:3", prophets: "Hosea 12:12–14:9", gospel: "John 1:19-51", date: "November 29, 2025" },
-    { week: "Vayishlach", hebrew: "וישלח", torah: "Genesis 32:4–36:43", prophets: "Obadiah 1:1-21", gospel: "Hebrews 11:11-20", date: "December 6, 2025" },
-    { week: "Vayeshev", hebrew: "וישב", torah: "Genesis 37:1–40:23", prophets: "Amos 2:6–3:8", gospel: "Matthew 1:1-6", date: "December 13, 2025" },
-    { week: "Miketz", hebrew: "מקץ", torah: "Genesis 41:1–44:17", prophets: "1 Kings 3:15–4:1", gospel: "Romans 10:1-13", date: "December 20, 2025" },
-    { week: "Vayigash", hebrew: "ויגש", torah: "Genesis 44:18–47:27", prophets: "Ezekiel 37:15-28", gospel: "Ephesians 2:1-10", date: "December 27, 2025" },
-    { week: "Vayechi", hebrew: "ויחי", torah: "Genesis 47:28–50:26", prophets: "1 Kings 2:1-12", gospel: "Hebrews 11:21-22", date: "January 3, 2026" },
-    { week: "Shemot", hebrew: "שמות", torah: "Exodus 1:1–6:1", prophets: "Isaiah 27:6–28:13; 29:22-23", gospel: "Acts 7:17-35", date: "January 10, 2026" },
-    { week: "Va'era", hebrew: "וארא", torah: "Exodus 6:2–9:35", prophets: "Ezekiel 28:25–29:21", gospel: "Romans 9:14-33", date: "January 17, 2026" },
-    { week: "Bo", hebrew: "בא", torah: "Exodus 10:1–13:16", prophets: "Jeremiah 46:13-28", gospel: "Luke 22:7-30", date: "January 24, 2026" },
-    { week: "Beshalach", hebrew: "בשלח", torah: "Exodus 13:17–17:16", prophets: "Judges 4:4–5:31", gospel: "John 6:15-71", date: "January 31, 2026" },
-    { week: "Yitro", hebrew: "יתרו", torah: "Exodus 18:1–20:26", prophets: "Isaiah 6:1–7:6; 9:5-6", gospel: "Matthew 8:5-20", date: "February 7, 2026" },
-    { week: "Mishpatim", hebrew: "משפטים", torah: "Exodus 21:1–24:18", prophets: "Jeremiah 34:8-22; 33:25-26", gospel: "Matthew 5:38-42", date: "February 14, 2026" },
-    { week: "Terumah", hebrew: "תרומה", torah: "Exodus 25:1–27:19", prophets: "1 Kings 5:26–6:13", gospel: "2 Corinthians 9:1-15", date: "February 21, 2026" },
-    { week: "Tetzaveh", hebrew: "תצוה", torah: "Exodus 27:20–30:10", prophets: "Ezekiel 43:10-27", gospel: "Hebrews 13:10-17", date: "February 28, 2026" },
-    { week: "Ki Tisa", hebrew: "כי תשא", torah: "Exodus 30:11–34:35", prophets: "1 Kings 18:1-39", gospel: "2 Corinthians 3:1-18", date: "March 7, 2026" },
-    { week: "Vayak'hel-Pekudei", hebrew: "ויקהל-פקודי", torah: "Exodus 35:1–40:38", prophets: "1 Kings 7:13-26; 7:40-8:21", gospel: "1 Corinthians 3:11-18", date: "March 14, 2026" },
-    { week: "Vayikra", hebrew: "ויקרא", torah: "Leviticus 1:1–5:26", prophets: "Isaiah 43:21–44:23", gospel: "Hebrews 10:1-18", date: "March 21, 2026" },
-    { week: "Tzav", hebrew: "צו", torah: "Leviticus 6:1–8:36", prophets: "Jeremiah 7:21–8:3; 9:22-23", gospel: "Hebrews 7:23-8:6", date: "March 28, 2026" },
-    { week: "Shemini", hebrew: "שמיני", torah: "Leviticus 9:1–11:47", prophets: "2 Samuel 6:1–7:17", gospel: "Hebrews 8:1-6", date: "April 11, 2026" },
-    { week: "Tazria-Metzora", hebrew: "תזריע-מצורע", torah: "Leviticus 12:1–15:33", prophets: "2 Kings 4:42–5:19; 7:3-20", gospel: "Matthew 8:1-17", date: "April 18, 2026" },
-    { week: "Acharei Mot-Kedoshim", hebrew: "אחרי מות-קדושים", torah: "Leviticus 16:1–20:27", prophets: "Ezekiel 22:1-22; Amos 9:7-15", gospel: "1 Peter 1:13-16", date: "April 25, 2026" },
-    { week: "Emor", hebrew: "אמור", torah: "Leviticus 21:1–24:23", prophets: "Ezekiel 44:15-31", gospel: "1 Peter 2:4-10", date: "May 2, 2026" },
-    { week: "Behar-Bechukotai", hebrew: "בהר-בחקתי", torah: "Leviticus 25:1–27:34", prophets: "Jeremiah 16:19–17:14", gospel: "Luke 4:16-21", date: "May 9, 2026" },
-    { week: "Bamidbar", hebrew: "במדבר", torah: "Numbers 1:1–4:20", prophets: "Hosea 1:1–2:22", gospel: "Romans 9:22-33", date: "May 16, 2026" },
-    { week: "Nasso", hebrew: "נשא", torah: "Numbers 4:21–7:89", prophets: "Judges 13:2-5", gospel: "Acts 21:17-26", date: "May 30, 2026" },
-    { week: "Beha'alotcha", hebrew: "בהעלותך", torah: "Numbers 8:1–12:16", prophets: "Zechariah 2:10–4:7", gospel: "1 Corinthians 10:6-13", date: "June 6, 2026" },
-    { week: "Shelach", hebrew: "שלח", torah: "Numbers 13:1–15:41", prophets: "Joshua 2:1-24", gospel: "Hebrews 3:7–4:1", date: "June 13, 2026" },
-    { week: "Korach", hebrew: "קרח", torah: "Numbers 16:1–18:32", prophets: "1 Samuel 11:14–12:22", gospel: "Romans 13:1-7", date: "June 20, 2026" },
-    { week: "Chukat-Balak", hebrew: "חקת-בלק", torah: "Numbers 19:1–25:9", prophets: "Judges 11:1-33; Micah 5:6–6:8", gospel: "John 3:10-21", date: "June 27, 2026" },
-    { week: "Pinchas", hebrew: "פינחס", torah: "Numbers 25:10–30:1", prophets: "1 Kings 18:46–19:21", gospel: "Romans 11:2-32", date: "July 4, 2026" },
-    { week: "Mattot-Massei", hebrew: "מטות-מסעי", torah: "Numbers 30:1–36:13", prophets: "Jeremiah 1:1–2:28; 3:4; 4:1-2", gospel: "Matthew 5:33-37", date: "July 11, 2026" },
-    { week: "Devarim", hebrew: "דברים", torah: "Deuteronomy 1:1–3:22", prophets: "Isaiah 1:1-27", gospel: "Acts 9:1-21", date: "July 18, 2026" },
-    { week: "Va'etchanan", hebrew: "ואתחנן", torah: "Deuteronomy 3:23–7:11", prophets: "Isaiah 40:1-26", gospel: "Mark 12:28-34", date: "July 25, 2026" },
-    { week: "Ekev", hebrew: "עקב", torah: "Deuteronomy 7:12–11:25", prophets: "Isaiah 49:14–51:3", gospel: "Romans 8:31-39", date: "August 1, 2026" },
-    { week: "Re'eh", hebrew: "ראה", torah: "Deuteronomy 11:26–16:17", prophets: "Isaiah 54:11–55:5", gospel: "John 7:37-52", date: "August 8, 2026" },
-    { week: "Shoftim", hebrew: "שפטים", torah: "Deuteronomy 16:18–21:9", prophets: "Isaiah 51:12–52:12", gospel: "Acts 3:22-23", date: "August 15, 2026" },
-    { week: "Ki Tetze", hebrew: "כי תצא", torah: "Deuteronomy 21:10–25:19", prophets: "Isaiah 53:1–54:10", gospel: "1 Corinthians 5:1-5", date: "August 22, 2026" },
-    { week: "Ki Tavo", hebrew: "כי תבוא", torah: "Deuteronomy 26:1–29:8", prophets: "Isaiah 60:1-22", gospel: "Ephesians 1:3-6", date: "August 29, 2026" },
-    { week: "Nitzavim-Vayelech", hebrew: "נצבים-וילך", torah: "Deuteronomy 29:9–31:30", prophets: "Isaiah 55:6–56:8; 61:10–63:9", gospel: "Romans 10:1-12", date: "September 5, 2026" },
-    { week: "Ha'Azinu", hebrew: "האזינו", torah: "Deuteronomy 32:1-52", prophets: "2 Samuel 22:1-51", gospel: "Romans 10:14–11:12", date: "September 19, 2026" },
-    { week: "Vezot Ha'Bracha", hebrew: "וזאת הברכה", torah: "Deuteronomy 33:1–34:12", prophets: "Joshua 1:1-18", gospel: "Revelation 22:1-5", date: "October 4, 2026" }
+    // 2026–27 cycle (5787 — a leap year, so several double portions are read separately)
+    { week: "Bereisheet", hebrew: "בראשית", torah: "Genesis 1:1–6:8", prophets: "Isaiah 42:5–43:10", gospel: "John 1:1-18", date: "October 10, 2026" },
+    { week: "Noach", hebrew: "נח", torah: "Genesis 6:9–11:32", prophets: "Isaiah 54:1–55:5", gospel: "Matthew 24:36-46", date: "October 17, 2026" },
+    { week: "Lech Lecha", hebrew: "לך לך", torah: "Genesis 12:1–17:27", prophets: "Isaiah 40:27–41:16", gospel: "Romans 4:1-25", date: "October 24, 2026" },
+    { week: "Vayera", hebrew: "וירא", torah: "Genesis 18:1–22:24", prophets: "2 Kings 4:1-37", gospel: "Luke 17:26-37", date: "October 31, 2026" },
+    { week: "Chayei Sarah", hebrew: "חיי שרה", torah: "Genesis 23:1–25:18", prophets: "1 Kings 1:1-31", gospel: "Matthew 1:1-17", date: "November 7, 2026" },
+    { week: "Toldot", hebrew: "תולדות", torah: "Genesis 25:19–28:9", prophets: "Malachi 1:1–2:7", gospel: "Romans 9:1-31", date: "November 14, 2026" },
+    { week: "Vayetzei", hebrew: "ויצא", torah: "Genesis 28:10–32:3", prophets: "Hosea 12:12–14:9", gospel: "John 1:19-51", date: "November 21, 2026" },
+    { week: "Vayishlach", hebrew: "וישלח", torah: "Genesis 32:4–36:43", prophets: "Obadiah 1:1-21", gospel: "Hebrews 11:11-20", date: "November 28, 2026" },
+    { week: "Vayeshev", hebrew: "וישב", torah: "Genesis 37:1–40:23", prophets: "Amos 2:6–3:8", gospel: "Matthew 1:1-6", date: "December 5, 2026" },
+    { week: "Miketz", hebrew: "מקץ", torah: "Genesis 41:1–44:17", prophets: "1 Kings 3:15–4:1", gospel: "Romans 10:1-13", date: "December 12, 2026" },
+    { week: "Vayigash", hebrew: "ויגש", torah: "Genesis 44:18–47:27", prophets: "Ezekiel 37:15-28", gospel: "Ephesians 2:1-10", date: "December 19, 2026" },
+    { week: "Vayechi", hebrew: "ויחי", torah: "Genesis 47:28–50:26", prophets: "1 Kings 2:1-12", gospel: "Hebrews 11:21-22", date: "December 26, 2026" },
+    { week: "Shemot", hebrew: "שמות", torah: "Exodus 1:1–6:1", prophets: "Isaiah 27:6–28:13; 29:22-23", gospel: "Acts 7:17-35", date: "January 2, 2027" },
+    { week: "Va'era", hebrew: "וארא", torah: "Exodus 6:2–9:35", prophets: "Ezekiel 28:25–29:21", gospel: "Romans 9:14-33", date: "January 9, 2027" },
+    { week: "Bo", hebrew: "בא", torah: "Exodus 10:1–13:16", prophets: "Jeremiah 46:13-28", gospel: "Luke 22:7-30", date: "January 16, 2027" },
+    { week: "Beshalach", hebrew: "בשלח", torah: "Exodus 13:17–17:16", prophets: "Judges 4:4–5:31", gospel: "John 6:15-71", date: "January 23, 2027" },
+    { week: "Yitro", hebrew: "יתרו", torah: "Exodus 18:1–20:26", prophets: "Isaiah 6:1–7:6; 9:5-6", gospel: "Matthew 8:5-20", date: "January 30, 2027" },
+    { week: "Mishpatim", hebrew: "משפטים", torah: "Exodus 21:1–24:18", prophets: "Jeremiah 34:8-22; 33:25-26", gospel: "Matthew 5:38-42", date: "February 6, 2027" },
+    { week: "Terumah", hebrew: "תרומה", torah: "Exodus 25:1–27:19", prophets: "1 Kings 5:26–6:13", gospel: "2 Corinthians 9:1-15", date: "February 13, 2027" },
+    { week: "Tetzaveh", hebrew: "תצוה", torah: "Exodus 27:20–30:10", prophets: "Ezekiel 43:10-27", gospel: "Hebrews 13:10-17", date: "February 20, 2027" },
+    { week: "Ki Tisa", hebrew: "כי תשא", torah: "Exodus 30:11–34:35", prophets: "1 Kings 18:1-39", gospel: "2 Corinthians 3:1-18", date: "February 27, 2027" },
+    { week: "Vayakhel", hebrew: "ויקהל", torah: "Exodus 35:1–38:20", prophets: "1 Kings 7:40-50", gospel: "1 Corinthians 3:11-18", date: "March 6, 2027" },
+    { week: "Pekudei", hebrew: "פקודי", torah: "Exodus 38:21–40:38", prophets: "1 Kings 7:51-8:21", gospel: "1 Corinthians 3:11-18", date: "March 13, 2027" },
+    { week: "Vayikra", hebrew: "ויקרא", torah: "Leviticus 1:1–5:26", prophets: "Isaiah 43:21–44:23", gospel: "Hebrews 10:1-18", date: "March 20, 2027" },
+    { week: "Tzav", hebrew: "צו", torah: "Leviticus 6:1–8:36", prophets: "Jeremiah 7:21–8:3; 9:22-23", gospel: "Hebrews 7:23-8:6", date: "March 27, 2027" },
+    { week: "Shemini", hebrew: "שמיני", torah: "Leviticus 9:1–11:47", prophets: "2 Samuel 6:1–7:17", gospel: "Hebrews 8:1-6", date: "April 3, 2027" },
+    { week: "Tazria", hebrew: "תזריע", torah: "Leviticus 12:1–13:59", prophets: "2 Kings 4:42-5:19", gospel: "Matthew 8:1-17", date: "April 10, 2027" },
+    { week: "Metzora", hebrew: "מצרע", torah: "Leviticus 14:1–15:33", prophets: "2 Kings 7:3-20", gospel: "Matthew 8:1-17", date: "April 17, 2027" },
+    { week: "Acharei Mot", hebrew: "אחרי מות", torah: "Leviticus 16:1–18:30", prophets: "Amos 9:7-15", gospel: "1 Peter 1:13-16", date: "May 1, 2027" },
+    { week: "Kedoshim", hebrew: "קדשים", torah: "Leviticus 19:1–20:27", prophets: "Ezekiel 22:1-19", gospel: "1 Peter 1:13-16", date: "May 8, 2027" },
+    { week: "Emor", hebrew: "אמור", torah: "Leviticus 21:1–24:23", prophets: "Ezekiel 44:15-31", gospel: "1 Peter 2:4-10", date: "May 15, 2027" },
+    { week: "Behar", hebrew: "בהר", torah: "Leviticus 25:1–26:2", prophets: "Jeremiah 32:6-27", gospel: "Luke 4:16-21", date: "May 22, 2027" },
+    { week: "Bechukotai", hebrew: "בחקתי", torah: "Leviticus 26:3–27:34", prophets: "Jeremiah 16:19-17:14", gospel: "Luke 4:16-21", date: "May 29, 2027" },
+    { week: "Bamidbar", hebrew: "במדבר", torah: "Numbers 1:1–4:20", prophets: "Hosea 1:1–2:22", gospel: "Romans 9:22-33", date: "June 5, 2027" },
+    { week: "Nasso", hebrew: "נשא", torah: "Numbers 4:21–7:89", prophets: "Judges 13:2-5", gospel: "Acts 21:17-26", date: "June 19, 2027" },
+    { week: "Beha'alotcha", hebrew: "בהעלותך", torah: "Numbers 8:1–12:16", prophets: "Zechariah 2:10–4:7", gospel: "1 Corinthians 10:6-13", date: "June 26, 2027" },
+    { week: "Shelach", hebrew: "שלח", torah: "Numbers 13:1–15:41", prophets: "Joshua 2:1-24", gospel: "Hebrews 3:7–4:1", date: "July 3, 2027" },
+    { week: "Korach", hebrew: "קרח", torah: "Numbers 16:1–18:32", prophets: "1 Samuel 11:14–12:22", gospel: "Romans 13:1-7", date: "July 10, 2027" },
+    { week: "Chukat-Balak", hebrew: "חקת-בלק", torah: "Numbers 19:1–25:9", prophets: "Judges 11:1-33; Micah 5:6–6:8", gospel: "John 3:10-21", date: "July 17, 2027" },
+    { week: "Pinchas", hebrew: "פינחס", torah: "Numbers 25:10–30:1", prophets: "1 Kings 18:46–19:21", gospel: "Romans 11:2-32", date: "July 24, 2027" },
+    { week: "Mattot-Massei", hebrew: "מטות-מסעי", torah: "Numbers 30:1–36:13", prophets: "Jeremiah 1:1–2:28; 3:4; 4:1-2", gospel: "Matthew 5:33-37", date: "July 31, 2027" },
+    { week: "Devarim", hebrew: "דברים", torah: "Deuteronomy 1:1–3:22", prophets: "Isaiah 1:1-27", gospel: "Acts 9:1-21", date: "August 7, 2027" },
+    { week: "Va'etchanan", hebrew: "ואתחנן", torah: "Deuteronomy 3:23–7:11", prophets: "Isaiah 40:1-26", gospel: "Mark 12:28-34", date: "August 14, 2027" },
+    { week: "Ekev", hebrew: "עקב", torah: "Deuteronomy 7:12–11:25", prophets: "Isaiah 49:14–51:3", gospel: "Romans 8:31-39", date: "August 21, 2027" },
+    { week: "Re'eh", hebrew: "ראה", torah: "Deuteronomy 11:26–16:17", prophets: "Isaiah 54:11–55:5", gospel: "John 7:37-52", date: "August 28, 2027" },
+    { week: "Shoftim", hebrew: "שפטים", torah: "Deuteronomy 16:18–21:9", prophets: "Isaiah 51:12–52:12", gospel: "Acts 3:22-23", date: "September 4, 2027" },
+    { week: "Ki Tetze", hebrew: "כי תצא", torah: "Deuteronomy 21:10–25:19", prophets: "Isaiah 53:1–54:10", gospel: "1 Corinthians 5:1-5", date: "September 11, 2027" },
+    { week: "Ki Tavo", hebrew: "כי תבוא", torah: "Deuteronomy 26:1–29:8", prophets: "Isaiah 60:1-22", gospel: "Ephesians 1:3-6", date: "September 18, 2027" },
+    { week: "Nitzavim-Vayelech", hebrew: "נצבים-וילך", torah: "Deuteronomy 29:9–31:30", prophets: "Isaiah 55:6–56:8; 61:10–63:9", gospel: "Romans 10:1-12", date: "September 25, 2027" },
+    { week: "Ha'Azinu", hebrew: "האזינו", torah: "Deuteronomy 32:1-52", prophets: "2 Samuel 22:1-51", gospel: "Romans 10:14–11:12", date: "October 9, 2027" },
+    { week: "Vezot Ha'Bracha", hebrew: "וזאת הברכה", torah: "Deuteronomy 33:1–34:12", prophets: "Joshua 1:1-18", gospel: "Revelation 22:1-5", date: "October 24, 2027" }
 ];
 
 // ==================== TORAH PORTIONS — SEARCHABLE GRID ====================
@@ -442,7 +447,11 @@ const torahPageSlugs = new Set([
     "nitzavim-vayelech", "haazinu", "vezot-habracha"
 ]);
 // Names whose generated slug differs from the page filename.
-const torahSlugAlias = { "vaera": "va-era", "vayakhel-pekudei": "vayakhel" };
+const torahSlugAlias = {
+    "vaera": "va-era", "vayakhel-pekudei": "vayakhel", "pekudei": "vayakhel",
+    "tazria": "tazria-metzora", "metzora": "tazria-metzora", "acharei-mot": "acharei-mot-kedoshim", "kedoshim": "acharei-mot-kedoshim",
+    "behar": "behar-bechukotai", "bechukotai": "behar-bechukotai"
+};
 
 function torahSlug(week) {
     let s = week.toLowerCase().replace(/'/g, '').replace(/\s+/g, '-');
@@ -530,13 +539,33 @@ if (torahPhoneQuery.addEventListener) {
 
 // ==================== CALENDAR ====================
 const calendarEvents = [
-    {id:1,name:"Passover",hebrewName:"Pesach",date:"2026-04-12",month:"APR",day:"12",year:"2026",description:"Commemorating the liberation of the Israelites from Egypt. A feast of redemption and new beginnings.",scripture:"Exodus 12:1-28",type:"upcoming",status:"Next"},
-    {id:2,name:"Feast of Unleavened Bread",hebrewName:"Chag HaMatzot",date:"2026-04-13",month:"APR",day:"13-19",year:"2026",description:"Seven days of eating unleavened bread, symbolizing purity and separation from sin.",scripture:"Leviticus 23:6-8",type:"upcoming",status:"Coming"},
-    {id:3,name:"Feast of Trumpets",hebrewName:"Rosh Hashanah",date:"2026-09-25",month:"SEP",day:"25",year:"2026",description:"The blowing of the shofar announces the new year and calls the people to repentance.",scripture:"Leviticus 23:23-25",type:"upcoming",status:"Future"},
-    {id:4,name:"Day of Atonement",hebrewName:"Yom Kippur",date:"2026-10-04",month:"OCT",day:"04",year:"2026",description:"The holiest day of the year. A time of fasting, prayer, and seeking forgiveness.",scripture:"Leviticus 23:26-32",type:"upcoming",status:"Future"},
-    {id:5,name:"Feast of Tabernacles",hebrewName:"Sukkot",date:"2026-10-09",month:"OCT",day:"09-16",year:"2026",description:"Dwelling in temporary shelters to remember God's provision in the wilderness.",scripture:"Leviticus 23:33-43",type:"upcoming",status:"Future"},
-    {id:6,name:"Pentecost",hebrewName:"Shavuot",date:"2026-05-31",month:"MAY",day:"31",year:"2026",description:"The giving of the Torah and the outpouring of the Holy Spirit upon the believers.",scripture:"Acts 2:1-4",type:"upcoming",status:"Coming"}
+    // 2026–27 biblical feasts. Dates are the first full day (each feast begins at sundown the evening before).
+    {id:1,name:"Feast of Dedication",hebrewName:"Hanukkah",date:"2026-12-05",end:"2026-12-12",month:"DEC",day:"05-12",year:"2026",description:"Eight days remembering the rededication of the Temple and the light that would not go out — the feast Yeshua kept in Jerusalem.",scripture:"John 10:22-23"},
+    {id:2,name:"Feast of Lots",hebrewName:"Purim",date:"2027-03-23",month:"MAR",day:"23",year:"2027",description:"Celebrating God's hidden hand in delivering His people through the courage of Queen Esther.",scripture:"Esther 9:20-28"},
+    {id:3,name:"Passover",hebrewName:"Pesach",date:"2027-04-21",month:"APR",day:"21",year:"2027",description:"Commemorating the liberation of the Israelites from Egypt. A feast of redemption and new beginnings.",scripture:"Exodus 12:1-28"},
+    {id:4,name:"Feast of Unleavened Bread",hebrewName:"Chag HaMatzot",date:"2027-04-22",end:"2027-04-28",month:"APR",day:"22-28",year:"2027",description:"Seven days of eating unleavened bread, symbolizing purity and separation from sin.",scripture:"Leviticus 23:6-8"},
+    {id:5,name:"Pentecost",hebrewName:"Shavuot",date:"2027-06-11",month:"JUN",day:"11",year:"2027",description:"The giving of the Torah and the outpouring of the Holy Spirit upon the believers.",scripture:"Acts 2:1-4"},
+    {id:6,name:"Feast of Trumpets",hebrewName:"Rosh Hashanah",date:"2027-10-02",month:"OCT",day:"02",year:"2027",description:"The blowing of the shofar announces the new year and calls the people to repentance.",scripture:"Leviticus 23:23-25"},
+    {id:7,name:"Day of Atonement",hebrewName:"Yom Kippur",date:"2027-10-11",month:"OCT",day:"11",year:"2027",description:"The holiest day of the year. A time of fasting, prayer, and seeking forgiveness.",scripture:"Leviticus 23:26-32"},
+    {id:8,name:"Feast of Tabernacles",hebrewName:"Sukkot",date:"2027-10-16",end:"2027-10-22",month:"OCT",day:"16-22",year:"2027",description:"Dwelling in temporary shelters to remember God's provision in the wilderness.",scripture:"Leviticus 23:33-43"}
 ];
+
+// Upcoming / status are worked out from today's date, so the calendar never goes stale mid-year.
+function calendarState() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const sorted = calendarEvents.slice().sort((a, b) => a.date.localeCompare(b.date));
+    let next = true;
+    sorted.forEach(e => {
+        const end = new Date((e.end || e.date) + 'T23:59:59');
+        const start = new Date(e.date + 'T00:00:00');
+        e.type = end >= today ? 'upcoming' : 'past';
+        if (e.type === 'past') e.status = 'Past';
+        else if (start <= today) { e.status = 'Now'; next = false; }
+        else if (next) { e.status = 'Next'; next = false; }
+        else e.status = 'Coming';
+    });
+    return sorted;
+}
 
 let currentFilter = 'upcoming';
 
@@ -549,7 +578,8 @@ function renderCalendar(filter) {
     if (!grid) return;
     grid.innerHTML = '';
 
-    const filtered = filter === 'all' ? calendarEvents : calendarEvents.filter(e => e.type === 'upcoming');
+    const all = calendarState();
+    const filtered = filter === 'all' ? all : all.filter(e => e.type === 'upcoming');
 
     filtered.forEach((event, i) => {
         const card = document.createElement('div');

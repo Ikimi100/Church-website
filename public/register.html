@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register / Volunteer | Messianic Mandate</title>
-<meta name="description" content="Register to attend an event, join a ministry program, or volunteer to serve with Messianic Mandate.">
-<link rel="icon" type="image/png" href="images/logowtb.png">
+<title>Register / Volunteer | Messianic Realities</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -69,19 +67,45 @@
   .ghost:hover{border-color:var(--border-gold);color:var(--gold)}
   @media(max-width:560px){.seg{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.card{padding:1.4rem 1.1rem}}
 </style>
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Register to attend an event, join a ministry program, or volunteer to serve with Messianic Realities.">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/register.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Register / Volunteer | Messianic Realities">
+    <meta property="og:description" content="Register to attend an event, join a ministry program, or volunteer to serve with Messianic Realities.">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/register.html">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="register">
 <div class="wrap">
-  <div class="topbar">
-    <a href="index.html" class="brand">
-      <img src="images/logowtb.png" alt="Messianic Mandate logo">
-      <span><span class="t">Messianic Mandate</span><br><span class="s">Powered by WHARM</span></span>
-    </a>
-    <a href="index.html" class="back"><i class="fas fa-arrow-left"></i> Home</a>
-  </div>
-
-  <div class="hero">
+  <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="index.html#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="index.html#torah">Torah</a>
+            <a href="index.html#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+        </div>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div><div class="hero">
     <div class="eyebrow">Get Involved</div>
     <h1 id="heroTitle">Register &amp; Serve</h1>
     <p class="sub" id="heroSub">Attend an event, join a ministry, or step in to serve. Tell us where God is leading you.</p>
@@ -97,6 +121,7 @@
     </div>
 
     <form id="regForm" novalidate>
+      <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <!-- type-specific blocks -->
       <div class="field hidden" id="block-event">
         <label class="lab" for="eventSel">Which event/service? <span class="req">*</span></label>
@@ -207,7 +232,7 @@ async function init(){
   try{
     OPTIONS = await (await fetch(API + '/api/options')).json();
   }catch(e){
-    $('#formMsg').innerHTML = '<div class="msg err">Could not reach the server. Make sure the backend is running.</div>';
+    $('#formMsg').innerHTML = '<div class="msg err">Online registration isn&rsquo;t available right now. Please speak to an usher on Sunday, or try again a little later.</div>';
     return;
   }
   fillSelect($('#eventSel'), OPTIONS.EVENTS, 'Choose an event...');
@@ -250,23 +275,74 @@ async function submitForm(e){
   const btn = $('#submitBtn');
   btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
   try{
-    const res = await fetch(API + '/api/register', {
-      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if(!res.ok){ throw new Error(data.error || 'Submission failed'); }
+    payload.website = (document.querySelector('#regForm .mm-hp') || {}).value || '';
+    const r = await window.mmPost(API + '/api/register', payload);
+    if(!r.ok){ throw new Error(r.error); }
     $('#card').classList.add('hidden');
     document.querySelector('.hero').classList.add('hidden');
     $('#successCard').classList.remove('hidden');
     window.scrollTo({top:0,behavior:'smooth'});
   }catch(err){
-    $('#formMsg').innerHTML = '<div class="msg err"><i class="fas fa-circle-exclamation"></i> '+err.message+'</div>';
+    $('#formMsg').innerHTML = '<div class="msg err"><i class="fas fa-circle-exclamation"></i> <span></span></div>'; $('#formMsg span').textContent = err.message;
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Registration';
   }
 }
 
 init();
 </script>
-    <script src="site-mobile.js?v=2"></script>
+<footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+                <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="about_church.html">About the church</a></li>
+                    <li><a href="index.html#ministries">Ministries</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="index.html#torah">Weekly Torah</a></li>
+                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Get involved</h2>
+                <ul>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
+                    <li><a href="ministry_school.html">Ministry School</a></li>
+                    <li><a href="divine_episodes.html">Testimonies</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
+                </ul>
+            </div>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
+                </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
+            </div>
+        </div>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
+        </div>
+    </div>
+</footer>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>

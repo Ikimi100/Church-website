@@ -568,32 +568,49 @@
         display: none !important;
     }
 </style>
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Deep biblical study taught by anointed teachers. Explore Scripture book-by-book, theme-by-theme, at your own pace—completely free.">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/divine_episodes.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Divine Episodes | WHGRM Sunday School">
+    <meta property="og:description" content="Deep biblical study taught by anointed teachers. Explore Scripture book-by-book, theme-by-theme, at your own pace—completely free.">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/divine_episodes.html">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="divine_episodes">
     <div class="grain-overlay"></div>
     <div class="vignette"></div>
 
     <!-- Navigation -->
-    <nav id="navbar" class="scrolled" style="background: rgba(5,5,5,0.85); backdrop-filter: blur(20px);">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                <div class="logo-text">
-                    <span class="logo-title">Messianic Mandate</span>
-                    <span class="logo-subtitle">Powered by WHARM</span>
-                </div>
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#ministries" class="nav-link">Ministries</a></li>
-                <li><a href="divine_episodes.html" class="nav-link" style="color: var(--color-gold);">Divine Episodes</a></li>
-                <li><a href="index.html#resources" class="nav-link">Resources</a></li>
-                <li><a href="index.html#live" class="nav-link">Live</a></li>
-                <li><a href="index.html#give" class="nav-link">Give</a></li>
-            </ul>
+    <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="index.html#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="index.html#torah">Torah</a>
+            <a href="index.html#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
         </div>
-    </nav>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+<span id="navbar" hidden aria-hidden="true"></span>
 
     <!-- Hero -->
     <section class="classroom-hero">
@@ -640,7 +657,7 @@
     <section style="background: var(--color-bg-elevated,#0a0a0f); padding:6rem 4%; position:relative; overflow:hidden;" id="live-episodes">
         <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(212,175,55,0.04) 0%,transparent 60%);pointer-events:none;"></div>
         <div class="section-header">
-            <span class="section-eyebrow">Streaming Now</span>
+            <span class="section-eyebrow">Sundays · 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span>
             <h2 class="section-title">Live Weekly Episodes</h2>
             <p class="section-subtitle">Join us every week for live divine episodes — powerful teachings, prophetic encounters, and heaven-to-earth broadcasts.</p>
         </div>
@@ -651,13 +668,15 @@
                 For latest video: https://www.youtube.com/embed/YOUR_VIDEO_ID
             -->
             <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:20px;border:1px solid rgba(212,175,55,0.15);box-shadow:0 30px 60px rgba(0,0,0,0.4);">
-                <iframe
-                    src="https://www.youtube.com/embed/live_stream?channel=UCxxxxxxxxxxxxxx&autoplay=0&rel=0&modestbranding=1"
-                    title="Divine Episodes — Live Weekly Broadcast"
-                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen loading="lazy">
-                </iframe>
+                <a class="mm-live-card" data-mm-live-embed href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer">
+                    <img src="images/opt/live-service.webp" alt="" loading="lazy" decoding="async">
+                    <span class="mm-live-card-in">
+                        <span class="mm-live-play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                        <span class="mm-live-k"><span class="mm-dot" aria-hidden="true"></span><span data-mm-status-k>Next service</span></span>
+                        <span class="mm-live-v" data-mm-status-v>Sunday · 8:00 AM WAT</span>
+                        <span class="mm-live-s">Watch on YouTube <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                    </span>
+                </a>
             </div>
             <p style="text-align:center;margin-top:1.25rem;color:var(--color-text-secondary,#a0a0b0);font-size:0.9rem;">
                 <i class="fab fa-youtube" style="color:#ff0000;margin-right:0.4rem;"></i>
@@ -679,7 +698,7 @@
         </div>
         <div class="sunday-grid">
             <div class="sunday-video">
-                <img src="images/testimonies.jpg" alt="This Sunday's Divine Episode">
+                <img src="images/opt/testimonies.webp" alt="This Sunday's Divine Episode" loading="lazy" decoding="async">
                 <div class="sunday-live-badge">Live Sunday 9AM EST</div>
                 <div class="sunday-play"><i class="fas fa-play"></i></div>
             </div>
@@ -729,7 +748,7 @@
             <!-- Course Card 1 -->
             <div class="course-card" data-category="torah">
                 <div class="course-image">
-                    <img src="images/faith-dimension.jpg" alt="Genesis Course">
+                    <img src="images/opt/faith-dimension.webp" alt="Genesis Course" loading="lazy" decoding="async">
                     <div class="course-sessions"><i class="fas fa-list"></i> 12 Sessions</div>
                 </div>
                 <div class="course-body">
@@ -749,7 +768,7 @@
             <!-- Course Card 2 -->
             <div class="course-card" data-category="torah">
                 <div class="course-image">
-                    <img src="images/never-again.jpg" alt="Exodus Course">
+                    <img src="images/opt/never-again.webp" alt="Exodus Course" loading="lazy" decoding="async">
                     <div class="course-sessions"><i class="fas fa-list"></i> 15 Sessions</div>
                 </div>
                 <div class="course-body">
@@ -769,7 +788,7 @@
             <!-- Course Card 3 -->
             <div class="course-card" data-category="new-testament">
                 <div class="course-image">
-                    <img src="images/holy-ghost-assembly.jpg" alt="Gospel of John">
+                    <img src="images/opt/holy-ghost-assembly.webp" alt="Gospel of John" loading="lazy" decoding="async">
                     <div class="course-sessions"><i class="fas fa-list"></i> 21 Sessions</div>
                 </div>
                 <div class="course-body">
@@ -789,7 +808,7 @@
             <!-- Course Card 4 -->
             <div class="course-card" data-category="new-testament">
                 <div class="course-image">
-                    <img src="images/gospel-revolution.jpg" alt="Ephesians">
+                    <img src="images/opt/gospel-revolution.webp" alt="Ephesians" loading="lazy" decoding="async">
                     <div class="course-sessions"><i class="fas fa-list"></i> 8 Sessions</div>
                 </div>
                 <div class="course-body">
@@ -809,7 +828,7 @@
             <!-- Course Card 5 -->
             <div class="course-card" data-category="spiritual">
                 <div class="course-image">
-                    <img src="images/zion-worship.jpg" alt="Worship">
+                    <img src="images/opt/zion-worship.webp" alt="Worship" loading="lazy" decoding="async">
                     <div class="course-sessions"><i class="fas fa-list"></i> 6 Sessions</div>
                 </div>
                 <div class="course-body">
@@ -829,7 +848,7 @@
             <!-- Course Card 6 -->
             <div class="course-card" data-category="leadership">
                 <div class="course-image">
-                    <img src="images/global-response.jpg" alt="Leadership">
+                    <img src="images/opt/global-response.webp" alt="Leadership" loading="lazy" decoding="async">
                     <div class="course-sessions"><i class="fas fa-list"></i> 10 Sessions</div>
                 </div>
                 <div class="course-body">
@@ -1032,59 +1051,59 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <div class="logo-icon"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                    <div class="logo-text">
-                        <span class="logo-title">Messianic Mandate</span>
-                        <span class="logo-subtitle">Powered by WHARM</span>
-                    </div>
-                </a>
+    <footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
                 <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
+            <div>
+                <h2>Explore</h2>
                 <ul>
-                    <li><a href="register.html">Register / Volunteer</a></li>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about_church.html">About the church</a></li>
                     <li><a href="index.html#ministries">Ministries</a></li>
-                    <li><a href="divine_episodes.html">Divine Episodes</a></li>
-                    <li><a href="index.html#live">Live Service</a></li>
-                    <li><a href="index.html#give">Give</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="index.html#torah">Weekly Torah</a></li>
+                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
-            <div class="footer-links">
-                <h4>Resources</h4>
+            <div>
+                <h2>Get involved</h2>
                 <ul>
-                    <li><a href="watch.html">Sermon Archive</a></li>
-                    <li><a href="divine_episodes.html">Divine Episodes</a></li>
-                    <li><a href="prayer_request.html">Prayer Request</a></li>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
                     <li><a href="ministry_school.html">Ministry School</a></li>
+                    <li><a href="divine_episodes.html">Testimonies</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
                 </ul>
             </div>
-            <div class="footer-links">
-                <h4>Contact</h4>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</li>
-                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-                    <li><i class="fas fa-envelope"></i> info@whgrministry.org</li>
-                    <li><i class="fas fa-clock"></i> Sun: 9AM & 11AM EST</li>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
                 </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Messianic Mandate. All rights reserved.</p>
-            <p>Designed with <i class="fas fa-heart" style="color: var(--color-gold);"></i> by the Spirit</p>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <script>
         function toggleMedia(btn, type) {
@@ -1158,6 +1177,6 @@ window.addEventListener('load', () => {
         .materials-grid{grid-template-columns:1fr}
       }
     </style>
-    <script src="site-mobile.js?v=2"></script>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>

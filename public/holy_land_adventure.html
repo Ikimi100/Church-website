@@ -98,7 +98,7 @@
         }
         .hla-hero-bg {
             position: absolute; inset: 0; z-index: 0; opacity: 0.15;
-            background: url('https://images.unsplash.com/photo-1538669716095-09471c8c6c7a?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            background: url('https://images.unsplash.com/photo-1538669716095-09471c8c6c7a?auto=format&fit=crop&w=1280&q=70') center/cover no-repeat;
             filter: saturate(0.4) brightness(0.4);
         }
         .hla-hero-content { max-width: 1000px; text-align: center; position: relative; z-index: 2; }
@@ -504,32 +504,49 @@
         display: none !important;
     }
 </style>
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Walk where Yeshua walked. Experience the living Scriptures across Israel, Jordan, and Egypt with anointed guides, worship-filled itineraries, and…">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/holy_land_adventure.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Holy Land Adventure | WHGRM Spiritual Resources">
+    <meta property="og:description" content="Walk where Yeshua walked. Experience the living Scriptures across Israel, Jordan, and Egypt with anointed guides, worship-filled itineraries, and…">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/holy_land_adventure.html">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="holy_land_adventure">
     <div class="grain-overlay"></div>
     <div class="vignette"></div>
 
     <!-- Navigation -->
-    <nav id="navbar" class="scrolled" style="background: rgba(5,5,5,0.85); backdrop-filter: blur(20px);">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                <div class="logo-text">
-                    <span class="logo-title">Messianic Mandate</span>
-                    <span class="logo-subtitle">Powered by WHARM</span>
-                </div>
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="index.html#ministries" class="nav-link">Ministries</a></li>
-                <li><a href="divine_episodes.html" class="nav-link">Divine Episodes</a></li>
-                <li><a href="holy_land_adventure.html" class="nav-link active" style="color: var(--color-gold);">Resources</a></li>
-                <li><a href="index.html#live" class="nav-link">Live</a></li>
-                <li><a href="index.html#give" class="nav-link">Give</a></li>
-            </ul>
+    <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="index.html#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="index.html#torah">Torah</a>
+            <a href="index.html#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
         </div>
-    </nav>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+<span id="navbar" hidden aria-hidden="true"></span>
 
     <!-- Hero -->
     <section class="hla-hero">
@@ -630,7 +647,7 @@
             <!-- Tour 1 -->
             <div class="tour-card" data-category="israel">
                 <div class="tour-image">
-                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop" alt="Best of Israel">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1280&q=70" alt="Best of Israel" loading="lazy" decoding="async">
                     <div class="tour-badge"><i class="fas fa-fire"></i> Most Popular</div>
                 </div>
                 <div class="tour-body">
@@ -651,7 +668,7 @@
             <!-- Tour 2 -->
             <div class="tour-card" data-category="israel premium">
                 <div class="tour-image">
-                    <img src="https://images.unsplash.com/photo-1524230572899-a33b7455664c?q=80&w=1974&auto=format&fit=crop" alt="Israel Superior">
+                    <img src="https://images.unsplash.com/photo-1524230572899-a33b7455664c?auto=format&fit=crop&w=1280&q=70" alt="Israel Superior" loading="lazy" decoding="async">
                     <div class="tour-badge"><i class="fas fa-gem"></i> Premium</div>
                 </div>
                 <div class="tour-body">
@@ -672,7 +689,7 @@
             <!-- Tour 3 -->
             <div class="tour-card" data-category="jordan">
                 <div class="tour-image">
-                    <img src="https://images.unsplash.com/photo-1579606038836-e81852828d77?q=80&w=2070&auto=format&fit=crop" alt="Jordan and Israel">
+                    <img src="https://images.unsplash.com/photo-1579606038836-e81852828d77?auto=format&fit=crop&w=1280&q=70" alt="Jordan and Israel" loading="lazy" decoding="async">
                     <div class="tour-badge"><i class="fas fa-mountain"></i> Adventure</div>
                 </div>
                 <div class="tour-body">
@@ -693,7 +710,7 @@
             <!-- Tour 4 -->
             <div class="tour-card" data-category="exodus">
                 <div class="tour-image">
-                    <img src="https://images.unsplash.com/photo-1539650116455-251d9a063595?q=80&w=2070&auto=format&fit=crop" alt="Exodus Tour">
+                    <img src="https://images.unsplash.com/photo-1539650116455-251d9a063595?auto=format&fit=crop&w=1280&q=70" alt="Exodus Tour" loading="lazy" decoding="async">
                     <div class="tour-badge"><i class="fas fa-scroll"></i> Exodus Route</div>
                 </div>
                 <div class="tour-body">
@@ -714,7 +731,7 @@
             <!-- Tour 5 -->
             <div class="tour-card" data-category="israel">
                 <div class="tour-image">
-                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=2066&auto=format&fit=crop" alt="Israel in Detail">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1280&q=70" alt="Israel in Detail" loading="lazy" decoding="async">
                     <div class="tour-badge"><i class="fas fa-search"></i> In-Depth</div>
                 </div>
                 <div class="tour-body">
@@ -735,7 +752,7 @@
             <!-- Tour 6 -->
             <div class="tour-card" data-category="jordan premium">
                 <div class="tour-image">
-                    <img src="https://images.unsplash.com/photo-1501232060322-aa87215ab531?q=80&w=2070&auto=format&fit=crop" alt="Premium Exodus">
+                    <img src="https://images.unsplash.com/photo-1501232060322-aa87215ab531?auto=format&fit=crop&w=1280&q=70" alt="Premium Exodus" loading="lazy" decoding="async">
                     <div class="tour-badge"><i class="fas fa-crown"></i> Luxury</div>
                 </div>
                 <div class="tour-body">
@@ -765,7 +782,7 @@
         <div class="sites-grid">
             <div class="site-card">
                 <div class="site-image">
-                    <img src="https://images.unsplash.com/photo-1538669716095-09471c8c6c7a?q=80&w=2070&auto=format&fit=crop" alt="Jerusalem">
+                    <img src="https://images.unsplash.com/photo-1538669716095-09471c8c6c7a?auto=format&fit=crop&w=1280&q=70" alt="Jerusalem" loading="lazy" decoding="async">
                 </div>
                 <div class="site-content">
                     <div class="site-scripture">"Pray for the peace of Jerusalem" — Psalm 122:6</div>
@@ -781,7 +798,7 @@
             </div>
             <div class="site-card">
                 <div class="site-image">
-                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2070&auto=format&fit=crop" alt="Sea of Galilee">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=70" alt="Sea of Galilee" loading="lazy" decoding="async">
                 </div>
                 <div class="site-content">
                     <div class="site-scripture">"Follow Me, and I will make you fishers of men" — Matthew 4:19</div>
@@ -797,7 +814,7 @@
             </div>
             <div class="site-card">
                 <div class="site-image">
-                    <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?q=80&w=2070&auto=format&fit=crop" alt="Dead Sea">
+                    <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1280&q=70" alt="Dead Sea" loading="lazy" decoding="async">
                 </div>
                 <div class="site-content">
                     <div class="site-scripture">"The Salt Sea" — Genesis 14:3</div>
@@ -813,7 +830,7 @@
             </div>
             <div class="site-card">
                 <div class="site-image">
-                    <img src="https://images.unsplash.com/photo-1579606038836-e81852828d77?q=80&w=2070&auto=format&fit=crop" alt="Petra">
+                    <img src="https://images.unsplash.com/photo-1579606038836-e81852828d77?auto=format&fit=crop&w=1280&q=70" alt="Petra" loading="lazy" decoding="async">
                 </div>
                 <div class="site-content">
                     <div class="site-scriptence">"Who will lead me to Edom?" — Psalm 60:9</div>
@@ -933,59 +950,59 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                    <div class="logo-text">
-                        <span class="logo-title">Messianic Mandate</span>
-                        <span class="logo-subtitle">Powered by WHARM</span>
-                    </div>
-                </a>
+    <footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
                 <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
+            <div>
+                <h2>Explore</h2>
                 <ul>
-                    <li><a href="register.html">Register / Volunteer</a></li>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about_church.html">About the church</a></li>
                     <li><a href="index.html#ministries">Ministries</a></li>
-                    <li><a href="divine_episodes.html">Divine Episodes</a></li>
-                    <li><a href="holy_land_adventure.html">Holy Land Adventure</a></li>
-                    <li><a href="index.html#live">Live Service</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="index.html#torah">Weekly Torah</a></li>
+                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
-            <div class="footer-links">
-                <h4>Resources</h4>
+            <div>
+                <h2>Get involved</h2>
                 <ul>
-                    <li><a href="watch.html">Sermon Archive</a></li>
-                    <li><a href="divine_episodes.html">Divine Episodes</a></li>
-                    <li><a href="prayer_request.html">Prayer Request</a></li>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
                     <li><a href="ministry_school.html">Ministry School</a></li>
+                    <li><a href="divine_episodes.html">Testimonies</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
                 </ul>
             </div>
-            <div class="footer-links">
-                <h4>Contact</h4>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt" style="color: var(--color-gold); margin-right: 0.5rem;"></i> Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</li>
-                    <li><i class="fas fa-phone" style="color: var(--color-gold); margin-right: 0.5rem;"></i> +1 (555) 123-4567</li>
-                    <li><i class="fas fa-envelope" style="color: var(--color-gold); margin-right: 0.5rem;"></i> info@whgrministry.org</li>
-                    <li><i class="fas fa-clock" style="color: var(--color-gold); margin-right: 0.5rem;"></i> Sun: 9AM & 11AM EST</li>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
                 </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Messianic Mandate. All rights reserved.</p>
-            <p>Designed with <i class="fas fa-heart" style="color: var(--color-gold);"></i> by the Spirit</p>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <script>
         function filterTours(cat, btn) {
@@ -1053,6 +1070,6 @@
         .experience-grid,.sites-grid,.testimonials-grid{grid-template-columns:1fr}
       }
     </style>
-    <script src="site-mobile.js?v=2"></script>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ministry School | Messianic Mandate</title>
+    <title>Ministry School | Messianic Realities</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -934,9 +934,24 @@
         display: none !important;
     }
 </style>
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Equipping divine messengers with the knowledge of God&#x27;s Word and the power of the Holy Ghost. A transformative journey from calling to commissioning.">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/ministry_school.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Ministry School | Messianic Realities">
+    <meta property="og:description" content="Equipping divine messengers with the knowledge of God&#x27;s Word and the power of the Holy Ghost. A transformative journey from calling to commissioning.">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/ministry_school.html">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="ministry_school">
     <!-- Film Grain Overlay -->
     <div class="grain-overlay"></div>
     <div class="vignette"></div>
@@ -946,36 +961,32 @@
     <div class="cursor-dot" id="cursorDot"></div>
 
     <!-- Navigation -->
-    <nav id="navbar" class="scrolled" style="background: rgba(5,5,5,0.85); backdrop-filter: blur(20px);">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                <div class="logo-text">
-                    <span class="logo-title">Messianic Mandate</span>
-                    <span class="logo-subtitle">Powered by WHARM</span>
-                </div>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="index.html#home" class="nav-link">Home</a></li>
-                <li><a href="index.html#ministries" class="nav-link">Ministries</a></li>
-                <li><a href="index.html#calendar" class="nav-link">Calendar</a></li>
-                <li><a href="index.html#resources" class="nav-link">Resources</a></li>
-                <li><a href="index.html#store" class="nav-link">Store</a></li>
-                <li><a href="index.html#live" class="nav-link">Live</a></li>
-                <li style="margin-left: 1rem;">
-                    <button class="nav-cta" onclick="toggleCart()">
-                        Cart (<span id="cartCount">0</span>)
-                    </button>
-                </li>
-            </ul>
+    <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="index.html#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="index.html#torah">Torah</a>
+            <a href="index.html#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
         </div>
-    </nav>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+<span id="navbar" hidden aria-hidden="true"></span>
 
     <!-- School Hero -->
     <section class="school-hero">
         <div class="school-hero-bg">
-            <img src="images/bible-school.jpg" alt="Ministry School worship atmosphere">
+            <img src="images/opt/bible-school.webp" alt="Ministry School worship atmosphere" loading="lazy" decoding="async">
         </div>
         <div class="school-hero-grid"></div>
 
@@ -1032,7 +1043,7 @@
     <section class="vision-section" id="about">
         <div class="vision-grid">
             <div class="vision-image">
-                <img src="images/faith-dimension.jpg" alt="Students studying the Word">
+                <img src="images/opt/faith-dimension.webp" alt="Students studying the Word" loading="lazy" decoding="async">
             </div>
             <div class="vision-content">
                 <span class="section-eyebrow">Our Mandate</span>
@@ -1043,7 +1054,7 @@
                     Holy Ghost's power.
                 </p>
                 <p>
-                    Founded on the revelation of regeneration and the messianic mandate, our school exists to 
+                    Founded on the revelation of regeneration and the messianic realities, our school exists to 
                     prepare men and women who will stand as divine messengers in this generation—carrying the 
                     fire of revival to every nation.
                 </p>
@@ -1206,7 +1217,7 @@
         <div class="faculty-grid">
             <div class="faculty-card">
                 <div class="faculty-image">
-                    <img src="images/testimonial-michael.jpg" alt="Pastor John James">
+                    <img src="images/opt/testimonial-michael.webp" alt="Pastor John James" loading="lazy" decoding="async">
                 </div>
                 <div class="faculty-info">
                     <h4>Pst. John James</h4>
@@ -1216,7 +1227,7 @@
             </div>
             <div class="faculty-card">
                 <div class="faculty-image">
-                    <img src="images/testimonial-sarah.jpg" alt="Pastor Mrs. Joice James">
+                    <img src="images/opt/testimonial-sarah.webp" alt="Pastor Mrs. Joice James" loading="lazy" decoding="async">
                 </div>
                 <div class="faculty-info">
                     <h4>Pst. Mrs. Joice James</h4>
@@ -1226,7 +1237,7 @@
             </div>
             <div class="faculty-card">
                 <div class="faculty-image">
-                    <img src="images/testimonial-david.jpg" alt="David Okonkwo">
+                    <img src="images/opt/testimonial-david.webp" alt="David Okonkwo" loading="lazy" decoding="async">
                 </div>
                 <div class="faculty-info">
                     <h4>David Okonkwo</h4>
@@ -1236,7 +1247,7 @@
             </div>
             <div class="faculty-card">
                 <div class="faculty-image">
-                    <img src="images/hero-worship.jpg" alt="Rev. Michael Thompson">
+                    <img src="images/opt/hero-worship.webp" alt="Rev. Michael Thompson" loading="lazy" decoding="async">
                 </div>
                 <div class="faculty-info">
                     <h4>Rev. Michael Thompson</h4>
@@ -1318,7 +1329,7 @@
         <div class="testimonial-carousel">
             <div class="testimonial-slide active">
                 <div class="testimonial-avatar">
-                    <img src="images/testimonial-michael.jpg" alt="Student Testimony">
+                    <img src="images/opt/testimonial-michael.webp" alt="Student Testimony" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"The Ministry School didn't just teach me theology—it ignited a fire in my bones. I entered as a confused believer and graduated as a confident minister ready to plant churches across Africa."</p>
                 <div class="testimonial-author">Samuel Adeyemi</div>
@@ -1327,7 +1338,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/testimonial-sarah.jpg" alt="Student Testimony">
+                    <img src="images/opt/testimonial-sarah.webp" alt="Student Testimony" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"The depth of teaching on the Holy Ghost and the Messianic revelation transformed my understanding of Scripture. I now lead a thriving congregation with confidence and power."</p>
                 <div class="testimonial-author">Grace Emmanuel</div>
@@ -1336,7 +1347,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/testimonial-david.jpg" alt="Student Testimony">
+                    <img src="images/opt/testimonial-david.webp" alt="Student Testimony" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"From the first day, I knew this was not an ordinary Bible school. The combination of rigorous academics and Spirit-filled impartation created an atmosphere where destinies are shaped."</p>
                 <div class="testimonial-author">Daniel Okafor</div>
@@ -1483,7 +1494,7 @@
                     <i class="fas fa-chevron-down"></i>
                 </div>
                 <div class="faq-answer">
-                    <p>Advanced Diploma graduates who complete the ordination track, including the apostolic internship and mission practicum, are eligible for ministerial ordination through Messianic Mandate. Diploma graduates receive ministerial licensing.</p>
+                    <p>Advanced Diploma graduates who complete the ordination track, including the apostolic internship and mission practicum, are eligible for ministerial ordination through Messianic Realities. Diploma graduates receive ministerial licensing.</p>
                 </div>
             </div>
         </div>
@@ -1513,65 +1524,59 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <div class="logo-icon"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                    <div class="logo-text">
-                        <span class="logo-title">Messianic Mandate</span>
-                        <span class="logo-subtitle">Powered by WHARM</span>
-                    </div>
-                </a>
+    <footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
                 <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-
-            <div class="footer-links">
-                <h4>Quick Links</h4>
+            <div>
+                <h2>Explore</h2>
                 <ul>
-                    <li><a href="register.html">Register / Volunteer</a></li>
-                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="about_church.html">About the church</a></li>
                     <li><a href="index.html#ministries">Ministries</a></li>
-                    <li><a href="index.html#calendar">Calendar</a></li>
-                    <li><a href="index.html#resources">Resources</a></li>
-                    <li><a href="index.html#live">Live Service</a></li>
-                    <li><a href="index.html#give">Give</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="index.html#torah">Weekly Torah</a></li>
+                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>School Resources</h4>
+            <div>
+                <h2>Get involved</h2>
                 <ul>
-                    <li><a href="#programs">Programs</a></li>
-                    <li><a href="#curriculum">Curriculum</a></li>
-                    <li><a href="#faculty">Faculty</a></li>
-                    <li><a href="#tuition">Tuition</a></li>
-                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
+                    <li><a href="ministry_school.html">Ministry School</a></li>
+                    <li><a href="divine_episodes.html">Testimonies</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>Contact School</h4>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</li>
-                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-                    <li><i class="fas fa-envelope"></i> admissions@whgrministry.org</li>
-                    <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 5PM EST</li>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
                 </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
             </div>
         </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Messianic Mandate. All rights reserved.</p>
-            <p>Designed with <i class="fas fa-heart" style="color: var(--color-gold);"></i> by the Spirit</p>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <!-- Cart Sidebar -->
     <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
@@ -1712,6 +1717,6 @@
         .curriculum-grid,.faculty-grid,.programs-grid,.tuition-grid{grid-template-columns:1fr}
       }
     </style>
-    <script src="site-mobile.js?v=2"></script>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>

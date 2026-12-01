@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Watch Now | Messianic Mandate</title>
+    <title>Watch Now | Messianic Realities</title>
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -698,36 +698,51 @@
         display: none !important;
     }
 </style>
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Discover the transformative power of being born again in the Spirit. This powerful message will revolutionize your understanding of salvation and…">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/watch.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Watch Now | Messianic Realities">
+    <meta property="og:description" content="Discover the transformative power of being born again in the Spirit. This powerful message will revolutionize your understanding of salvation and…">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/watch.html">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="watch">
     <!-- Header -->
-    <header class="watch-header" id="watchHeader">
-        <div class="header-content">
-            <a href="index.html" class="logo">
-                <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                <div class="logo-text">
-                    <span class="logo-title">Messianic Mandate</span>
-                    <span class="logo-subtitle">Powered by WHARM</span>
-                </div>
-            </a>
-            
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="#" class="active" style="color: var(--color-gold);">Watch</a></li>
-                    <li><a href="index.html#resources">Resources</a></li>
-                    <li><a href="index.html#live">Live</a></li>
-                    <li><a href="index.html#give">Give</a></li>
-                </ul>
-            </nav>
+    <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="index.html#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="index.html#torah">Torah</a>
+            <a href="index.html#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
         </div>
-    </header>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+<span id="watchHeader" hidden aria-hidden="true"></span>
 
     <!-- Hero Banner -->
     <section class="hero-banner">
         <div class="hero-bg">
-            <img src="images/featured-sermon.jpg" alt="Featured sermon">
+            <img src="images/opt/live-service.webp" alt="Featured sermon" loading="lazy" decoding="async">
             <div class="hero-gradient"></div>
         </div>
         <div class="hero-content">
@@ -738,7 +753,7 @@
             <h1 class="hero-title">The Power of Divine Regeneration</h1>
             <p class="hero-description">Discover the transformative power of being born again in the Spirit. This powerful message will revolutionize your understanding of salvation and spiritual rebirth.</p>
             <div class="hero-actions">
-                <button class="btn-primary" onclick="playVideo('dQw4w9WgXcQ')">
+                <button class="btn-primary" onclick="playVideo('')">
                     <i class="fas fa-play"></i>
                     Play Now
                 </button>
@@ -760,9 +775,9 @@
             <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
         </div>
         <div class="video-row">
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/teaching-1.jpg" alt="Teaching thumbnail">
+                    <img src="images/opt/sermons.webp" alt="Teaching thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -778,9 +793,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/teaching-2.jpg" alt="Teaching thumbnail">
+                    <img src="images/opt/bible-school.webp" alt="Teaching thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -796,9 +811,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/teaching-3.jpg" alt="Teaching thumbnail">
+                    <img src="images/opt/faith-dimension.webp" alt="Teaching thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -814,9 +829,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/teaching-4.jpg" alt="Teaching thumbnail">
+                    <img src="images/opt/prayer-room.webp" alt="Teaching thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -832,9 +847,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/teaching-5.jpg" alt="Teaching thumbnail">
+                    <img src="images/opt/holy-ghost-assembly.webp" alt="Teaching thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -862,9 +877,9 @@
             <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
         </div>
         <div class="video-row">
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/sermon-1.jpg" alt="Sermon thumbnail">
+                    <img src="images/opt/zion-worship.webp" alt="Sermon thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -880,9 +895,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/sermon-2.jpg" alt="Sermon thumbnail">
+                    <img src="images/opt/live-service.webp" alt="Sermon thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -898,9 +913,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/sermon-3.jpg" alt="Sermon thumbnail">
+                    <img src="images/opt/testimonies.webp" alt="Sermon thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -916,9 +931,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/sermon-4.jpg" alt="Sermon thumbnail">
+                    <img src="images/opt/holy-ghost-assembly.webp" alt="Sermon thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -934,9 +949,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/sermon-5.jpg" alt="Sermon thumbnail">
+                    <img src="images/opt/never-again.webp" alt="Sermon thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -964,9 +979,9 @@
             <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
         </div>
         <div class="video-row">
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/conference-1.jpg" alt="Conference thumbnail">
+                    <img src="images/opt/holyland.webp" alt="Conference thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -974,7 +989,7 @@
                 </div>
                 <div class="video-info">
                     <div class="video-category">Global Summit</div>
-                    <h3 class="video-title">Messianic Mandate Conference 2025</h3>
+                    <h3 class="video-title">Messianic Realities Conference 2025</h3>
                     <div class="video-meta">
                         <span><i class="fas fa-eye"></i> 156K views</span>
                         <span><i class="fas fa-clock"></i> 3 months ago</span>
@@ -982,9 +997,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/conference-2.jpg" alt="Conference thumbnail">
+                    <img src="images/opt/live-service.webp" alt="Conference thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -1000,9 +1015,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/conference-3.jpg" alt="Conference thumbnail">
+                    <img src="images/opt/global-response.webp" alt="Conference thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -1018,9 +1033,9 @@
                 </div>
             </div>
 
-            <div class="video-card" onclick="playVideo('dQw4w9WgXcQ')">
+            <div class="video-card" onclick="playVideo('')">
                 <div class="video-thumbnail">
-                    <img src="images/conference-4.jpg" alt="Conference thumbnail">
+                    <img src="images/opt/zion-worship.webp" alt="Conference thumbnail" loading="lazy" decoding="async">
                     <div class="play-overlay">
                         <div class="play-icon"><i class="fas fa-play"></i></div>
                     </div>
@@ -1048,7 +1063,7 @@
         </div>
         <div class="categories-grid">
             <div class="category-card" onclick="filterByCategory('deliverance')">
-                <img src="images/cat-deliverance.jpg" alt="Deliverance">
+                <img src="images/opt/never-again.webp" alt="Deliverance" loading="lazy" decoding="async">
                 <div class="category-content">
                     <div class="category-icon"><i class="fas fa-dove"></i></div>
                     <h3 class="category-title">Deliverance</h3>
@@ -1057,7 +1072,7 @@
             </div>
 
             <div class="category-card" onclick="filterByCategory('healing')">
-                <img src="images/cat-healing.jpg" alt="Healing">
+                <img src="images/opt/prayer-room.webp" alt="Healing" loading="lazy" decoding="async">
                 <div class="category-content">
                     <div class="category-icon"><i class="fas fa-heartbeat"></i></div>
                     <h3 class="category-title">Divine Healing</h3>
@@ -1066,7 +1081,7 @@
             </div>
 
             <div class="category-card" onclick="filterByCategory('prophecy')">
-                <img src="images/cat-prophecy.jpg" alt="Prophecy">
+                <img src="images/opt/faith-dimension.webp" alt="Prophecy" loading="lazy" decoding="async">
                 <div class="category-content">
                     <div class="category-icon"><i class="fas fa-eye"></i></div>
                     <h3 class="category-title">Prophetic</h3>
@@ -1075,7 +1090,7 @@
             </div>
 
             <div class="category-card" onclick="filterByCategory('worship')">
-                <img src="images/cat-worship.jpg" alt="Worship">
+                <img src="images/opt/zion-worship.webp" alt="Worship" loading="lazy" decoding="async">
                 <div class="category-content">
                     <div class="category-icon"><i class="fas fa-music"></i></div>
                     <h3 class="category-title">Worship</h3>
@@ -1084,7 +1099,7 @@
             </div>
 
             <div class="category-card" onclick="filterByCategory('testimonies')">
-                <img src="images/cat-testimonies.jpg" alt="Testimonies">
+                <img src="images/opt/testimonies.webp" alt="Testimonies" loading="lazy" decoding="async">
                 <div class="category-content">
                     <div class="category-icon"><i class="fas fa-microphone"></i></div>
                     <h3 class="category-title">Testimonies</h3>
@@ -1093,7 +1108,7 @@
             </div>
 
             <div class="category-card" onclick="filterByCategory('bible-study')">
-                <img src="images/cat-bible.jpg" alt="Bible Study">
+                <img src="images/opt/bible-school.webp" alt="Bible Study" loading="lazy" decoding="async">
                 <div class="category-content">
                     <div class="category-icon"><i class="fas fa-book-open"></i></div>
                     <h3 class="category-title">Bible Study</h3>
@@ -1116,19 +1131,59 @@
     </div>
 
     <!-- Footer -->
-    <footer class="watch-footer">
-        <div class="footer-content">
-            <ul class="footer-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="index.html#resources">Resources</a></li>
-                <li><a href="index.html#give">Give</a></li>
-                <li><a href="#">Privacy</a></li>
-                <li><a href="#">Terms</a></li>
-            </ul>
-            <p class="copyright">&copy; 2026 Messianic Mandate. All rights reserved.</p>
+    <footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+                <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="about_church.html">About the church</a></li>
+                    <li><a href="index.html#ministries">Ministries</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="index.html#torah">Weekly Torah</a></li>
+                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Get involved</h2>
+                <ul>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
+                    <li><a href="ministry_school.html">Ministry School</a></li>
+                    <li><a href="divine_episodes.html">Testimonies</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
+                </ul>
+            </div>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
+                </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
+            </div>
         </div>
-    </footer>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
+        </div>
+    </div>
+</footer>
 
     <script>
         // Header scroll effect
@@ -1143,6 +1198,9 @@
 
         // Video Player Functions
         function playVideo(videoId) {
+            // No real video IDs yet: send people to the church's YouTube channel instead.
+            // TODO: put each sermon's YouTube video ID in its playVideo('...') call.
+            if (!videoId) { window.open((window.MM_YOUTUBE && MM_YOUTUBE.channelUrl) || 'https://youtube.com/@messianicmovement', '_blank', 'noopener'); return; }
             const modal = document.getElementById('videoModal');
             const container = document.getElementById('videoContainer');
             
@@ -1232,6 +1290,6 @@
         .hero-actions .btn-primary,.hero-actions .btn-secondary{width:100%;justify-content:center}
       }
     </style>
-      <script src="site-mobile.js?v=2"></script>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>

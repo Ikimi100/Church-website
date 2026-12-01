@@ -2,17 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="description" content="Messianic Mandate worship, ministries, live teachings, prayer support, and giving. Join a global community walking in the Spirit.">
-    <meta property="og:title" content="Messianic Mandate | Raising Men in the Power of the Spirit">
-    <meta property="og:description" content="Experience the transformative power of the Holy Ghost through worship, teaching, outreach, and giving.">
-    <meta property="og:image" content="images/hero-worship.jpg">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://messianicmovement.org/"><!-- TODO: replace with your real domain -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#d4af37">
-    <link rel="icon" type="image/png" href="images/logowtb.png">
-    <title>Messianic Mandate | Raising Men in the Power of the Spirit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><!-- TODO: replace with your real domain -->
+    <title>Messianic Realities | Raising Men in the Power of the Spirit</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,9 +15,24 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="style.css?v=20260623">
-    <link rel="stylesheet" href="site-mobile.css?v=2">
+    <meta name="description" content="Messianic Realities worship, ministries, live teachings, prayer support, and giving. Join a global community walking in the Spirit.">
+    <link rel="canonical" href="https://church-website-zeta-nine.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="Messianic Realities | Raising Men in the Power of the Spirit">
+    <meta property="og:description" content="Messianic Realities worship, ministries, live teachings, prayer support, and giving. Join a global community walking in the Spirit.">
+    <meta property="og:url" content="https://church-website-zeta-nine.vercel.app/">
+    <meta property="og:image" content="https://church-website-zeta-nine.vercel.app/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=20261130">
 </head>
-<body>
+<body data-page="index">
     <!-- Film Grain Overlay -->
     <div class="grain-overlay"></div>
     <div class="vignette"></div>
@@ -36,70 +42,67 @@
     <div class="cursor-dot" id="cursorDot"></div>
 
     <!-- Navigation -->
-    <nav id="navbar" class="scrolled" style="background: rgba(5,5,5,0.85); backdrop-filter: blur(20px);">
-        <div class="nav-container">
-            <a href="#home" class="logo">
-                <div class="logo-mark"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                <div class="logo-text">
-                    <span class="logo-title">Messianic Mandate</span>
-                    <span class="logo-subtitle">Powered by WHARM</span>
-                </div>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="about_church.html" class="nav-link">About</a></li>
-                <li><a href="#ministries" class="nav-link">Ministries</a></li>
-                <li><a href="#calendar" class="nav-link">Calendar</a></li>
-                <li><a href="#resources" class="nav-link">Resources</a></li>
-                <li><a href="#store" class="nav-link">Store</a></li>
-                <li><a href="#live" class="nav-link">Live</a></li>
-                <li><a href="register.html" class="nav-link">Register</a></li>
-                <li style="margin-left: 1rem;">
-                    <button class="nav-cta" onclick="toggleCart()">
-                        Cart (<span id="cartCount">0</span>)
-                    </button>
-                </li>
-            </ul>
+    <header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church.html">About</a>
+            <a href="#ministries">Ministries</a>
+            <a href="holy_ghost_assembly.html">Assembly</a>
+            <a href="#torah">Torah</a>
+            <a href="#calendar">Events</a>
+            <a href="items.html">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving.html">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
         </div>
-    </nav>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+<span id="navbar" hidden aria-hidden="true"></span>
 
     <!-- Hero Section - SINGLE CLEAN VERSION -->
-    <section class="hero" id="home">
-        <div class="hero-bg">
-            <div class="hero-gradient"></div>
-            <img src="images/hero-worship.jpg" alt="Worship atmosphere with raised hands" class="hero-background-img">
-            <div class="hero-grid"></div>
+    <section class="mmhero" id="home" aria-labelledby="mmHeroTitle">
+        <div class="mmhero-media" aria-hidden="true">
+            <picture>
+                <source media="(max-width: 767px)" srcset="images/opt/hero-m-720.webp 720w, images/opt/hero-m-1080.webp 1080w" sizes="100vw">
+                <img src="images/opt/hero-1600.webp" srcset="images/opt/hero-1000.webp 1000w, images/opt/hero-1600.webp 1600w, images/opt/hero-2400.webp 2400w" sizes="100vw" width="1600" height="1067" alt="" fetchpriority="high" decoding="async">
+            </picture>
         </div>
-        <div class="hero-particles" id="particles"></div>
-
-        <div class="hero-content">
-            <div class="hero-eyebrow">
-                <div class="eyebrow-line"></div>
-                <div class="live-pulse"></div>
-                <span class="eyebrow-text">Live Now</span>
-                <div class="eyebrow-line" style="transform: rotate(180deg);"></div>
+        <div class="mmhero-inner">
+            <a class="mmhero-status" href="#live"><span class="mm-dot" aria-hidden="true"></span><b data-mm-status-k>Next service</b><span data-mm-status-v>Sunday · 8:00 AM WAT</span></a>
+            <h1 id="mmHeroTitle">Raising Men in the <em>Power of the Spirit</em></h1>
+            <p class="mmhero-lead">Experience the transformative power of the Holy Ghost. Join a global community of believers walking in divine purpose and supernatural regeneration.</p>
+            <div class="mmhero-ctas">
+                <a class="mm-btn mm-btn--gold" href="#live"><i class="fas fa-play" aria-hidden="true"></i> Watch live</a>
+                <a class="mm-btn mm-btn--line" href="#ministries">Our ministries <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-
-            <h1>
-                <span class="hero-title-line">Raising Men in the</span>
-                <span class="hero-title-line">Power of the Spirit</span>
-            </h1>
-
-            <p class="hero-subtitle">Experience the transformative power of the Holy Ghost. Join a global community of believers walking in divine purpose and supernatural regeneration.</p>
-
-            <div class="hero-actions">
-                <a href="#live" class="btn btn-primary">
-                    <i class="fas fa-play btn-icon"></i>
-                    Watch Live
-                </a>
-                <a href="#ministries" class="btn btn-secondary">
-                    Explore Ministries
-                    <i class="fas fa-arrow-right btn-icon"></i>
-                </a>
+            <div class="mmhero-facts">
+                <div><b>Sunday services</b><span>8:00 AM · 10:30 AM · 5:00 PM WAT</span></div>
+                <div><b>Suleja, Niger State</b><span>Miracle Land, Rafinseyin</span></div>
+                <div><b><a href="#torah">Weekly Torah</a></b><span>Read this week's portion</span></div>
+                <div><b><a href="prayer_request.html">Need prayer?</a></b><span>Our prayer team stands with you</span></div>
             </div>
+        </div>
+    </section>
 
-            <!-- Premium Manifesto — sits below the call-to-action buttons -->
+    <div class="mmq" role="navigation" aria-label="Quick actions">
+        <ul>
+            <li><a href="#live"><i class="fas fa-circle-play" aria-hidden="true"></i>Watch</a></li>
+            <li><a href="prayer_request.html"><i class="fas fa-hands-praying" aria-hidden="true"></i>Pray</a></li>
+            <li><a href="giving.html"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i>Give</a></li>
+            <li><a href="#torah"><i class="fas fa-scroll" aria-hidden="true"></i>Torah</a></li>
+            <li><a href="#calendar"><i class="fas fa-calendar-days" aria-hidden="true"></i>Events</a></li>
+            <li><a href="#ministries"><i class="fas fa-church" aria-hidden="true"></i>Ministries</a></li>
+            <li><a href="items.html"><i class="fas fa-bag-shopping" aria-hidden="true"></i>Store</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener"><i class="fas fa-location-dot" aria-hidden="true"></i>Visit</a></li>
+        </ul>
+    </div>
+
+    <div class="mm-manifesto">
             <div class="manifesto-ticker">
                 <div class="ticker-fade-left"></div>
                 <div class="ticker-fade-right"></div>
@@ -179,143 +182,76 @@
                     <div class="ticker-dot"></div>
                 </div>
             </div>
-        </div>
-    </section>
+    </div>
 
     <!-- Featured Ministries -->
-    <section id="ministries">
+    <section id="ministries" class="mm-band">
         <div class="section-header">
             <span class="section-eyebrow">Our Ministries</span>
             <h2 class="section-title">Dimensions of Faith</h2>
             <p class="section-subtitle">Discover the various arms of our ministry designed to equip, empower, and regenerate lives through the power of the Holy Spirit.</p>
         </div>
 
-        <div class="featured-grid">
-            <!-- FIX 1: Faith Dimension - Links to dedicated page -->
-            <div class="featured-card" style="position: relative;">
-                <a href="faith_dimension.html" style="display: block; position: absolute; inset: 0; z-index: 10; text-decoration: none;">
-                    <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Navigate to Faith Dimension page</span>
-                </a>
-                <div class="featured-card-bg">
-                    <img src="images/faith-dimension.jpg" alt="Bible study and teaching">
-                </div>
-                <div class="featured-card-overlay"></div>
-                <div class="featured-card-arrow">
-                    <i class="fas fa-arrow-up-right"></i>
-                </div>
-                <div class="featured-card-content">
-                    <div class="featured-icon">
-                        <i class="fas fa-cross"></i>
-                    </div>
-                    <h3>Faith Dimension</h3>
-                    <p>Deep biblical teaching that builds unshakeable faith and spiritual understanding.</p>
-                </div>
-            </div>
-
-            <!-- FIX 2: Zion Worship - Links to dedicated Spotify-like music page -->
-            <div class="featured-card" style="position: relative;">
-                <a href="zion_music.html" style="display: block; position: absolute; inset: 0; z-index: 10; text-decoration: none;">
-                    <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Navigate to Zion Music page</span>
-                </a>
-                <div class="featured-card-bg">
-                    <img src="images/zion-worship.jpg" alt="Worship team with lights">
-                </div>
-                <div class="featured-card-overlay"></div>
-                <div class="featured-card-arrow">
-                    <i class="fas fa-arrow-up-right"></i>
-                </div>
-                <div class="featured-card-content">
-                    <div class="featured-icon">
-                        <i class="fas fa-music"></i>
-                    </div>
-                    <h3>Zion Worship</h3>
-                    <p>Heavenly worship experiences that usher believers into the presence of God.</p>
-                </div>
-            </div>
-
-            <!-- FIX 3: Holy Ghost Assembly - Links to dedicated page -->
-            <div class="featured-card" style="position: relative;">
-                <a href="holy_ghost_assembly.html" style="display: block; position: absolute; inset: 0; z-index: 10; text-decoration: none;">
-                    <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Navigate to Holy Ghost Assembly page</span>
-                </a>
-                <div class="featured-card-bg">
-                    <img src="images/holy-ghost-assembly.jpg" alt="Large congregation worship">
-                </div>
-                <div class="featured-card-overlay"></div>
-                <div class="featured-card-arrow">
-                    <i class="fas fa-arrow-up-right"></i>
-                </div>
-                <div class="featured-card-content">
-                    <div class="featured-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
+        <div class="mm-min" data-mm-rail aria-label="Ministries">
+            <a class="mm-min-card mm-min-card--lead" href="holy_ghost_assembly.html">
+                <img src="images/opt/holy-ghost-assembly.webp" alt="Large congregation worship" loading="lazy" decoding="async">
+                <span class="mm-min-body">
+                    <span class="mm-min-ico"><i class="fas fa-fire" aria-hidden="true"></i></span>
                     <h3>Holy Ghost Assembly</h3>
-                    <p>Gatherings of fire-filled believers seeking the manifestation of the Spirit.</p>
-                </div>
-            </div>
-
-            <!-- FIX 4: Gospel Revolution - Links to dedicated page -->
-            <div class="featured-card" style="position: relative;">
-                <a href="gospel_revolution.html" style="display: block; position: absolute; inset: 0; z-index: 10; text-decoration: none;">
-                    <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Navigate to Gospel Revolution page</span>
-                </a>
-                <div class="featured-card-bg">
-                    <img src="images/gospel-revolution.jpg" alt="Outreach and evangelism">
-                </div>
-                <div class="featured-card-overlay"></div>
-                <div class="featured-card-arrow">
-                    <i class="fas fa-arrow-up-right"></i>
-                </div>
-                <div class="featured-card-content">
-                    <div class="featured-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
+                    <span class="mm-min-desc">Gatherings of fire-filled believers seeking the manifestation of the Spirit.</span>
+                    <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </span>
+            </a>
+            <a class="mm-min-card" href="faith_dimension.html">
+                <img src="images/opt/faith-dimension.webp" alt="Bible study and teaching" loading="lazy" decoding="async">
+                <span class="mm-min-body">
+                    <span class="mm-min-ico"><i class="fas fa-book-bible" aria-hidden="true"></i></span>
+                    <h3>Faith Dimension</h3>
+                    <span class="mm-min-desc">Deep biblical teaching that builds unshakeable faith and spiritual understanding.</span>
+                    <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </span>
+            </a>
+            <a class="mm-min-card" href="zion_music.html">
+                <img src="images/opt/zion-worship.webp" alt="Worship team with lights" loading="lazy" decoding="async">
+                <span class="mm-min-body">
+                    <span class="mm-min-ico"><i class="fas fa-music" aria-hidden="true"></i></span>
+                    <h3>Zion Worship</h3>
+                    <span class="mm-min-desc">Heavenly worship experiences that usher believers into the presence of God.</span>
+                    <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </span>
+            </a>
+            <a class="mm-min-card" href="gospel_revolution.html">
+                <img src="images/opt/gospel-revolution.webp" alt="Outreach and evangelism" loading="lazy" decoding="async">
+                <span class="mm-min-body">
+                    <span class="mm-min-ico"><i class="fas fa-bullhorn" aria-hidden="true"></i></span>
                     <h3>Gospel Revolution</h3>
-                    <p>Outreach programs taking the message of regeneration to the ends of the earth.</p>
-                </div>
-            </div>
-
-            <!-- FIX 5: Never Again - Links to dedicated page -->
-            <div class="featured-card" style="position: relative;">
-                <a href="never_again.html" style="display: block; position: absolute; inset: 0; z-index: 10; text-decoration: none;">
-                    <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Navigate to Never Again page</span>
-                </a>
-                <div class="featured-card-bg">
-                    <img src="images/never-again.jpg" alt="Never Again - Breaking chains">
-                </div>
-                <div class="featured-card-overlay"></div>
-                <div class="featured-card-arrow">
-                    <i class="fas fa-arrow-up-right"></i>
-                </div>
-                <div class="featured-card-content">
-                    <div class="featured-icon">
-                        <i class="fas fa-link-slash"></i>
-                    </div>
+                    <span class="mm-min-desc">Outreach programs taking the message of regeneration to the ends of the earth.</span>
+                    <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </span>
+            </a>
+            <a class="mm-min-card" href="never_again.html">
+                <img src="images/opt/never-again.webp" alt="Never Again - Breaking chains" loading="lazy" decoding="async">
+                <span class="mm-min-body">
+                    <span class="mm-min-ico"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
                     <h3>Never Again</h3>
-                    <p>Breaking the power of evil, wickedness, persecution and generational curses through the power of redemption. A ministry dedicated to total liberation.</p>
-                </div>
-            </div>
-
-            <!-- FIX 6: Global Response - Links to dedicated page -->
-            <div class="featured-card" style="position: relative;">
-                <a href="global_response.html" style="display: block; position: absolute; inset: 0; z-index: 10; text-decoration: none;">
-                    <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Navigate to Global Response page</span>
-                </a>
-                <div class="featured-card-bg">
-                    <img src="images/global-response.jpg" alt="Global Response - World outreach">
-                </div>
-                <div class="featured-card-overlay"></div>
-                <div class="featured-card-arrow">
-                    <i class="fas fa-arrow-up-right"></i>
-                </div>
-                <div class="featured-card-content">
-                    <div class="featured-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
+                    <span class="mm-min-desc">Breaking the power of evil, wickedness, persecution and generational curses through the power of redemption. A ministry dedicated to total liberation.</span>
+                    <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </span>
+            </a>
+            <a class="mm-min-card" href="global_response.html">
+                <img src="images/opt/global-response.webp" alt="Global Response - World outreach" loading="lazy" decoding="async">
+                <span class="mm-min-body">
+                    <span class="mm-min-ico"><i class="fas fa-earth-africa" aria-hidden="true"></i></span>
                     <h3>Global Response</h3>
-                    <p>Rapid deployment teams responding to global crises with spiritual and humanitarian aid. Bringing hope to the nations.</p>
-                </div>
-            </div>
+                    <span class="mm-min-desc">Rapid deployment teams responding to global crises with spiritual and humanitarian aid. Bringing hope to the nations.</span>
+                    <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </span>
+            </a>
+        </div>
+        <div class="mm-rail-ctrl mm-rail-ctrl--phone" data-mm-rail-ctrl>
+            <button type="button" class="mm-rail-btn" data-mm-prev aria-label="Previous ministry"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <span class="mm-rail-dots" data-mm-dots></span>
+            <button type="button" class="mm-rail-btn" data-mm-next aria-label="Next ministry"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
         </div>
     </section>
 
@@ -324,7 +260,7 @@
         <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 50%, rgba(212,175,55,0.04) 0%, transparent 60%); pointer-events:none;"></div>
         <div class="section-header">
             <span class="section-eyebrow">First Time Here?</span>
-            <h2 class="section-title">New to Messianic Mandate?</h2>
+            <h2 class="section-title">New to Messianic Realities?</h2>
             <p class="section-subtitle">Welcome. Here's how to get connected and find your place in this family.</p>
         </div>
 
@@ -426,7 +362,7 @@
         <div class="section-header">
             <span class="section-eyebrow">Weekly Readings</span>
             <h2 class="section-title">Global Complete Torah Portions Schedule</h2>
-            <p class="section-subtitle">2025–26 schedule of upcoming weekly readings from the Torah, the Prophets, and the Gospels (Weekly Parashah).</p>
+            <p class="section-subtitle">2026–27 schedule of upcoming weekly readings from the Torah, the Prophets, and the Gospels (Weekly Parashah).</p>
         </div>
 
         <div class="torah-container">
@@ -483,7 +419,7 @@
 
         <div class="main-grid">
             <div class="grid-card large" onclick="window.location.href='watch.html'">
-                <img src="images/sermons.jpg" alt="Sermon video thumbnail" class="grid-card-img">
+                <img src="images/opt/sermons.webp" alt="Sermon video thumbnail" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-play-circle"></i></div>
                     <h4>Watch Now</h4>
@@ -492,7 +428,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='prayer_request.html'" style="cursor: pointer;">
-                <img src="images/prayer-room.jpg" alt="Prayer room" class="grid-card-img">
+                <img src="images/opt/prayer-room.webp" alt="Prayer room" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-praying-hands"></i></div>
                     <h4>Prayer Request</h4>
@@ -501,7 +437,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='compassion_works.html'" style="cursor: pointer;">
-                <img src="images/compassion.jpg" alt="Humanitarian aid" class="grid-card-img">
+                <img src="images/opt/compassion.webp" alt="Humanitarian aid" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-hand-holding-heart"></i></div>
                     <h4>Compassion Works</h4>
@@ -510,7 +446,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='divine_episodes.html'" style="cursor: pointer;">
-                <img src="images/testimonies.jpg" alt="Testimony interview" class="grid-card-img">
+                <img src="images/opt/testimonies.webp" alt="Testimony interview" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-video"></i></div>
                     <h4>Divine Episodes</h4>
@@ -519,7 +455,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='items.html'" style="cursor: pointer;">
-                <img src="images/bookstore.jpg" alt="Bookstore interior" class="grid-card-img">
+                <img src="images/opt/bookstore.webp" alt="Bookstore interior" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-book"></i></div>
                     <h4>Books & Items</h4>
@@ -528,7 +464,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='ministry_school.html'" style="cursor: pointer;">
-                <img src="images/bible-school.jpg" alt="Bible school classroom" class="grid-card-img">
+                <img src="images/opt/bible-school.webp" alt="Bible school classroom" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-graduation-cap"></i></div>
                     <h4>Ministry School</h4>
@@ -537,7 +473,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='giving.html'" style="cursor: pointer;">
-                <img src="images/giving.jpg" alt="Hands giving" class="grid-card-img">
+                <img src="images/opt/giving.webp" alt="Hands giving" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-gift"></i></div>
                     <h4>Giving</h4>
@@ -546,7 +482,7 @@
             </div>
 
             <div class="grid-card" onclick="window.location.href='holy_land_adventure.html'" style="cursor: pointer;">
-                <img src="images/holyland.jpg" alt="Jerusalem landscape" class="grid-card-img">
+                <img src="images/opt/holyland.webp" alt="Jerusalem landscape" class="grid-card-img" loading="lazy" decoding="async">
                 <div class="grid-card-content">
                     <div class="grid-card-icon"><i class="fas fa-plane"></i></div>
                     <h4>Holy Land Adventure</h4>
@@ -557,137 +493,105 @@
     </section>
 
     <!-- Store Section -->
-    <section class="store-section" id="store">
+    <section class="store-section mm-band" id="store">
         <div class="section-header">
             <span class="section-eyebrow">Resources</span>
             <h2 class="section-title">Books & Holy Materials</h2>
             <p class="section-subtitle">Equip yourself with anointed materials for spiritual growth and transformation.</p>
         </div>
 
-        <div class="store-grid">
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="images/book-daily-fire.jpg" alt="Daily Fire Devotional Book">
-                    <span class="product-badge">Best Seller</span>
-                    <div class="product-actions">
-                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)"><i class="fas fa-heart"></i></button>
-                        <button class="action-btn" onclick="event.stopPropagation(); quickView('Daily Fire Devotional')"><i class="fas fa-eye"></i></button>
+        <div class="mm-shelf" data-mm-rail aria-label="Books and materials">
+            <article class="mm-prod">
+                <a class="mm-prod-img" href="items.html" aria-label="Daily Fire Devotional in the store">
+                    <img src="images/opt/book-daily-fire.webp" alt="Daily Fire Devotional Book" loading="lazy" decoding="async"><span class="mm-prod-badge">Best Seller</span>
+                </a>
+                <div class="mm-prod-info">
+                    <span class="mm-prod-cat">Devotional</span>
+                    <h3><a href="items.html">Daily Fire Devotional</a></h3>
+                    <div class="mm-prod-row">
+                        <span class="mm-prod-price">$25.00</span>
+                        <button type="button" class="mm-prod-add" onclick="addToCart('Daily Fire Devotional', 25, 'book-daily-fire.jpg')" aria-label="Add Daily Fire Devotional to cart"><i class="fas fa-plus" aria-hidden="true"></i><span>Add</span></button>
                     </div>
                 </div>
-                <div class="product-info">
-                    <div class="product-category">Devotional</div>
-                    <h3 class="product-title">Daily Fire Devotional</h3>
-                    <div class="product-price">$25.00</div>
-                    <button class="add-to-cart" onclick="addToCart('Daily Fire Devotional', 25, 'book-daily-fire.jpg')">
-                        <i class="fas fa-cart-plus"></i>
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="images/book-manual.jpg" alt="Holy Ghost Manual">
-                    <div class="product-actions">
-                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)"><i class="fas fa-heart"></i></button>
-                        <button class="action-btn" onclick="event.stopPropagation(); quickView('Holy Ghost Manual')"><i class="fas fa-eye"></i></button>
+            </article>
+            <article class="mm-prod">
+                <a class="mm-prod-img" href="items.html" aria-label="Holy Ghost Manual Vol. 1 in the store">
+                    <img src="images/opt/book-manual.webp" alt="Holy Ghost Manual" loading="lazy" decoding="async">
+                </a>
+                <div class="mm-prod-info">
+                    <span class="mm-prod-cat">Manual</span>
+                    <h3><a href="items.html">Holy Ghost Manual Vol. 1</a></h3>
+                    <div class="mm-prod-row">
+                        <span class="mm-prod-price">$35.00</span>
+                        <button type="button" class="mm-prod-add" onclick="addToCart('Holy Ghost Manual Vol. 1', 35, 'book-manual.jpg')" aria-label="Add Holy Ghost Manual Vol. 1 to cart"><i class="fas fa-plus" aria-hidden="true"></i><span>Add</span></button>
                     </div>
                 </div>
-                <div class="product-info">
-                    <div class="product-category">Manual</div>
-                    <h3 class="product-title">Holy Ghost Manual Vol. 1</h3>
-                    <div class="product-price">$35.00</div>
-                    <button class="add-to-cart" onclick="addToCart('Holy Ghost Manual Vol. 1', 35, 'book-manual.jpg')">
-                        <i class="fas fa-cart-plus"></i>
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="images/book-prayers.jpg" alt="Prayers That Avail Much">
-                    <span class="product-badge">New</span>
-                    <div class="product-actions">
-                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)"><i class="fas fa-heart"></i></button>
-                        <button class="action-btn" onclick="event.stopPropagation(); quickView('Prayers That Avail Much')"><i class="fas fa-eye"></i></button>
+            </article>
+            <article class="mm-prod">
+                <a class="mm-prod-img" href="items.html" aria-label="Prayers That Avail Much in the store">
+                    <img src="images/opt/book-prayers.webp" alt="Prayers That Avail Much" loading="lazy" decoding="async"><span class="mm-prod-badge">New</span>
+                </a>
+                <div class="mm-prod-info">
+                    <span class="mm-prod-cat">Prayer Guide</span>
+                    <h3><a href="items.html">Prayers That Avail Much</a></h3>
+                    <div class="mm-prod-row">
+                        <span class="mm-prod-price">$20.00</span>
+                        <button type="button" class="mm-prod-add" onclick="addToCart('Prayers That Avail Much', 20, 'book-prayers.jpg')" aria-label="Add Prayers That Avail Much to cart"><i class="fas fa-plus" aria-hidden="true"></i><span>Add</span></button>
                     </div>
                 </div>
-                <div class="product-info">
-                    <div class="product-category">Prayer Guide</div>
-                    <h3 class="product-title">Prayers That Avail Much</h3>
-                    <div class="product-price">$20.00</div>
-                    <button class="add-to-cart" onclick="addToCart('Prayers That Avail Much', 20, 'book-prayers.jpg')">
-                        <i class="fas fa-cart-plus"></i>
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="images/cd-worship.jpg" alt="Worship Experience CD">
-                    <div class="product-actions">
-                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)"><i class="fas fa-heart"></i></button>
-                        <button class="action-btn" onclick="event.stopPropagation(); quickView('Worship CD')"><i class="fas fa-eye"></i></button>
+            </article>
+            <article class="mm-prod">
+                <a class="mm-prod-img" href="items.html" aria-label="Worship Experience CD in the store">
+                    <img src="images/opt/cd-worship.webp" alt="Worship Experience CD" loading="lazy" decoding="async">
+                </a>
+                <div class="mm-prod-info">
+                    <span class="mm-prod-cat">Audio</span>
+                    <h3><a href="items.html">Worship Experience CD</a></h3>
+                    <div class="mm-prod-row">
+                        <span class="mm-prod-price">$15.00</span>
+                        <button type="button" class="mm-prod-add" onclick="addToCart('Worship Experience CD', 15, 'cd-worship.jpg')" aria-label="Add Worship Experience CD to cart"><i class="fas fa-plus" aria-hidden="true"></i><span>Add</span></button>
                     </div>
                 </div>
-                <div class="product-info">
-                    <div class="product-category">Audio</div>
-                    <h3 class="product-title">Worship Experience CD</h3>
-                    <div class="product-price">$15.00</div>
-                    <button class="add-to-cart" onclick="addToCart('Worship Experience CD', 15, 'cd-worship.jpg')">
-                        <i class="fas fa-cart-plus"></i>
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="images/shirt-regeneration.jpg" alt="Regeneration T-Shirt">
-                    <div class="product-actions">
-                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)"><i class="fas fa-heart"></i></button>
-                        <button class="action-btn" onclick="event.stopPropagation(); quickView('T-Shirt')"><i class="fas fa-eye"></i></button>
+            </article>
+            <article class="mm-prod">
+                <a class="mm-prod-img" href="items.html" aria-label="Regeneration T-Shirt in the store">
+                    <img src="images/opt/shirt-regeneration.webp" alt="Regeneration T-Shirt" loading="lazy" decoding="async">
+                </a>
+                <div class="mm-prod-info">
+                    <span class="mm-prod-cat">Apparel</span>
+                    <h3><a href="items.html">Regeneration T-Shirt</a></h3>
+                    <div class="mm-prod-row">
+                        <span class="mm-prod-price">$30.00</span>
+                        <button type="button" class="mm-prod-add" onclick="addToCart('Regeneration T-Shirt', 30, 'shirt-regeneration.jpg')" aria-label="Add Regeneration T-Shirt to cart"><i class="fas fa-plus" aria-hidden="true"></i><span>Add</span></button>
                     </div>
                 </div>
-                <div class="product-info">
-                    <div class="product-category">Apparel</div>
-                    <h3 class="product-title">Regeneration T-Shirt</h3>
-                    <div class="product-price">$30.00</div>
-                    <button class="add-to-cart" onclick="addToCart('Regeneration T-Shirt', 30, 'shirt-regeneration.jpg')">
-                        <i class="fas fa-cart-plus"></i>
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image">
-                    <img src="images/bundle-leadership.jpg" alt="Leadership Course Bundle">
-                    <span class="product-badge">Bundle</span>
-                    <div class="product-actions">
-                        <button class="action-btn" onclick="event.stopPropagation(); toggleWishlist(this)"><i class="fas fa-heart"></i></button>
-                        <button class="action-btn" onclick="event.stopPropagation(); quickView('Leadership Bundle')"><i class="fas fa-eye"></i></button>
+            </article>
+            <article class="mm-prod">
+                <a class="mm-prod-img" href="items.html" aria-label="Leadership Course Bundle in the store">
+                    <img src="images/opt/bundle-leadership.webp" alt="Leadership Course Bundle" loading="lazy" decoding="async"><span class="mm-prod-badge">Bundle</span>
+                </a>
+                <div class="mm-prod-info">
+                    <span class="mm-prod-cat">Study Pack</span>
+                    <h3><a href="items.html">Leadership Course Bundle</a></h3>
+                    <div class="mm-prod-row">
+                        <span class="mm-prod-price">$150.00</span>
+                        <button type="button" class="mm-prod-add" onclick="addToCart('Leadership Course Bundle', 150, 'bundle-leadership.jpg')" aria-label="Add Leadership Course Bundle to cart"><i class="fas fa-plus" aria-hidden="true"></i><span>Add</span></button>
                     </div>
                 </div>
-                <div class="product-info">
-                    <div class="product-category">Study Pack</div>
-                    <h3 class="product-title">Leadership Course Bundle</h3>
-                    <div class="product-price">$150.00</div>
-                    <button class="add-to-cart" onclick="addToCart('Leadership Course Bundle', 150, 'bundle-leadership.jpg')">
-                        <i class="fas fa-cart-plus"></i>
-                        Add to Cart
-                    </button>
-                </div>
-            </div>
+            </article>
+        </div>
+        <div class="mm-rail-ctrl" data-mm-rail-ctrl>
+            <button type="button" class="mm-rail-btn" data-mm-prev aria-label="Previous items"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+            <span class="mm-rail-dots" data-mm-dots></span>
+            <button type="button" class="mm-rail-btn" data-mm-next aria-label="More items"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            <a class="mm-btn mm-btn--line mm-btn--sm mm-rail-more" href="items.html">Visit the store <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </section>
 
     <!-- Live Service Section -->
     <section class="live-section" id="live">
         <div class="section-header">
-            <span class="section-eyebrow">Streaming Now</span>
+            <span class="section-eyebrow">Sundays · 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span>
             <h2 class="section-title">Join Us Live</h2>
             <p class="section-subtitle">Experience the power of God in real-time with believers around the world.</p>
         </div>
@@ -699,17 +603,15 @@
                     For a live stream: https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID
                     For a specific video: https://www.youtube.com/embed/YOUR_VIDEO_ID
                 -->
-                <div class="live-embed-wrapper" style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:20px; border:1px solid rgba(212,175,55,0.15);">
-                    <iframe
-                        id="liveFrame"
-                        src="https://www.youtube.com/embed/live_stream?channel=UCxxxxxxxxxxxxxx&autoplay=0&rel=0&modestbranding=1"
-                        title="Messianic Mandate Live Service"
-                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                        loading="lazy">
-                    </iframe>
-                </div>
+                <a class="mm-live-card" data-mm-live-embed href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer">
+                    <img src="images/opt/live-service.webp" alt="" loading="lazy" decoding="async">
+                    <span class="mm-live-card-in">
+                        <span class="mm-live-play"><i class="fas fa-play" aria-hidden="true"></i></span>
+                        <span class="mm-live-k"><span class="mm-dot" aria-hidden="true"></span><span data-mm-status-k>Next service</span></span>
+                        <span class="mm-live-v" data-mm-status-v>Sunday · 8:00 AM WAT</span>
+                        <span class="mm-live-s">Watch on YouTube <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                    </span>
+                </a>
                 <p style="text-align:center; margin-top:1.5rem; color:var(--color-text-secondary); font-size:0.9rem;">
                     <i class="fab fa-youtube" style="color:#ff0000; margin-right:0.5rem;"></i>
                     Can't see the stream? <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" style="color:var(--color-gold); text-decoration:underline;">Watch directly on YouTube</a><!-- TODO: real YouTube URL -->
@@ -729,7 +631,7 @@
         <div class="testimonial-carousel">
             <div class="testimonial-slide active">
                 <div class="testimonial-avatar">
-                    <img src="images/testimonial-michael.jpg" alt="Michael Thompson">
+                    <img src="images/opt/testimonial-michael.webp" alt="Michael Thompson" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"After attending the Holy Ghost Assembly, my life was completely transformed. I was delivered from a 10-year addiction and now serve in the ministry full-time. The power of God is real here!"</p>
                 <div class="testimonial-author">Pst.John James</div>
@@ -738,7 +640,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/testimonial-sarah.jpg" alt="Sarah Chen">
+                    <img src="images/opt/testimonial-sarah.webp" alt="Sarah Chen" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"The teaching on divine regeneration opened my eyes to my true identity in Christ. I went from depression to destiny, from pain to purpose. This ministry saved my life."</p>
                 <div class="testimonial-author">Pst. Mrs. Joice James</div>
@@ -747,7 +649,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/testimonial-david.jpg" alt="David Okonkwo">
+                    <img src="images/opt/testimonial-david.webp" alt="David Okonkwo" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"I received a miracle healing during the online service. Doctors said it was impossible, but with God all things are possible! I am forever grateful for this ministry."</p>
                 <div class="testimonial-author">David Okonkwo</div>
@@ -826,6 +728,7 @@
                 Join thousands of believers who receive weekly teachings, prayer prompts, and ministry updates. No spam — only fire.
             </p>
             <form id="newsletterForm" onsubmit="handleNewsletter(event)" style="display:flex; gap:0.75rem; max-width:520px; margin:0 auto; flex-wrap:wrap;">
+                <input type="text" name="website" class="mm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <input
                     type="text"
                     placeholder="Your first name"
@@ -863,76 +766,78 @@
     <script>
     function handleNewsletter(e) {
         e.preventDefault();
-        const name = document.getElementById('nlName').value;
-        const email = document.getElementById('nlEmail').value;
-        // TODO: Connect to Mailchimp / ConvertKit / your email provider here
-        // Example: POST to your endpoint with { name, email }
-        console.log('Newsletter signup:', { name, email });
-        document.getElementById('newsletterForm').style.display = 'none';
-        document.getElementById('nlSuccess').style.display = 'block';
+        const form = document.getElementById('newsletterForm');
+        const btn = form.querySelector('button[type="submit"], button');
+        const label = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; }
+        window.mmPost('/api/subscribe', {
+            name: document.getElementById('nlName').value.trim(),
+            email: document.getElementById('nlEmail').value.trim(),
+            source: 'home',
+            website: (form.querySelector('.mm-hp') || {}).value || ''
+        }).then(function (r) {
+            if (btn) { btn.disabled = false; btn.innerHTML = label; }
+            if (!r.ok) { if (typeof showToast === 'function') showToast(r.error); else alert(r.error); return; }
+            form.style.display = 'none';
+            document.getElementById('nlSuccess').style.display = 'block';
+        });
     }
     </script>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="#home" class="logo">
-                    <div class="logo-icon"><img src="images/logowtb.png" alt="Messianic Mandate logo" class="logo-mark-img"></div>
-                    <div class="logo-text">
-                        <span class="logo-title">Messianic Mandate</span>
-                        <span class="logo-subtitle">Powered by WHARM</span>
-                    </div>
-                </a>
+    <footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="index.html" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
                 <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
-                <div class="social-links">
-                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><!-- TODO: real Facebook URL --><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><!-- TODO: real Instagram URL --><i class="fab fa-instagram"></i></a>
-                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><!-- TODO: real YouTube URL --><i class="fab fa-youtube"></i></a>
-                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X"><!-- TODO: real Twitter/X URL --><i class="fab fa-twitter"></i></a>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-
-            <div class="footer-links">
-                <h4>Quick Links</h4>
+            <div>
+                <h2>Explore</h2>
                 <ul>
-                    <li><a href="register.html">Register / Volunteer</a></li>
-                    <li><a href="#home">Home</a></li>
+                    <li><a href="about_church.html">About the church</a></li>
                     <li><a href="#ministries">Ministries</a></li>
-                    <li><a href="#calendar">Calendar</a></li>
-                    <li><a href="#resources">Resources</a></li>
-                    <li><a href="#live">Live Service</a></li>
-                    <li><a href="#give">Give</a></li>
+                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
+                    <li><a href="watch.html">Watch &amp; sermons</a></li>
+                    <li><a href="#torah">Weekly Torah</a></li>
+                    <li><a href="#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>Resources</h4>
+            <div>
+                <h2>Get involved</h2>
                 <ul>
-                    <li><a href="watch.html">Sermon Archive</a></li>
-                    <li><a href="ministry_school.html">Bible Study</a></li>
-                    <li><a href="prayer_request.html">Prayer Request</a></li>
+                    <li><a href="prayer_request.html">Prayer request</a></li>
+                    <li><a href="giving.html">Give</a></li>
+                    <li><a href="register.html">Register / Volunteer</a></li>
+                    <li><a href="ministry_school.html">Ministry School</a></li>
                     <li><a href="divine_episodes.html">Testimonies</a></li>
-                    <li><a href="holy_land_adventure.html">Events</a></li>
+                    <li><a href="items.html">Books &amp; store</a></li>
                 </ul>
             </div>
-
-            <div class="footer-links">
-                <h4>Contact</h4>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</li>
-                    <li><i class="fas fa-phone"></i> <!-- TODO: real phone -->+234 (0) 800 123 4567</li>
-                    <li><i class="fas fa-envelope"></i> info@whgrministry.org<!-- TODO: real email --></li>
-                    <li><i class="fas fa-clock"></i> Sun: 8AM, 10:30AM & 5PM WAT</li>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
                 </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
             </div>
         </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Messianic Mandate. All rights reserved.</p>
-            <p>Designed with <i class="fas fa-heart" style="color: var(--color-gold);"></i> by the Spirit</p>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <!-- Cart Sidebar -->
     <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
@@ -985,9 +890,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Church",
-      "name": "Messianic Mandate — Powered by WHARM",
+      "name": "Messianic Realities — Powered by WHARM",
       "url": "https://messianicmovement.org",
-      "logo": "https://messianicmovement.org/images/logowtb.png",
+      "logo": "https://messianicmovement.org/images/opt/logowtb.webp",
       "description": "Raising Men in the Power of the Spirit. A global Messianic ministry offering worship, teaching, outreach, and giving.",
       "address": {
         "@type": "PostalAddress",
@@ -1025,6 +930,6 @@ window.addEventListener('load', () => {
     }
 });
 </script>
-    <script src="site-mobile.js?v=2"></script>
+<script src="js/mm.js?v=20261130" defer></script>
 </body>
 </html>
