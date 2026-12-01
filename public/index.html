@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
-    <link rel="stylesheet" href="css/mm.css?v=20261201">
+    <link rel="stylesheet" href="css/mm.css?v=202612011">
 </head>
 <body data-page="index">
     <!-- Film Grain Overlay -->
@@ -57,7 +57,7 @@
             <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
             <a class="mmh-give" href="giving.html">Give</a>
             <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
-            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
     </div>
 </header>
@@ -198,6 +198,7 @@
                 <span class="mm-min-body">
                     <span class="mm-min-ico"><i class="fas fa-fire" aria-hidden="true"></i></span>
                     <h3>Holy Ghost Assembly</h3>
+                    <span class="mm-min-tag">Sunday gatherings</span>
                     <span class="mm-min-desc">Gatherings of fire-filled believers seeking the manifestation of the Spirit.</span>
                     <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
@@ -207,6 +208,7 @@
                 <span class="mm-min-body">
                     <span class="mm-min-ico"><i class="fas fa-book-bible" aria-hidden="true"></i></span>
                     <h3>Faith Dimension</h3>
+                    <span class="mm-min-tag">Bible teaching</span>
                     <span class="mm-min-desc">Deep biblical teaching that builds unshakeable faith and spiritual understanding.</span>
                     <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
@@ -216,6 +218,7 @@
                 <span class="mm-min-body">
                     <span class="mm-min-ico"><i class="fas fa-music" aria-hidden="true"></i></span>
                     <h3>Zion Worship</h3>
+                    <span class="mm-min-tag">Worship &amp; music</span>
                     <span class="mm-min-desc">Heavenly worship experiences that usher believers into the presence of God.</span>
                     <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
@@ -225,6 +228,7 @@
                 <span class="mm-min-body">
                     <span class="mm-min-ico"><i class="fas fa-bullhorn" aria-hidden="true"></i></span>
                     <h3>Gospel Revolution</h3>
+                    <span class="mm-min-tag">Outreach &amp; missions</span>
                     <span class="mm-min-desc">Outreach programs taking the message of regeneration to the ends of the earth.</span>
                     <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
@@ -234,6 +238,7 @@
                 <span class="mm-min-body">
                     <span class="mm-min-ico"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
                     <h3>Never Again</h3>
+                    <span class="mm-min-tag">Deliverance &amp; justice</span>
                     <span class="mm-min-desc">Breaking the power of evil, wickedness, persecution and generational curses through the power of redemption. A ministry dedicated to total liberation.</span>
                     <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
@@ -243,6 +248,7 @@
                 <span class="mm-min-body">
                     <span class="mm-min-ico"><i class="fas fa-earth-africa" aria-hidden="true"></i></span>
                     <h3>Global Response</h3>
+                    <span class="mm-min-tag">Crisis relief</span>
                     <span class="mm-min-desc">Rapid deployment teams responding to global crises with spiritual and humanitarian aid. Bringing hope to the nations.</span>
                     <span class="mm-min-go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </span>
@@ -286,6 +292,16 @@
             </li>
         </ol>
     </section>
+
+    <!-- Phones only: one switch for Weekly Readings and Sacred Times -->
+    <div class="mm-tt" id="readings">
+        <span class="mm-tt-k">Torah &amp; Feasts</span>
+        <h2 class="mm-tt-title">Weekly Readings &amp; Sacred Times</h2>
+        <div class="mm-tt-tabs" role="tablist" aria-label="Show weekly readings or sacred times">
+            <button type="button" role="tab" aria-selected="true" aria-controls="torah" data-mm-tt="torah"><i class="fas fa-scroll" aria-hidden="true"></i> Weekly readings</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="calendar" data-mm-tt="calendar"><i class="fas fa-calendar-days" aria-hidden="true"></i> Sacred times</button>
+        </div>
+    </div>
 
     <!-- Torah Portions Schedule Section (NEW) -->
     <section class="torah-section" id="torah">
@@ -833,6 +849,6 @@ window.addEventListener('load', () => {
     }
 });
 </script>
-<script src="js/mm.js?v=20261201" defer></script>
+<script src="js/mm.js?v=202612011" defer></script>
 </body>
 </html>

@@ -336,19 +336,46 @@
             update();
         });
 
+        /* ---------- Home: Weekly Readings / Sacred Times switch (phones) ----------
+           On phones the two sections share one heading and a two-way switch,
+           so only one compact list shows at a time. Desktop shows both. */
+        var ttBox = document.querySelector('.mm-tt');
+        if (ttBox) {
+            var ttBtns = ttBox.querySelectorAll('[data-mm-tt]');
+            var ttPhone = window.matchMedia('(max-width: 767px)');
+            var setTT = function (which) {
+                document.documentElement.classList.toggle('mm-tt-cal', which === 'calendar');
+                Array.prototype.forEach.call(ttBtns, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-mm-tt') === which ? 'true' : 'false'); });
+            };
+            Array.prototype.forEach.call(ttBtns, function (b) {
+                b.addEventListener('click', function () { setTT(b.getAttribute('data-mm-tt')); });
+            });
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a[href$="#calendar"], a[href$="#torah"]');
+                if (!a || !ttPhone.matches) return;
+                var url = new URL(a.href, location.href);
+                if (url.pathname !== location.pathname) return;
+                e.preventDefault();
+                setTT(url.hash === '#calendar' ? 'calendar' : 'torah');
+                ttBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+                if (history.replaceState) history.replaceState(null, '', url.hash);
+            });
+            if (location.hash === '#calendar') setTT('calendar');
+        }
+
         /* ---------- Phone swipe rails for long card lists ----------
            On phones these lists scroll sideways instead of stacking into
            very long pages. Desktop is untouched (the CSS lives in a
            max-width: 767px block). Add a selector here to rail a list. */
         var PHONE_RAILS = [
-            '#torahGrid', '#calendarGrid', '#give .donation-grid',
+            '#give .donation-grid',
             '.events-grid', '.ministry-prayers-grid', '.programs-grid', '.tuition-grid',
             '.category-grid', '.stories-grid', '#coursesGrid', '.materials-grid',
             '.campaigns-grid', '.testimonies-grid', '#conflictList', '.feed-grid', '.prayer-grid',
             '.work-grid', '.crises-grid', '.respond-grid', '.services-grid', '.operations-grid',
             '.publications-grid', '.testimonials-grid', '#toursGrid', '.sites-grid', '.pathways-grid', '.teachings-grid'
         ];
-        var NARROW_RAILS = ['#calendarGrid', '#give .donation-grid'];
+        var NARROW_RAILS = ['#give .donation-grid'];
         var railList = document.querySelectorAll(PHONE_RAILS.join(','));
         Array.prototype.forEach.call(railList, function (rail) {
             if (rail.classList.contains('mm-xrail')) return;
