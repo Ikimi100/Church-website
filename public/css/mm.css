@@ -1279,3 +1279,64 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
     #calendarGrid, #torahGrid { align-items: stretch !important; }
     #calendarGrid .calendar-card, #torahGrid .torah-card { width: auto !important; max-width: none !important; align-self: stretch !important; }
 }
+
+/* =====================================================================
+   PHONE · ROUND 3: feature-card grids (like Quick Access)
+   One wide feature card, smaller tiles, then a wide card to finish
+   ===================================================================== */
+@media (max-width: 767px) {
+    .mmq { display: none !important; }
+    .mm-manifesto { padding-top: 8px; }
+
+    /* ---- Ministries ---- */
+    .mm-min { grid-auto-rows: auto; }
+    .mm-min-card, .mm-min-card--lead { height: 150px !important; }
+    .mm-min > .mm-min-card:first-child, .mm-min > .mm-min-card:last-child { grid-column: 1 / -1 !important; }
+    .mm-min > .mm-min-card--lead { height: 184px !important; background: radial-gradient(120% 90% at 0% 100%, rgba(212, 175, 55, 0.14), transparent 55%), #0b0907; }
+    .mm-min-card--lead img { left: auto !important; width: 54% !important; filter: none !important; }
+    .mm-min-card--lead::after { background: linear-gradient(90deg, #0b0907 40%, rgba(11, 9, 7, 0.55) 58%, rgba(11, 9, 7, 0) 80%) !important; }
+    .mm-min-card--lead .mm-min-body { max-width: 64%; padding: 16px; }
+    .mm-min-card--lead h3 { font: 500 1.65rem/1.02 var(--mm-serif) !important; }
+    .mm-min-card--lead .mm-min-tag { font-size: 0.78rem; color: var(--mm-text-2); }
+    .mm-min-card--lead .mm-min-go { display: inline-flex !important; margin-top: 8px; font-size: 0.64rem; }
+    .mm-min > .mm-min-card:last-child h3 { font-size: 1.05rem !important; }
+
+    /* ---- Store on the home page ---- */
+    .mm-prod:nth-child(n+5) { display: flex; }
+    .mm-prod:first-child, .mm-prod:last-child { grid-column: 1 / -1; flex-direction: row; min-height: 164px; }
+    .mm-prod:last-child { flex-direction: row-reverse; }
+    .mm-prod:first-child .mm-prod-img, .mm-prod:last-child .mm-prod-img { flex: 0 0 44%; aspect-ratio: auto; }
+    .mm-prod:first-child .mm-prod-img img, .mm-prod:last-child .mm-prod-img img { position: absolute; inset: 0; }
+    .mm-prod:first-child .mm-prod-info, .mm-prod:last-child .mm-prod-info { justify-content: center; gap: 6px; padding: 16px; }
+    .mm-prod:first-child h3, .mm-prod:last-child h3 { min-height: 0; font-size: 1.3rem !important; }
+    .mm-prod:first-child .mm-prod-row, .mm-prod:last-child .mm-prod-row { margin-top: 6px; }
+    .mm-prod:first-child .mm-prod-price, .mm-prod:last-child .mm-prod-price { font-size: 1.1rem; }
+    .mm-prod:last-child .mm-prod-badge { left: auto; right: 8px; }
+
+    /* ---- Give & Support ---- */
+    #give .donation-grid {
+        display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important;
+        width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    }
+    #give .donation-card {
+        display: flex !important; flex-direction: column !important; align-items: flex-start !important; min-width: 0;
+        padding: 16px !important; border-radius: 18px !important; text-align: left !important; transform: none !important;
+    }
+    #give .donation-card:first-child {
+        grid-column: 1 / -1; padding: 20px !important;
+        background: radial-gradient(120% 120% at 100% 0%, rgba(212, 175, 55, 0.14), transparent 60%), rgba(255, 255, 255, 0.03) !important;
+        border-color: var(--mm-gold-line) !important;
+    }
+    #give .donation-icon { width: 40px !important; height: 40px !important; margin: 0 0 10px !important; font-size: 0.95rem !important; }
+    #give .donation-card h3 { margin: 0 0 6px !important; font-size: 1.3rem !important; }
+    #give .donation-card:first-child h3 { font-size: 1.7rem !important; }
+    #give .donation-card p {
+        margin: 0 0 12px !important; font-size: 0.8rem !important; line-height: 1.5 !important;
+        display: -webkit-box !important; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    #give .donation-card:first-child p { font-size: 0.92rem !important; -webkit-line-clamp: 3; }
+    #give .donation-card:not(:first-child) .amount-buttons { display: none !important; }
+    #give .donation-card:first-child .amount-buttons { margin: 0 0 14px !important; }
+    #give .donate-btn { width: 100% !important; height: 42px !important; margin-top: auto !important; padding: 0 8px !important; font-size: 0.7rem !important; }
+    #give .donation-card:first-child .donate-btn { height: 48px !important; font-size: 0.78rem !important; }
+}

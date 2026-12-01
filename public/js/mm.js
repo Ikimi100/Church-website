@@ -368,14 +368,13 @@
            very long pages. Desktop is untouched (the CSS lives in a
            max-width: 767px block). Add a selector here to rail a list. */
         var PHONE_RAILS = [
-            '#give .donation-grid',
             '.events-grid', '.ministry-prayers-grid', '.programs-grid', '.tuition-grid',
             '.category-grid', '.stories-grid', '#coursesGrid', '.materials-grid',
             '.campaigns-grid', '.testimonies-grid', '#conflictList', '.feed-grid', '.prayer-grid',
             '.work-grid', '.crises-grid', '.respond-grid', '.services-grid', '.operations-grid',
             '.publications-grid', '.testimonials-grid', '#toursGrid', '.sites-grid', '.pathways-grid', '.teachings-grid'
         ];
-        var NARROW_RAILS = ['#give .donation-grid'];
+        var NARROW_RAILS = [];
         var railList = document.querySelectorAll(PHONE_RAILS.join(','));
         Array.prototype.forEach.call(railList, function (rail) {
             if (rail.classList.contains('mm-xrail')) return;
