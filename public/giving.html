@@ -514,7 +514,7 @@
     <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
-    <link rel="stylesheet" href="css/mm.css?v=202612034">
+    <link rel="stylesheet" href="css/mm.css?v=202612035">
 </head>
 <body data-page="giving">
     <div class="grain-overlay"></div>
@@ -544,7 +544,8 @@
 <span id="navbar" hidden aria-hidden="true"></span>
 
     <!-- Hero -->
-    <section class="give-hero">
+    <section class="give-hero mm-art-host mm-art--center" style="--art-pos: 50% 60%; --art-pos-m: 45% 60%">
+        <div class="mm-art" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="images/opt/art-giving-1000.webp 1000w, images/opt/art-giving-1600.webp 1600w" sizes="150vw"><img src="images/opt/art-giving-1600.webp" srcset="images/opt/art-giving-1000.webp 1000w, images/opt/art-giving-1600.webp 1600w" sizes="100vw" width="1600" height="994" alt="" decoding="async" fetchpriority="high"></picture></div><!-- /mm-art -->
         <div class="give-hero-content">
             <div class="hero-eyebrow">
                 <div class="eyebrow-line"></div>
@@ -585,6 +586,7 @@
                 </div>
             </div>
         </div>
+        <p class="mm-art-credit">Jean-François Millet, <i>The Gleaners</i>, 1857</p>
     </section>
 
     <!-- Giving Categories -->
@@ -994,6 +996,6 @@ window.addEventListener('load', () => {
         .preset-amounts{grid-template-columns:repeat(2,1fr)}
       }
     </style>
-<script src="js/mm.js?v=202612034" defer></script>
+<script src="js/mm.js?v=202612035" defer></script>
 </body>
 </html>

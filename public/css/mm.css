@@ -1630,3 +1630,51 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
         font-size: 0.6rem; color: rgba(243, 236, 222, 0.6); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }
 }
+
+/* =====================================================================
+   INNER PAGE HEROES · PAINTINGS (tools/art_heroes.py)
+   Each hero gets a public-domain painting behind its words, with a
+   small credit line. The page's old photo layer is hidden.
+   ===================================================================== */
+.mm-art-host { position: relative; isolation: isolate; overflow: hidden; }
+.mm-art-host > [class$="-bg"], .mm-art-host > .hero-bg, .mm-art-host > .hero-gradient,
+.mm-art-host > .hero-grid, .mm-art-host > .music-hero-gradient { display: none !important; }
+.mm-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #050403; }
+.mm-art-host { background: #050403 !important; }
+.mm-art picture, .mm-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mm-art img { object-fit: cover; object-position: var(--art-pos, 50% 45%); animation: mmKen 22s ease-out both; }
+.mm-art::after { content: ''; position: absolute; inset: 0; }
+.mm-art--center .mm-art::after {
+    background:
+        radial-gradient(ellipse 55% 50% at 50% 50%, rgba(5, 4, 3, 0.42) 0%, rgba(5, 4, 3, 0.06) 100%),
+        linear-gradient(180deg, rgba(5, 4, 3, 0.5) 0%, rgba(5, 4, 3, 0.12) 24%, rgba(5, 4, 3, 0.18) 64%, rgba(5, 4, 3, 0.9) 95%, #050505 100%);
+}
+.mm-art--left .mm-art::after {
+    background:
+        linear-gradient(90deg, rgba(5, 4, 3, 0.8) 0%, rgba(5, 4, 3, 0.35) 55%, rgba(5, 4, 3, 0.15) 100%),
+        linear-gradient(180deg, rgba(5, 4, 3, 0.45) 0%, rgba(5, 4, 3, 0) 25%, rgba(5, 4, 3, 0.3) 70%, #050505 100%);
+}
+.mm-art--bottom .mm-art::after {
+    background:
+        linear-gradient(180deg, rgba(5, 4, 3, 0.4) 0%, rgba(5, 4, 3, 0.05) 30%, rgba(5, 4, 3, 0.55) 65%, rgba(5, 4, 3, 0.96) 100%),
+        linear-gradient(90deg, rgba(5, 4, 3, 0.6) 0%, rgba(5, 4, 3, 0) 60%);
+}
+.mm-art-host h1 { filter: drop-shadow(0 2px 18px rgba(5, 4, 3, 0.6)); }
+.mm-art-credit {
+    position: absolute; right: var(--mm-pad, 4%); bottom: 12px; z-index: 2; margin: 0 !important;
+    max-width: 60%; text-align: right; font-size: 0.68rem !important; line-height: 1.4 !important; letter-spacing: 0.03em;
+    color: rgba(243, 236, 222, 0.5) !important; font-weight: 400 !important;
+}
+.mm-art-credit i { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .mm-art img { animation: none; } }
+@media (max-width: 767px) {
+    .mm-art img { object-position: var(--art-pos-m, 50% 45%); }
+    .mm-art--center .mm-art::after, .mm-art--left .mm-art::after {
+        background: linear-gradient(180deg, rgba(5, 4, 3, 0.6) 0%, rgba(5, 4, 3, 0.45) 35%, rgba(5, 4, 3, 0.62) 70%, #050505 100%);
+    }
+    .mm-art--bottom .mm-art::after {
+        background: linear-gradient(180deg, rgba(5, 4, 3, 0.35) 0%, rgba(5, 4, 3, 0.55) 30%, rgba(5, 4, 3, 0.78) 60%, #050505 100%);
+    }
+    .mm-art-host:not(.music-hero) { padding-bottom: 76px !important; }
+    .mm-art-credit { left: var(--mm-g, 20px); right: var(--mm-g, 20px); max-width: none; text-align: left; bottom: 14px; font-size: 0.6rem !important; }
+}

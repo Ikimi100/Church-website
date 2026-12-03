@@ -72,3 +72,9 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 - The painting is *Jerusalem from the Mount of Olives* by Frederic Edwin Church (1870). It's public domain, from Wikimedia Commons (Google Art Project scan).
 - Files: `images/opt/hero-art-1000/1600/2400.webp` for wide screens, and `hero-art-m-720/1080.webp` for phones. The phone files are a portrait crop with the city in the upper half.
 - The small credit line in the hero is `.mmhero-credit` in index.html.
+
+## Inner page hero paintings
+
+- 15 inner pages show a public-domain painting behind the hero, added by `tools/art_heroes.py`. The list of pages, paintings, credits and focus points is at the top of that script.
+- Image files: `images/opt/art-<page>-1000/1600/2400.webp`.
+- The styles are in mm.css under "INNER PAGE HEROES · PAINTINGS". The page's old photo layer is hidden, not deleted.
