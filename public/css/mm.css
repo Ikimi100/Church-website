@@ -1590,3 +1590,13 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
     /* Store: the search/filter bar scrolls with the page (sticky it covered a third of the screen) */
     body[data-page="items"] .search-section { position: static !important; top: auto !important; }
 }
+
+/* Weekly Torah studies: note naming the Bible translations quoted */
+.study-content .study-sources {
+    margin: 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-text-muted, rgba(255, 255, 255, 0.55));
+}

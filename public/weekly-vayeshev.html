@@ -8,7 +8,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0-500;0-600;1-400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -185,7 +185,7 @@
         /* Hero Section - Cinematic */
         .study-hero {
             position: relative;
- min-height: 85vh;
+            min-height: 85vh;
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -260,13 +260,13 @@
             font-weight: 600;
         }
 
-        .Meta-divider {
+        .meta-divider {
             width: 40px;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
         }
 
-        .Meta-date {
+        .meta-date {
             font-size: 0.875rem;
             color: var(--color-text-secondary);
             letter-spacing: 0.1em;
@@ -305,7 +305,7 @@
             max-width: 700px;
             margin: 0 auto 3rem;
             font-weight: 300;
-            line-height 1.7;
+            line-height: 1.7;
             opacity: 0;
             transform: translateY(30px);
             animation: fadeUp 1s var(--ease-out-expo) 0.9s forwards;
@@ -393,7 +393,7 @@
         .reading-card:hover {
             transform: translateY(-5px);
             border-color: rgba(212, 175, 55, 0.3);
-            box-shadow: 0 20 40px rgba(0,0,0,0.3), 0 0 30px rgba(212,175,55,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(212,175,55,0.1);
         }
 
         .reading-card:hover::before {
@@ -421,13 +421,13 @@
         .reading-card:nth-child(2) .reading-icon {
             background: rgba(124, 58, 237, 0.1);
             color: var(--color-purple-rich);
-            border: 1px solid rgba(124, 58,237,0.2);
+            border: 1px solid rgba(124, 58, 237, 0.2);
         }
 
         .reading-card:nth-child(3) .reading-icon {
             background: rgba(59, 130, 246, 0.1);
             color: var(--color-soft-blue);
-            border: 1px solid rgba(59, 130,246,0.2);
+            border: 1px solid rgba(59, 130, 246, 0.2);
         }
 
         .reading-card:hover .reading-icon {
@@ -494,7 +494,7 @@
         .section-title {
             font-size: clamp(2rem, 4vw, 3rem);
             color: var(--color-gold);
-            line-height 1.1;
+            line-height: 1.1;
             position: relative;
         }
 
@@ -514,9 +514,9 @@
 
         .section-body p {
             font-size: 1.125rem;
-            line-height 1.9;
+            line-height: 1.9;
             color: var(--color-text-secondary);
-            margin-bottom 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .section-body strong {
@@ -548,7 +548,7 @@
         .highlight-box h3 {
             font-size: 1.75rem;
             color: var(--color-gold);
-            margin-bottom 1.5rem;
+            margin-bottom: 1.5rem;
             position: relative;
         }
 
@@ -561,7 +561,7 @@
             font-size: 1.5rem;
             font-style: italic;
             color: var(--color-text);
-            line-height 1.6;
+            line-height: 1.6;
             padding: 2rem;
             border-left: 3px solid var(--color-gold);
             background: rgba(212, 175, 55, 0.05);
@@ -572,12 +572,12 @@
         .scripture-quote cite {
             display: block;
             margin-top: 1rem;
-            font-size 0.875rem;
+            font-size: 0.875rem;
             font-style: normal;
             color: var(--color-gold);
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
-            letter-spacing 0.1em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
         }
 
@@ -600,24 +600,24 @@
         .action-card:hover {
             border-color: rgba(212, 175, 55, 0.3);
             transform: translateY(-3px);
-            box-shadow: 0 10 30px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         .action-card h4 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size 1rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--color-gold);
-            margin-bottom 0.75rem;
+            margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
 
         .action-card p {
-            font-size 0.95rem;
+            font-size: 0.95rem;
             color: var(--color-text-secondary);
-            line-height 1.7;
+            line-height: 1.7;
             margin: 0;
         }
 
@@ -649,7 +649,7 @@
         .cta-title {
             font-size: clamp(2rem, 4vw, 3rem);
             color: var(--color-text);
-            margin-bottom 1rem;
+            margin-bottom: 1rem;
             position: relative;
         }
 
@@ -657,8 +657,8 @@
             color: var(--color-text-secondary);
             max-width: 600px;
             margin: 0 auto 2rem;
-            font-size 1.125rem;
-            line-height 1.7;
+            font-size: 1.125rem;
+            line-height: 1.7;
             position: relative;
         }
 
@@ -666,25 +666,25 @@
             display: inline-flex;
             align-items: center;
             gap: 1rem;
-            padding 1.25rem 3rem;
+            padding: 1.25rem 3rem;
             background: linear-gradient(135deg, var(--color-gold), var(--color-purple-rich));
             color: var(--color-bg);
             text-decoration: none;
             border-radius: 100px;
             font-weight: 700;
-            font-size 1rem;
-            letter-spacing 0.05em;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
             transition: all 0.4s var(--ease-out-expo);
             position: relative;
             border: none;
             cursor: pointer;
-            font-family 'Space Grotesk', sans-serif;
-            box-shadow: 0 10 30px rgba(212,175,55,0.3);
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
         }
 
         .cta-button:hover {
             transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 20 40px rgba(212,175,55,0.4);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.4);
         }
 
         .cta-button i {
@@ -698,10 +698,10 @@
         /* Footer */
         .study-footer {
             border-top: 1px solid var(--glass-border);
-            padding 3rem 4%;
+            padding: 3rem 4%;
             text-align: center;
             color: var(--color-text-muted);
-            font-size 0.875rem;
+            font-size: 0.875rem;
         }
 
         /* Responsive */
@@ -730,20 +730,20 @@
             }
             
             .hero-hebrew {
-                font-size 3rem;
+                font-size: 3rem;
             }
             
             .readings-inner {
-                padding 1.5rem;
+                padding: 1.5rem;
                 margin-top: -40px;
             }
             
             .reading-card {
-                padding 1.5rem;
+                padding: 1.5rem;
             }
             
             .cta-inner {
-                padding 2.5rem 1.5rem;
+                padding: 2.5rem 1.5rem;
             }
         }
 
@@ -815,12 +815,12 @@
         display: none !important;
     }
 </style>
-    <meta name="description" content="And He Dwelt — Dreams Betrayed, a Brother Sold, and the Descent that Sets Up Redemption">
+    <meta name="description" content="And He Settled — A Beloved Son Sold, Judah Confronted, and the LORD with Joseph in Every Pit">
     <link rel="canonical" href="https://messianicrealities.org/weekly-vayeshev">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Messianic Realities">
     <meta property="og:title" content="Weekly Study | Vayeshev — Messianic Realities">
-    <meta property="og:description" content="And He Dwelt — Dreams Betrayed, a Brother Sold, and the Descent that Sets Up Redemption">
+    <meta property="og:description" content="And He Settled — A Beloved Son Sold, Judah Confronted, and the LORD with Joseph in Every Pit">
     <meta property="og:url" content="https://messianicrealities.org/weekly-vayeshev">
     <meta property="og:image" content="https://messianicrealities.org/images/brand/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -830,7 +830,7 @@
     <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
-    <link rel="stylesheet" href="css/mm.css?v=202612031">
+    <link rel="stylesheet" href="css/mm.css?v=202612032">
 </head>
 <body data-page="weekly-vayeshev">
 
@@ -871,13 +871,13 @@
                     <i class="fas fa-scroll"></i>
                     Parashah
                 </span>
-                <div class="Meta-divider"></div>
+                <div class="meta-divider"></div>
                 <span class="meta-date">Week 9 • December 5, 2026</span>
             </div>
-            
+
             <div class="hero-hebrew">וישב</div>
-            <h1 class="Hero-title">Vayeshev</h1>
-            <p class="hero-subtitle">And He Dwelt — Dreams Betrayed, a Brother Sold, and the Descent that Sets Up Redemption</p>
+            <h1 class="hero-title">Vayeshev</h1>
+            <p class="hero-subtitle">And He Settled — A Beloved Son Sold, Judah Confronted, and the LORD with Joseph in Every Pit</p>
         </div>
 
         <div class="scroll-indicator">
@@ -920,7 +920,6 @@
 
     <!-- Main Content -->
     <main class="study-content">
-        
         <!-- Messianic Insights -->
         <section class="content-section">
             <div class="section-header">
@@ -928,16 +927,19 @@
                 <h2 class="section-title">Messianic Insights</h2>
             </div>
             <div class="section-body">
-                <p><strong>וישב — Vayeshev: "And he dwelt."</strong> The Torah moves from Jacob's wrestling to his dwelling — but the dwelling is quickly shattered. The favored son becomes the hated brother. The dreamer becomes the prisoner. The pit where Joseph was thrown becomes the prison that prepares him for the palace. This is the pattern of God: <strong>descent always precedes elevation.</strong></p>
-                
+                <p><strong>Jacob settles in the land, but his household is far from settled.</strong> He loves Joseph more than his other sons and gives him a special coat. Joseph's dreams of his brothers bowing to him make their jealousy worse. When Jacob sends him to check on them, they strip him, throw him into a pit, and sell him to traders headed for Egypt. They let their father believe a wild animal has killed him.</p>
+
+                <p>In the middle of Joseph's story, the Torah turns to Judah. He fails his daughter-in-law Tamar, and she takes a bold risk to secure her place in the family. When the truth comes out, Judah admits that she is more righteous than he is. It is the first sign of the change that will later make Judah willing to offer himself for Benjamin.</p>
+
+                <p>Meanwhile Joseph serves in Potiphar's house, refuses the repeated advances of Potiphar's wife, and is falsely accused and thrown into prison.</p>
+
                 <div class="scripture-quote">
-                    "The stone the builders rejected has become the cornerstone."
-                    <cite>Matthew 21:42</cite>
+                    “But the LORD was with Joseph, and showed kindness unto him, and gave him favour in the sight of the keeper of the prison.”
+                    <cite>Genesis 39:21</cite>
                 </div>
 
-                <p><strong>Joseph is the clearest type of Messiah in the Torah.</strong> He was the beloved son of the father, sent to his brothers, and they rejected him. He was stripped of his robe — the multicolored coat — and thrown into a pit. He was sold for twenty pieces of silver — the price of a slave. He was lied about, imprisoned, forgotten. Yet The Lord was with him in every descent. The pit was not his end; it was his preparation.</p>
-                
-                <p><strong>The dreams were divine revelation.</strong> Joseph's first dream: sheaves bowing down. His second: sun, moon, and stars bowing. His brothers hated him more. Their hatred was not because he was arrogant — it was because the dreams revealed a truth their hearts rejected: <strong>one day, the rejected brother would rule.</strong> This is the Gospel in Genesis. The One they cast out would be the One before Whom every knee bows.</p>
+                <p>Even in prison, Joseph is given responsibility, and he interprets the dreams of Pharaoh's cupbearer and baker. The cupbearer forgets him. The portion ends with Joseph still waiting.</p>
+
             </div>
         </section>
 
@@ -945,16 +947,21 @@
         <section class="content-section">
             <div class="section-header">
                 <span class="section-number">02</span>
-                <h2 class="Section-title">Gospel Insights</h2>
+                <h2 class="section-title">Gospel Insights</h2>
             </div>
             <div class="section-body">
-                <p><strong>The Pit is Preparation, Not Punishment.</strong> Joseph did not deserve the betrayal. He did not deserve: the pit, Potiphar's false accusation, the prison, or being forgotten by the cupbearer. Yet every descent was accompanied by the same declaration: <strong>"The Lord was with Joseph."</strong> God did not preserve him from the pit; He preserved Him in it. There is a profound difference. The pit is where self dies and faith is refined. Joseph learned to administrate before He ruled. The prison taught him patience before promotion. God uses the very things meant to destroy us as the curriculum for greatness.</p>
-                
-                <p><strong>Your Dreams Will Make Enemies.</strong> Joseph was seventeen, favored, and honest about his visions. His brothers were older, stronger, and resentful. Yeshua warned that the world would hate His followers because it hated Him first. Joseph's dreams were not wrong — but they were premature. He had to be broken before He could be built. <strong>God gives dreams according to the capacity He is building.</strong> If your vision is making enemies, it may be evidence that God is preparing you for something your current self cannot yet handle.</p>
+                <p><strong>Matthew's genealogy of the Messiah includes women whose stories are surprising.</strong> Tamar is the first of them. Her son Perez continues the line of Judah that leads to King David and to Yeshua.</p>
+
+                <div class="scripture-quote">
+                    “Judah became the father of Perez and Zerah by Tamar. Perez became the father of Hezron. Hezron became the father of Ram.”
+                    <cite>Matthew 1:3</cite>
+                </div>
+
+                <p>God did not hide the messy chapters of Judah's family; He worked through them. The same is true in Joseph's story: a son loved by his father, rejected by his brothers, sold for silver, and handed over to foreigners, yet carried by God toward a place where he will save many lives. Many believers have seen in Joseph a picture of the Messiah, who was rejected before He was revealed.</p>
 
                 <div class="highlight-box">
                     <h3>Practical Application</h3>
-                    <p>What pit have you been thrown into? Betrayal? False accusation? Injustice? Forgottenness? The Lord is with You there — not to lift You out immediately, but to build You there. Stop praying for escape and Start praying for Formation. Ask: "What do You want me to learn in this pit?" The pit is temporary. The palace is permanent. But the character formed in the pit determines whether you can steward the palace.</p>
+                    <p>Joseph was faithful in Potiphar's house and in prison, places he never chose. Wherever you feel stuck right now, ask what faithfulness looks like there today. Do your work with integrity, flee temptation quickly, and trust that the LORD is with you even when people have forgotten you.</p>
                 </div>
             </div>
         </section>
@@ -962,50 +969,49 @@
         <!-- Thematic Focus -->
         <section class="content-section">
             <div class="section-header">
-                <span class="Section-number">03</span>
-                <h2 class="Section-title">Thematic Focus</h2>
+                <span class="section-number">03</span>
+                <h2 class="section-title">Thematic Focus</h2>
             </div>
             <div class="section-body">
-                <h3 style="font-size: 1.75rem; color: var(--color-gold); margin-bottom: 1.5rem;">"The Descent that Sets Up Redemption" — The Joseph Principle</h3>
-                
-                <p>Joseph's story is not a tragedy interrupted by rescue — it is a <strong>divine trajectory.</strong> Every step downward was a step toward dominion. Sold to Midianites. Slave in Potiphar's house. Prisoner in Pharaoh's dungeon. Then: Prime Minister of Egypt. The mathematics of God: <strong>the deeper the descent, the greater the elevation.</strong> The pit is the pathway to the palace. The prison is the school for administration. The dungeon is the proving ground for the throne.</p>
+                <h3 style="font-size: 1.75rem; color: var(--color-gold); margin-bottom: 1.5rem;">When the Dream Seems to Die</h3>
 
-                <p>As disciples of Yeshua, we must learn to trust the descent. We must stop interpreting every hardship as evidence of God's absence and start recognizing it as evidence of His curriculum. <strong>God is in the descent.</strong> He is in the pit. He is in the prison. He is in the loneliness. He is in the betrayal. He is building something that can only be built from the bottom up. And when the elevation comes, we will not take credit — because we will know it was Him all along.</p>
+                <p>Joseph's dreams came from God, yet every step seemed to carry him further away from them. The Torah keeps repeating that the LORD was with Joseph. Delays and setbacks do not mean that God has stopped working.</p>
 
                 <div class="action-grid">
                     <div class="action-card">
-                        <h4><i class="fas fa-cloud-moon" style="color: var(--color-gold);"></i> Name Your Pit</h4>
-                        <p>Identify one "pit" you are currently in. Stop asking "Why?" and Start asking "What?" — What is God building? What is He forming?</p>
+                        <h4><i class="fas fa-person-running" style="color: var(--color-gold);"></i> Flee Temptation</h4>
+                        <p>Like Joseph, decide now to leave at once when temptation comes, instead of reasoning with it.</p>
                     </div>
-                    
+
                     <div class="action-card">
-                        <h4><i class="fas fa-hammer" style="color: var(--color-purple-rich);"></i> Build in the Pit</h4>
-                        <p>Choose one skill, discipline, or character quality to develop during this Season. The prison is the school.</p>
+                        <h4><i class="fas fa-scale-balanced" style="color: var(--color-purple-rich);"></i> Own Your Wrong</h4>
+                        <p>Follow Judah's example by admitting one situation where someone else was more right than you.</p>
                     </div>
-                    
+
                     <div class="action-card">
-                        <h4><i class="fas fa-crown" style="color: var(--color-soft-blue);"></i> Dream Anyway</h4>
-                        <p>Write Down One Dream God has given You that seems Impossible. Declare it daily. Joseph's dreams were not fulfilled by His timing — but by God's.</p>
+                        <h4><i class="fas fa-key" style="color: var(--color-soft-blue);"></i> Be Faithful in Small Places</h4>
+                        <p>Do the task in front of you with excellence, even if it feels far from your calling.</p>
                     </div>
-                    
+
                     <div class="action-card">
-                        <h4><i class="fas fa-hand-holding-heart" style="color: var(--color-gold);"></i> Declare His Presence</h4>
-                        <p>In your darkest pit, declare: "The Lord is with me." Not "The Lord will get me out" but "The Lord is with me here."</p>
+                        <h4><i class="fas fa-moon" style="color: var(--color-gold);"></i> Hold On to God's Word</h4>
+                        <p>Write down a promise from Scripture you are waiting to see fulfilled, and pray over it daily.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <p class="study-sources">Tanakh quotations are from <em>The Holy Scriptures</em> (Jewish Publication Society, 1917). New Testament quotations are from the World Messianic Bible. Both translations are in the public domain.</p>
     </main>
 
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="cta-inner">
             <h2 class="cta-title">Continue the Journey</h2>
-            <p class="cta-text">Join our global community of disciples exploring the depths of God's Word. Share your insights, ask questions, and grow together in Messiah.</p>
-            <a href="#" class="cta-button">
-                <i class="fas fa-comments"></i>
-                Join the Community Discussion
+            <p class="cta-text">Read along with us every week. See the full schedule of Torah portions, or send us a prayer request and our team will pray with you.</p>
+            <a href="/#torah" class="cta-button">
+                <i class="fas fa-scroll"></i>
+                See All Weekly Readings
             </a>
         </div>
     </section>
@@ -1121,7 +1127,7 @@ window.addEventListener('load', () => {
         .action-grid,.readings-inner{grid-template-columns:1fr}
       }
     </style>
-<script src="js/mm.js?v=202612031" defer></script>
+<script src="js/mm.js?v=202612032" defer></script>
 </body>
 </html>
 

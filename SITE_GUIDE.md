@@ -60,3 +60,9 @@ The tables are created automatically the first time someone sends a form. There 
 
 After you change a setting, redeploy so it takes effect: Vercel → Deployments → ⋯ → Redeploy.
 Spam protection: each form has a hidden trap field, and a connection can send only a few entries every 10 minutes.
+
+## Weekly Torah studies
+
+- Each `weekly-*.html` page has three sections (Messianic Insights, Gospel Insights, Thematic Focus) written for Messianic Realities.
+- Scripture quote blocks use two public-domain translations, word for word: the Tanakh from *The Holy Scriptures* (JPS, 1917) and the New Testament from the World Messianic Bible. A note at the end of each study names them.
+- If you edit a quote, copy it exactly from one of those two translations, so the note stays true.

@@ -245,7 +245,7 @@
             animation: fadeUp 1s var(--ease-out-expo) 0.3s forwards;
         }
 
-        .Meta-badge {
+        .meta-badge {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -260,13 +260,13 @@
             font-weight: 600;
         }
 
-        .Meta-divider {
+        .meta-divider {
             width: 40px;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
         }
 
-        .Meta-date {
+        .meta-date {
             font-size: 0.875rem;
             color: var(--color-text-secondary);
             letter-spacing: 0.1em;
@@ -285,7 +285,7 @@
             letter-spacing: 0.05em;
         }
 
-        .Hero-title {
+        .hero-title {
             font-size: clamp(3rem, 8vw, 6rem);
             line-height: 1;
             margin-bottom: 1.5rem;
@@ -305,7 +305,7 @@
             max-width: 700px;
             margin: 0 auto 3rem;
             font-weight: 300;
-            line-height 1.7;
+            line-height: 1.7;
             opacity: 0;
             transform: translateY(30px);
             animation: fadeUp 1s var(--ease-out-expo) 0.9s forwards;
@@ -427,7 +427,7 @@
         .reading-card:nth-child(3) .reading-icon {
             background: rgba(59, 130, 246, 0.1);
             color: var(--color-soft-blue);
-            border: 1px solid rgba(59, 130,246,0.2);
+            border: 1px solid rgba(59, 130, 246, 0.2);
         }
 
         .reading-card:hover .reading-icon {
@@ -447,12 +447,12 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.5rem;
             color: var(--color-text);
-            line-height 1.3;
+            line-height: 1.3;
         }
 
         .reading-ref {
-            margin-top 0.75rem;
-            font-size 0.875rem;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
             color: var(--color-text-secondary);
         }
 
@@ -487,14 +487,14 @@
             font-size: 5rem;
             font-weight: 300;
             color: rgba(212, 175, 55, 0.15);
-            line-height 1;
+            line-height: 1;
             flex-shrink: 0;
         }
 
         .section-title {
             font-size: clamp(2rem, 4vw, 3rem);
             color: var(--color-gold);
-            line-height 1.1;
+            line-height: 1.1;
             position: relative;
         }
 
@@ -514,14 +514,14 @@
 
         .section-body p {
             font-size: 1.125rem;
-            line-height 1.9;
-            color: var(--color-color-text-secondary);
+            line-height: 1.9;
+            color: var(--color-text-secondary);
             margin-bottom: 1.5rem;
         }
 
         .section-body strong {
-            color var(--color-gold);
-            font-weight 600;
+            color: var(--color-gold);
+            font-weight: 600;
         }
 
         .highlight-box {
@@ -561,7 +561,7 @@
             font-size: 1.5rem;
             font-style: italic;
             color: var(--color-text);
-            line-height 1.6;
+            line-height: 1.6;
             padding: 2rem;
             border-left: 3px solid var(--color-gold);
             background: rgba(212, 175, 55, 0.05);
@@ -575,9 +575,9 @@
             font-size: 0.875rem;
             font-style: normal;
             color: var(--color-gold);
-            font-family 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
-            letter-spacing 0.1em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
         }
 
@@ -586,7 +586,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
-            margin-top 3rem;
+            margin-top: 3rem;
         }
 
         .action-card {
@@ -604,153 +604,153 @@
         }
 
         .action-card h4 {
-            font-family 'Space Grotesk', sans-serif;
-            font-size 1rem;
-            font-weight 600;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
             color: var(--color-gold);
-            margin-bottom 0.75rem;
+            margin-bottom: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
 
         .action-card p {
-            font-size  0.95rem;
-            color var(--color-text-secondary);
-            line-height 1.7;
-            margin 0;
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            margin: 0;
         }
 
         /* CTA Section */
-        .CTA-section {
-            max-width 1100px;
-            margin 0 auto 6rem;
-            padding 0 4%;
+        .cta-section {
+            max-width: 1100px;
+            margin: 0 auto 6rem;
+            padding: 0 4%;
         }
 
-        .CTA-inner {
+        .cta-inner {
             background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(107,33,168,0.1));
-            border: 1px solid rgba(212, 175, 55,0.2);
-            border-radius 24px;
-            padding 4rem;
-            text-align center;
-            position relative;
-            overflow hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .CTA-inner::before {
-            content '';
-            position absolute;
-            inset 0;
-            background radial-gradient(circle at 50% 0%, rgba(212,175,55,0.1) 0%, transparent 70%);
-            pointer-events none;
+        .cta-inner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.1) 0%, transparent 70%);
+            pointer-events: none;
         }
 
-        .CTA-title {
-            font-size clamp(2rem, 4vw, 3rem);
-            color var(--color-text);
-            margin-bottom 1rem;
-            position relative;
+        .cta-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-text);
+            margin-bottom: 1rem;
+            position: relative;
         }
 
-        .CTA-text {
-            color var(--color-color-text-secondary);
-            max-width 600px;
-            margin 0 auto 2rem;
-            font-size 1.125rem;
-            line-height 1.7;
-            position relative;
+        .cta-text {
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.125rem;
+            line-height: 1.7;
+            position: relative;
         }
 
-        .CTA-button {
-            display inline-flex;
-            align-items center;
-            gap 1rem;
-            padding 1.25rem 3rem;
-            background linear-gradient(135deg, var(--color-color-gold), var(--color-purple-rich));
-            color var(--color-bg);
-            text-decoration none;
-            border-radius 100px;
-            font-weight 700;
-            font-size 1rem;
-            letter-spacing 0.05em;
-            transition all 0.4s var(--ease-out-expo);
-            position relative;
-            border none;
-            cursor pointer;
-            font-family 'Space Grotesk', sans-serif;
-            box-shadow 0 10px 30px rgba(212,175,55,0.3);
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-purple-rich));
+            color: var(--color-bg);
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+            border: none;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
         }
 
-        .CTA-button:hover {
-            transform translateY(-3px) scale(1.02);
-            box-shadow 0 20px 40px rgba(212,175,55,0.4);
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(212,175,55,0.4);
         }
 
-        .CTA-button i {
-            transition transform 0.3s ease;
+        .cta-button i {
+            transition: transform 0.3s ease;
         }
 
-        .CTA-button:hover i {
-            transform translateX(5px);
+        .cta-button:hover i {
+            transform: translateX(5px);
         }
 
         /* Footer */
         .study-footer {
-            border-top 1px solid var(--glass-border);
-            padding 3rem 4%;
-            text-align center;
-            color var(--color-color-text-muted);
-            font-size 0.875rem;
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 4%;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
         }
 
         /* Responsive */
-        @media (max-width 1024px) {
+        @media (max-width: 1024px) {
             .readings-inner {
-                grid-template-columns 1fr;
+                grid-template-columns: 1fr;
             }
             
             .section-body {
-                padding-left 0;
+                padding-left: 0;
             }
             
             .section-number {
-                display none;
+                display: none;
             }
             
             .action-grid {
-                grid-template-columns 1fr;
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width 768px) {
+        @media (max-width: 768px) {
             .study-hero {
-                min-height 70vh;
-                padding-bottom 4rem;
+                min-height: 70vh;
+                padding-bottom: 4rem;
             }
             
             .hero-hebrew {
-                font-size 3rem;
+                font-size: 3rem;
             }
             
             .readings-inner {
-                padding 1.5rem;
-                margin-top -40px;
+                padding: 1.5rem;
+                margin-top: -40px;
             }
             
             .reading-card {
-                padding 1.5rem;
+                padding: 1.5rem;
             }
             
-            .CTA-inner {
-                padding 2.5rem 1.5rem;
+            .cta-inner {
+                padding: 2.5rem 1.5rem;
             }
         }
 
         /* Selection */
         ::selection {
-            background rgba(212, 175, 55, 0.3);
-            color #fff;
+            background: rgba(212, 175, 55, 0.3);
+            color: #fff;
         }
     
     /* LOGO IMAGE FALLBACK */
@@ -815,12 +815,12 @@
         display: none !important;
     }
 </style>
-    <meta name="description" content="And I Appeared — The Name Revealed, the Plagues Declared, and the Distinction Set">
+    <meta name="description" content="And I Appeared — Promises of Redemption, a Hardened Heart, and Plagues That Expose False Gods">
     <link rel="canonical" href="https://messianicrealities.org/weekly-va-era">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Messianic Realities">
     <meta property="og:title" content="Weekly Study | Va&#x27;era — Messianic Realities">
-    <meta property="og:description" content="And I Appeared — The Name Revealed, the Plagues Declared, and the Distinction Set">
+    <meta property="og:description" content="And I Appeared — Promises of Redemption, a Hardened Heart, and Plagues That Expose False Gods">
     <meta property="og:url" content="https://messianicrealities.org/weekly-va-era">
     <meta property="og:image" content="https://messianicrealities.org/images/brand/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -830,7 +830,7 @@
     <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
-    <link rel="stylesheet" href="css/mm.css?v=202612031">
+    <link rel="stylesheet" href="css/mm.css?v=202612032">
 </head>
 <body data-page="weekly-va-era">
 
@@ -867,17 +867,17 @@
         
         <div class="hero-content">
             <div class="hero-meta">
-                <span class="Meta-badge">
+                <span class="meta-badge">
                     <i class="fas fa-scroll"></i>
                     Parashah
                 </span>
-                <div class="Meta-divider"></div>
+                <div class="meta-divider"></div>
                 <span class="meta-date">Week 14 • January 9, 2027</span>
             </div>
-            
+
             <div class="hero-hebrew">וארא</div>
-            <h1 class="Hero-title">Va'era</h1>
-            <p class="hero-subtitle">And I Appeared — The Name Revealed, the Plagues Declared, and the Distinction Set</p>
+            <h1 class="hero-title">Va'era</h1>
+            <p class="hero-subtitle">And I Appeared — Promises of Redemption, a Hardened Heart, and Plagues That Expose False Gods</p>
         </div>
 
         <div class="scroll-indicator">
@@ -920,7 +920,6 @@
 
     <!-- Main Content -->
     <main class="study-content">
-        
         <!-- Messianic Insights -->
         <section class="content-section">
             <div class="section-header">
@@ -928,16 +927,39 @@
                 <h2 class="section-title">Messianic Insights</h2>
             </div>
             <div class="section-body">
-                <p><strong>וארא — Va'era: "And I appeared."</strong> God speaks to Moses from the burning bush again — not to introduce Himself, but to reveal His Name. This is the most significant revelation in the Torah: <strong>"I AM WHO I AM — EHYEH ASHER EHYEH."</strong> This is not a description of God; it is His Self-Existent Name. He is not defined by past, present, or future — He defines all of them. He Is. He Exists. He Causes to Exist.</p>
-                
+                <p><strong>God answers Moses' discouragement by speaking of His name and His covenant.</strong> He appeared to Abraham, Isaac, and Jacob, and now He will make Himself known in a new way by keeping the promise He made to them. Then He gives Moses a series of promises for the people.</p>
+
                 <div class="scripture-quote">
-                    "I appeared to Abraham, Isaac, and Jacob as El Shaddai, but by My Name, YHWH, I was not known to them."
-                    <cite>Exodus 6:3</cite>
+                    “Wherefore say unto the children of Israel: I am the LORD, and I will bring you out from under the burdens of the Egyptians, and I will deliver you from their bondage, and I will redeem you with an outstretched arm, and with great judgments”
+                    <cite>Exodus 6:6</cite>
                 </div>
 
-                <p><strong>The Name is the Covenant.</strong> God declares His Name to Moses: YHWH — the Tetragrammaton, the Four Letters, the Unspeakable Name of Mercy and Faithfulness. The Patriarchs knew God as El Shaddai — the All-Sufficient One who provides. But they did not know Him as YHWH — the Covenant-Keeper, the Redeemer, the One who binds Himself to His people by promise.                <div class="highlight-box">
+                <p>God goes on to say that He will take Israel as His people and be their God. Jewish tradition connects these promises with the four cups of wine at the Passover table. But the people cannot listen because of their broken spirit and hard labor, and Moses himself feels unqualified to speak.</p>
+
+                <p>The plagues begin. The Nile turns to blood, and then come frogs, lice, swarms, the death of livestock, boils, and hail. Each blow exposes the powerlessness of Egypt's gods and shows that the LORD rules over water, land, animals, and sky. Again and again God makes a distinction between Egypt and the land of Goshen, where Israel lives. And again and again Pharaoh's heart is hardened, until his pride becomes its own judgment.</p>
+
+            </div>
+        </section>
+
+        <!-- Gospel Insights -->
+        <section class="content-section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Gospel Insights</h2>
+            </div>
+            <div class="section-body">
+                <p><strong>In John 8, Yeshua speaks to people who had believed in Him and promises that the truth will make them free.</strong> They answer that they are Abraham's descendants and have never been enslaved. Yeshua explains that whoever practices sin is a slave to sin.</p>
+
+                <div class="scripture-quote">
+                    “If therefore the Son makes you free, you will be free indeed.”
+                    <cite>John 8:36</cite>
+                </div>
+
+                <p>Israel's redemption from Egypt was a real, physical deliverance, and God remains faithful to that covenant with His people. Yeshua points to another bondage, the one that holds every human heart. The same God who said <em>I will redeem you with an outstretched arm</em> sent His Son to set captives free. Freedom is not merely leaving one master; it is belonging to the right One.</p>
+
+                <div class="highlight-box">
                     <h3>Practical Application</h3>
-                    <p>God has revealed His Name to You: YHWH. Not as a concept but as a Person. This week, stop calling Him "God" generically and start calling Him by His Covenant Name. When you Pray, begin: "YHWH — Covenant-Keeper, Redeemer, Faithful One — I come to You in the Name of Yeshua." The Name is not magic; it is relationship. The revelation of the Name changes how you trust.</p>
+                    <p>Pharaoh kept promising to let the people go once the pressure lifted, and then changed his mind. Is there an area where you have bargained with God in a crisis and then gone back to the same pattern? Name it before Him this week, ask for a soft heart, and make one concrete change while His word is fresh.</p>
                 </div>
             </div>
         </section>
@@ -945,49 +967,51 @@
         <!-- Thematic Focus -->
         <section class="content-section">
             <div class="section-header">
-                <span class="section-number">02</span>
+                <span class="section-number">03</span>
                 <h2 class="section-title">Thematic Focus</h2>
             </div>
             <div class="section-body">
-                <h3 style="font-size: 1.75rem; color: var(--color-gold); margin-bottom: 1.5rem;">"The Distinction" — Israel in Goshen, Light in the Darkness</h3>
-                
-                <p>Three times God declares that He will "make a distinction" between Goshen and Egypt — between Israel and the world. The plagues are not random punishment; they are <strong>targeted revelation.</strong> The Nile turns to blood: Egypt's life-source becomes death. Frogs invade: their cleanliness becomes contamination. Flies: Separation forces recognition. Darkness: The World is blind; Israel has light. Each Plague declares: <strong>"You are not Mine; They are."</strong></p>
+                <h3 style="font-size: 1.75rem; color: var(--color-gold); margin-bottom: 1.5rem;">Redeemed to Belong</h3>
 
-                <p>The distinction is the Gospel: <strong>Not everyone who says 'Lord, Lord' but those who are called out, separated, marked.</strong> Israel was in Egypt but not of Egypt. The Church is in the world but not of the world. The Plagues were preview of final judgment — mercy before wrath, warning before execution, separation before salvation.</p>
+                <p>God did not only promise to bring Israel out; He promised to take them as His own people. Redemption is the beginning of a relationship. The plagues show His power, but the goal of His power is His presence among a people who know Him.</p>
 
                 <div class="action-grid">
                     <div class="action-card">
-                        <h4><i class="fas fa-sun" style="color: var(--color-gold);"></i> Walk in Light</h4>
-                        <p>Identify one area where you have blended with the world. Declare separation this week. Not isolation but distinction — "I am Yours; We are not the same."</p>
+                        <h4><i class="fas fa-link-slash" style="color: var(--color-gold);"></i> Name Your Chains</h4>
+                        <p>Ask the Lord to show you any habit or fear that still holds you in bondage, and bring it to Him.</p>
                     </div>
-                    
+
                     <div class="action-card">
-                        <h4><i class="fas fa-crown" style="color: var(--color-purple-rich);"></i> Know the Name</h4>
-                        <p>Memorize Exodus 6:3. Let the revelation of YHWH change your prayer life this week. Covenant-Keeper. Redeemer. Faithful One.</p>
-                    
+                        <h4><i class="fas fa-wine-glass" style="color: var(--color-purple-rich);"></i> Remember Your Redemption</h4>
+                        <p>Write down the ways God has brought you out, and thank Him for each one.</p>
+                    </div>
+
                     <div class="action-card">
-                        <h4><i class="fas fa-shield-alt" style="color: var(--color-soft-blue);"></i> Trust the Distinction</h4>
-                        <p>The Plagues declared separation. Declare over Your household: "We are not immune to hardship, but we are immune to judgment. YHWH makes a distinction."</p>
-                    
+                        <h4><i class="fas fa-heart" style="color: var(--color-soft-blue);"></i> Keep a Soft Heart</h4>
+                        <p>When God corrects you this week, respond quickly instead of arguing.</p>
+                    </div>
+
                     <div class="action-card">
-                        <h4><i class="fas fa-hand-holding-heart" style="color: var(--color-gold);"></i> Declare "I AM"</h4>
-                        <p>Write One "I AM" confession daily. "I AM Your Healer." "I AM Your Provider." "I AM Your Redeemer." Let the Name become Your fortress.</p>
+                        <h4><i class="fas fa-earth-africa" style="color: var(--color-gold);"></i> Trust His Rule</h4>
+                        <p>Whatever powers seem strong around you, declare in prayer that the LORD rules over all of them.</p>
                     </div>
                 </div>
             </div>
         </section>
 
+        <p class="study-sources">Tanakh quotations are from <em>The Holy Scriptures</em> (Jewish Publication Society, 1917). New Testament quotations are from the World Messianic Bible. Both translations are in the public domain.</p>
     </main>
 
     <!-- CTA Section -->
-    <section class="CTA-section">
-        <div class="CTA-inner">
-            <h2 class="CTA-title">Continue the Journey</h2>
-            <p class="CTA-text">Join our global community of disciples exploring the depths of God's Word. Share your insights, ask questions, and grow together in Messiah.</p>
-            <a href="#" class="CTA-button">
-                <i class="fas fa-comments"></i>
-                Join the Community Discussion
-            </ </div>
+    <section class="cta-section">
+        <div class="cta-inner">
+            <h2 class="cta-title">Continue the Journey</h2>
+            <p class="cta-text">Read along with us every week. See the full schedule of Torah portions, or send us a prayer request and our team will pray with you.</p>
+            <a href="/#torah" class="cta-button">
+                <i class="fas fa-scroll"></i>
+                See All Weekly Readings
+            </a>
+        </div>
     </section>
 
     <!-- Footer -->
@@ -1101,7 +1125,7 @@ window.addEventListener('load', () => {
         .action-grid,.readings-inner{grid-template-columns:1fr}
       }
     </style>
-<script src="js/mm.js?v=202612031" defer></script>
+<script src="js/mm.js?v=202612032" defer></script>
 </body>
 </html>
 
