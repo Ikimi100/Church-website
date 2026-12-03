@@ -78,3 +78,4 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 - 15 inner pages show a public-domain painting behind the hero, added by `tools/art_heroes.py`. The list of pages, paintings, credits and focus points is at the top of that script.
 - Image files: `images/opt/art-<page>-1000/1600/2400.webp`.
 - The styles are in mm.css under "INNER PAGE HEROES · PAINTINGS". The page's old photo layer is hidden, not deleted.
+- The 47 weekly Torah pages each show a public-domain painting of their portion: `images/opt/wk-<portion>-1000/1600.webp`. The credit line is `.mm-art-credit` inside `.study-hero`.

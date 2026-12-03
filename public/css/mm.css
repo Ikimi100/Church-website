@@ -1678,3 +1678,15 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
     .mm-art-host:not(.music-hero) { padding-bottom: 76px !important; }
     .mm-art-credit { left: var(--mm-g, 20px); right: var(--mm-g, 20px); max-width: none; text-align: left; bottom: 14px; font-size: 0.6rem !important; }
 }
+
+/* Weekly Torah studies: the hero painting shows through (was a dimmed photo) */
+body[data-page^="weekly-"] .study-hero .hero-image { opacity: 1; filter: brightness(0.6) saturate(0.95); }
+body[data-page^="weekly-"] .study-hero { isolation: isolate; }
+body[data-page^="weekly-"] .study-hero .hero-title { filter: drop-shadow(0 2px 18px rgba(5, 4, 3, 0.6)); }
+body[data-page^="weekly-"] .study-hero .mm-art-credit { bottom: 76px; }
+@media (max-width: 767px) {
+    body[data-page^="weekly-"] .study-hero .mm-art-credit {
+        top: calc(var(--mmh-h, 56px) + 8px); bottom: auto; left: auto; right: var(--mm-g, 20px);
+        max-width: 80%; text-align: right; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+}
