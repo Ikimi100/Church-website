@@ -869,7 +869,7 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
    PHONE · HOME PAGE
    ===================================================================== */
 @media (max-width: 767px) {
-    /* Hero: the whole photo (raised hands + seal) on top, words beneath */
+    /* Hero: the painting on top (portrait crop), words beneath */
     .mmhero { min-height: 0; justify-content: flex-start; padding-top: calc(var(--mmh-h) + 84vw); }
     .mmhero-media { inset: var(--mmh-h) 0 auto 0; height: 150vw; }
     .mmhero-media img { object-position: 50% 0%; }
@@ -1602,3 +1602,31 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
 }
 .study-content .study-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .study-content .study-sources a:hover { color: var(--color-gold, #d4af37); }
+
+/* =====================================================================
+   HOME HERO · PAINTING
+   Frederic Edwin Church, "Jerusalem from the Mount of Olives" (1870),
+   public domain. Phone uses a portrait crop (hero-art-m-*).
+   ===================================================================== */
+.mmhero-media img { object-position: 50% 42%; }
+.mmhero::before {
+    background:
+        linear-gradient(180deg, rgba(5, 4, 3, 0.28) 0%, rgba(5, 4, 3, 0) 14%, rgba(5, 4, 3, 0) 48%, rgba(5, 4, 3, 0.7) 72%, rgba(5, 4, 3, 0.96) 100%),
+        linear-gradient(90deg, rgba(5, 4, 3, 0.62) 0%, rgba(5, 4, 3, 0.12) 42%, rgba(5, 4, 3, 0) 64%);
+}
+.mmhero h1 { text-shadow: 0 2px 28px rgba(5, 4, 3, 0.55); }
+.mmhero-credit {
+    position: absolute; right: var(--mm-pad); bottom: 14px; z-index: 1; margin: 0;
+    font-size: 0.68rem; letter-spacing: 0.04em; color: rgba(243, 236, 222, 0.5);
+}
+.mmhero-credit i { font-style: italic; }
+@media (max-width: 767px) {
+    .mmhero-media img { object-position: 50% 0%; }
+    .mmhero::before {
+        background: linear-gradient(180deg, rgba(5, 4, 3, 0) calc(var(--mmh-h) + 58vw), rgba(5, 4, 3, 0.8) calc(var(--mmh-h) + 94vw), #050403 calc(var(--mmh-h) + 140vw));
+    }
+    .mmhero-credit {
+        right: var(--mm-g); top: calc(var(--mmh-h) + 8px); bottom: auto;
+        font-size: 0.6rem; color: rgba(243, 236, 222, 0.6); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+}

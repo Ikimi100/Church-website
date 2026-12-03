@@ -66,3 +66,9 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 - Each `weekly-*.html` page has three sections (Messianic Insights, Gospel Insights, Thematic Focus) written for Messianic Realities.
 - Scripture quote blocks are word for word: the Tanakh from the JPS TANAKH translation as printed in *The Jewish Study Bible* (used under Creative Commons BY-NC 4.0, credited on each page), and the New Testament from the World Messianic Bible (public domain).
 - If you edit a quote, copy it exactly from one of those two translations, so the note stays true.
+
+## Home hero image
+
+- The painting is *Jerusalem from the Mount of Olives* by Frederic Edwin Church (1870). It's public domain, from Wikimedia Commons (Google Art Project scan).
+- Files: `images/opt/hero-art-1000/1600/2400.webp` for wide screens, and `hero-art-m-720/1080.webp` for phones. The phone files are a portrait crop with the city in the upper half.
+- The small credit line in the hero is `.mmhero-credit` in index.html.
