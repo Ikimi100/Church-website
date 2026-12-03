@@ -13,7 +13,7 @@ VER = '202612015'
 BRAND = 'Messianic Realities'
 SKIP = {'admin.html'}
 # Change this when the new domain is connected, then run the script again.
-SITE_URL = 'https://church-website-zeta-nine.vercel.app'
+SITE_URL = 'https://messianicrealities.org'
 import html as _html
 
 
