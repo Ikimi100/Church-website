@@ -2,7 +2,7 @@
   "name": "Messianic Realities",
   "short_name": "Messianic Realities",
   "description": "Raising men in the power of the Spirit — sermons, prayer, weekly Torah and giving.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#060504",

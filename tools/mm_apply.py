@@ -9,7 +9,7 @@ just refreshes them from the templates below.
 import re, glob, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-VER = '202612015'
+VER = '202612031'
 BRAND = 'Messianic Realities'
 SKIP = {'admin.html'}
 # Change this when the new domain is connected, then run the script again.
@@ -36,7 +36,7 @@ def seo_block(name, t):
         desc = desc or 'Raising men in the power of the Spirit — sermons, prayer, weekly Torah and giving at Messianic Realities, Suleja.'
     if len(desc) > 158:
         desc = desc[:155].rsplit(' ', 1)[0] + '…'
-    url = SITE_URL + '/' + ('' if name == 'index.html' else name)
+    url = SITE_URL + '/' + ('' if name == 'index.html' else name[:-5])  # clean address, no .html
     e = lambda s: _html.escape(s, quote=True)
     return ('<meta name="description" content="%s">\n'
             '    <link rel="canonical" href="%s">\n'
@@ -53,18 +53,18 @@ def seo_block(name, t):
 
 HEADER = '''<header class="mmh" id="mmHeader">
     <div class="mmh-bar">
-        <a class="mmh-brand" href="index.html" aria-label="{brand} — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>{brand}</b><small>Powered by WHARM</small></span></a>
+        <a class="mmh-brand" href="/" aria-label="{brand} — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>{brand}</b><small>Powered by WHARM</small></span></a>
         <nav class="mmh-nav" aria-label="Main">
-            <a href="about_church.html">About</a>
-            <a href="index.html#ministries">Ministries</a>
-            <a href="holy_ghost_assembly.html">Assembly</a>
-            <a href="index.html#torah">Torah</a>
-            <a href="index.html#calendar">Events</a>
-            <a href="items.html">Store</a>
+            <a href="about_church">About</a>
+            <a href="/#ministries">Ministries</a>
+            <a href="holy_ghost_assembly">Assembly</a>
+            <a href="/#torah">Torah</a>
+            <a href="/#calendar">Events</a>
+            <a href="items">Store</a>
         </nav>
         <div class="mmh-actions">
-            <a class="mmh-live" href="watch.html"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
-            <a class="mmh-give" href="giving.html">Give</a>
+            <a class="mmh-live" href="watch"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving">Give</a>
             <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
             <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
@@ -76,7 +76,7 @@ FOOTER = '''<footer class="mmf" id="contact">
     <div class="mmf-wrap">
         <div class="mmf-grid">
             <div class="mmf-brand">
-                <a class="mmh-brand" href="index.html" aria-label="{brand} — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>{brand}</b><small>Powered by WHARM</small></span></a>
+                <a class="mmh-brand" href="/" aria-label="{brand} — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>{brand}</b><small>Powered by WHARM</small></span></a>
                 <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
                 <div class="mmf-social">
                     <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
@@ -88,23 +88,23 @@ FOOTER = '''<footer class="mmf" id="contact">
             <div>
                 <h2>Explore</h2>
                 <ul>
-                    <li><a href="about_church.html">About the church</a></li>
-                    <li><a href="index.html#ministries">Ministries</a></li>
-                    <li><a href="holy_ghost_assembly.html">Holy Ghost Assembly</a></li>
-                    <li><a href="watch.html">Watch &amp; sermons</a></li>
-                    <li><a href="index.html#torah">Weekly Torah</a></li>
-                    <li><a href="index.html#calendar">Feasts &amp; events</a></li>
+                    <li><a href="about_church">About the church</a></li>
+                    <li><a href="/#ministries">Ministries</a></li>
+                    <li><a href="holy_ghost_assembly">Holy Ghost Assembly</a></li>
+                    <li><a href="watch">Watch &amp; sermons</a></li>
+                    <li><a href="/#torah">Weekly Torah</a></li>
+                    <li><a href="/#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
             <div>
                 <h2>Get involved</h2>
                 <ul>
-                    <li><a href="prayer_request.html">Prayer request</a></li>
-                    <li><a href="giving.html">Give</a></li>
-                    <li><a href="register.html">Register / Volunteer</a></li>
-                    <li><a href="ministry_school.html">Ministry School</a></li>
-                    <li><a href="divine_episodes.html">Testimonies</a></li>
-                    <li><a href="items.html">Books &amp; store</a></li>
+                    <li><a href="prayer_request">Prayer request</a></li>
+                    <li><a href="giving">Give</a></li>
+                    <li><a href="register">Register / Volunteer</a></li>
+                    <li><a href="ministry_school">Ministry School</a></li>
+                    <li><a href="divine_episodes">Testimonies</a></li>
+                    <li><a href="items">Books &amp; store</a></li>
                 </ul>
             </div>
             <div class="mmf-contact-col">
@@ -116,7 +116,7 @@ FOOTER = '''<footer class="mmf" id="contact">
                     <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
                     <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
                 </ul>
-                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register.html">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
             </div>
         </div>
         <div class="mmf-bottom">
@@ -203,7 +203,7 @@ def apply(path):
     # 6. on the home page, in-page links should not reload the page
     if name == 'index.html':
         for blk in (HEADER, FOOTER):
-            t = t.replace(blk, blk.replace('href="index.html#', 'href="#'))
+            t = t.replace(blk, blk.replace('href="/#', 'href="#'))
 
     if t != orig:
         open(path, 'w', encoding='utf-8').write(t)

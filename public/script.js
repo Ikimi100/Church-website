@@ -193,7 +193,7 @@ function checkout() {
         showToast('Your cart is empty');
         return;
     }
-    window.location.href = 'checkout.html';
+    window.location.href = 'checkout';
 }
 
 function removeFromCart(id) {
@@ -280,7 +280,7 @@ function openDonateModal(category) {
     if (amount) params.set('amount', amount);
     const freq = localStorage.getItem('mm_donate_freq_tmp');
     if (freq) params.set('freq', freq);
-    window.location.href = 'donate.html' + (params.toString() ? ('?' + params.toString()) : '');
+    window.location.href = 'donate' + (params.toString() ? ('?' + params.toString()) : '');
 }
 
 // ==================== TESTIMONIAL CAROUSEL ====================
@@ -462,7 +462,7 @@ function torahCardHTML(portion, index, isCurrent) {
     const slug = torahSlug(portion.week);
     const hasPage = torahPageSlugs.has(slug);
     const cta = hasPage
-        ? `<a href="weekly-${slug}.html" class="torah-study-link">Read Weekly Study →</a>`
+        ? `<a href="weekly-${slug}" class="torah-study-link">Read Weekly Study →</a>`
         : `<span class="torah-study-link soon">Study guide coming soon</span>`;
     return `
         <div class="torah-card${isCurrent ? ' current' : ''}">
@@ -650,7 +650,7 @@ function renderCheckoutPage() {
     if (!itemsContainer || !summaryTotal) return;
 
     if (cart.length === 0) {
-        itemsContainer.innerHTML = '<div class="empty-checkout">Your cart is empty. <a href="items.html">Continue shopping</a></div>';
+        itemsContainer.innerHTML = '<div class="empty-checkout">Your cart is empty. <a href="items">Continue shopping</a></div>';
         summaryTotal.textContent = formatCurrency(0);
         if (checkoutForm) checkoutForm.style.display = 'none';
         return;
@@ -701,7 +701,7 @@ function placeOrder(event) {
                 <h3>Order Confirmed</h3>
                 <p>Thank you, ${escapeHTML(name)}. Your order is secured and is now being processed.</p>
                 <p>A confirmation email will be sent to <strong>${escapeHTML(email)}</strong>.</p>
-                <a href="items.html" class="btn-secondary">Return to Store</a>
+                <a href="items" class="btn-secondary">Return to Store</a>
             </div>
         `;
     }

@@ -11,36 +11,36 @@
     /* ---------- Site-wide lists (edit here) ---------- */
     var MENU = [
         { label: 'Explore', items: [
-            ['Home', 'fa-house', 'index.html'],
-            ['About', 'fa-church', 'about_church.html'],
-            ['Watch', 'fa-circle-play', 'watch.html'],
-            ['Weekly Torah', 'fa-scroll', 'index.html#torah'],
-            ['Events', 'fa-calendar-days', 'index.html#calendar'],
-            ['Prayer', 'fa-hands-praying', 'prayer_request.html'],
-            ['Give', 'fa-hand-holding-heart', 'giving.html'],
-            ['Store', 'fa-bag-shopping', 'items.html'],
-            ['Join / Serve', 'fa-user-plus', 'register.html']
+            ['Home', 'fa-house', '/'],
+            ['About', 'fa-church', 'about_church'],
+            ['Watch', 'fa-circle-play', 'watch'],
+            ['Weekly Torah', 'fa-scroll', '/#torah'],
+            ['Events', 'fa-calendar-days', '/#calendar'],
+            ['Prayer', 'fa-hands-praying', 'prayer_request'],
+            ['Give', 'fa-hand-holding-heart', 'giving'],
+            ['Store', 'fa-bag-shopping', 'items'],
+            ['Join / Serve', 'fa-user-plus', 'register']
         ]},
         { label: 'Ministries', items: [
-            ['Holy Ghost Assembly', 'fa-fire', 'holy_ghost_assembly.html'],
-            ['Faith Dimension', 'fa-book-bible', 'faith_dimension.html'],
-            ['Zion Worship', 'fa-music', 'zion_music.html'],
-            ['Gospel Revolution', 'fa-bullhorn', 'gospel_revolution.html'],
-            ['Never Again', 'fa-shield-halved', 'never_again.html'],
-            ['Global Response', 'fa-earth-africa', 'global_response.html']
+            ['Holy Ghost Assembly', 'fa-fire', 'holy_ghost_assembly'],
+            ['Faith Dimension', 'fa-book-bible', 'faith_dimension'],
+            ['Zion Worship', 'fa-music', 'zion_music'],
+            ['Gospel Revolution', 'fa-bullhorn', 'gospel_revolution'],
+            ['Never Again', 'fa-shield-halved', 'never_again'],
+            ['Global Response', 'fa-earth-africa', 'global_response']
         ]},
         { label: 'Grow', items: [
-            ['Ministry School', 'fa-graduation-cap', 'ministry_school.html'],
-            ['Divine Episodes', 'fa-film', 'divine_episodes.html'],
-            ['Holy Land Trip', 'fa-plane-departure', 'holy_land_adventure.html'],
-            ['Compassion Works', 'fa-hands-holding-child', 'compassion_works.html']
+            ['Ministry School', 'fa-graduation-cap', 'ministry_school'],
+            ['Divine Episodes', 'fa-film', 'divine_episodes'],
+            ['Holy Land Trip', 'fa-plane-departure', 'holy_land_adventure'],
+            ['Compassion Works', 'fa-hands-holding-child', 'compassion_works']
         ]}
     ];
     var TABS = [
-        ['Home', 'fa-house', 'index.html'],
-        ['Watch', 'fa-circle-play', 'watch.html', 'live'],
-        ['Give', 'fa-hand-holding-heart', 'giving.html', 'give'],
-        ['Pray', 'fa-hands-praying', 'prayer_request.html'],
+        ['Home', 'fa-house', '/'],
+        ['Watch', 'fa-circle-play', 'watch', 'live'],
+        ['Give', 'fa-hand-holding-heart', 'giving', 'give'],
+        ['Pray', 'fa-hands-praying', 'prayer_request'],
         ['Menu', 'fa-grip', null, 'menu']
     ];
     // Weekly services, West Africa Time (UTC+1). [day 0=Sun, hour, minute, minutes it runs, name]
@@ -91,12 +91,16 @@
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-    var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    if (here === '') here = 'index.html';
+    /* Page key from an address: '/about_church', '/about_church.html' and 'about_church' all give 'about_church'; home is '/' */
+    function pageKey(p) {
+        p = String(p || '').toLowerCase().split('#')[0].split('?')[0].split('/').pop().replace(/\.html$/, '');
+        return (p === '' || p === 'index') ? '/' : p;
+    }
+    var here = pageKey(location.pathname);
     function isHere(href) {
         if (!href) return false;
         var parts = href.toLowerCase().split('#');
-        return parts[0] === here && !parts[1];
+        return pageKey(parts[0]) === here && !parts[1];
     }
 
     /* ---------- Service status (next service / on now) ---------- */
@@ -177,7 +181,7 @@
             '<div class="mmm-inner">' +
             '<div class="mmm-status"><div><p class="k"><span class="mm-dot"></span><span data-mm-status-k>Next service</span></p>' +
             '<p class="v" data-mm-status-v>Sunday · 8:00 AM WAT</p><p class="s">Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM · Suleja</p></div>' +
-            '<div class="mmm-status-ctas"><a class="mm-btn mm-btn--gold mm-btn--sm" href="watch.html"><i class="fas fa-play" aria-hidden="true"></i> Watch</a>' +
+            '<div class="mmm-status-ctas"><a class="mm-btn mm-btn--gold mm-btn--sm" href="watch"><i class="fas fa-play" aria-hidden="true"></i> Watch</a>' +
             '<a class="mm-btn mm-btn--line mm-btn--sm" href="' + MAPS + '" target="_blank" rel="noopener"><i class="fas fa-location-dot" aria-hidden="true"></i> Directions</a></div></div>' +
             groups +
             '<div class="mmm-visit"><div class="mmm-card"><h3>Visit us</h3><p>' + esc(ADDRESS) + '</p></div>' +
@@ -270,7 +274,7 @@
         if (cartBtn) {
             cartBtn.addEventListener('click', function () {
                 if (typeof window.toggleCart === 'function' && document.getElementById('cartSidebar')) window.toggleCart();
-                else location.href = cartCount() ? 'checkout.html' : 'items.html';
+                else location.href = cartCount() ? 'checkout' : 'items';
             });
         }
 
@@ -354,7 +358,7 @@
                 var a = e.target.closest && e.target.closest('a[href$="#calendar"], a[href$="#torah"]');
                 if (!a || !ttPhone.matches) return;
                 var url = new URL(a.href, location.href);
-                if (url.pathname !== location.pathname) return;
+                if (pageKey(url.pathname) !== here) return;
                 e.preventDefault();
                 setTT(url.hash === '#calendar' ? 'calendar' : 'torah');
                 ttBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });

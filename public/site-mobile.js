@@ -8,16 +8,16 @@
     window.__smNavInit = true;
 
     var LINKS = [
-        { t: 'Home',           i: 'fa-house',              h: 'index.html#home' },
-        { t: 'About',          i: 'fa-circle-info',        h: 'about_church.html' },
-        { t: 'Ministries',     i: 'fa-hands-praying',      h: 'index.html#ministries' },
-        { t: 'Calendar',       i: 'fa-calendar-day',       h: 'index.html#calendar' },
-        { t: 'Weekly Torah',   i: 'fa-book-open',          h: 'index.html#torah' },
-        { t: 'Watch Live',     i: 'fa-play',               h: 'watch.html' },
-        { t: 'Prayer Request', i: 'fa-hand-holding-heart', h: 'prayer_request.html' },
-        { t: 'Giving',         i: 'fa-gift',               h: 'giving.html' },
-        { t: 'Store',          i: 'fa-bag-shopping',       h: 'items.html' },
-        { t: 'Register',       i: 'fa-user-plus',          h: 'register.html' }
+        { t: 'Home',           i: 'fa-house',              h: '/#home' },
+        { t: 'About',          i: 'fa-circle-info',        h: 'about_church' },
+        { t: 'Ministries',     i: 'fa-hands-praying',      h: '/#ministries' },
+        { t: 'Calendar',       i: 'fa-calendar-day',       h: '/#calendar' },
+        { t: 'Weekly Torah',   i: 'fa-book-open',          h: '/#torah' },
+        { t: 'Watch Live',     i: 'fa-play',               h: 'watch' },
+        { t: 'Prayer Request', i: 'fa-hand-holding-heart', h: 'prayer_request' },
+        { t: 'Giving',         i: 'fa-gift',               h: 'giving' },
+        { t: 'Store',          i: 'fa-bag-shopping',       h: 'items' },
+        { t: 'Register',       i: 'fa-user-plus',          h: 'register' }
     ];
 
     function build() {
@@ -40,7 +40,7 @@
         });
         var cta = document.createElement('a');
         cta.className = 'smItem smCta';
-        cta.href = 'register.html';
+        cta.href = 'register';
         cta.innerHTML = '<i class="fas fa-fire"></i> Join the Movement';
         menu.appendChild(cta);
 
