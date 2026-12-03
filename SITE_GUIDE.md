@@ -64,5 +64,5 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 ## Weekly Torah studies
 
 - Each `weekly-*.html` page has three sections (Messianic Insights, Gospel Insights, Thematic Focus) written for Messianic Realities.
-- Scripture quote blocks use two public-domain translations, word for word: the Tanakh from *The Holy Scriptures* (JPS, 1917) and the New Testament from the World Messianic Bible. A note at the end of each study names them.
+- Scripture quote blocks are word for word: the Tanakh from the JPS TANAKH translation as printed in *The Jewish Study Bible* (used under Creative Commons BY-NC 4.0, credited on each page), and the New Testament from the World Messianic Bible (public domain).
 - If you edit a quote, copy it exactly from one of those two translations, so the note stays true.

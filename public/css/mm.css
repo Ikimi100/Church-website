@@ -1600,3 +1600,5 @@ body section .section-header { margin-bottom: var(--mm-sec-head); }
     line-height: 1.6;
     color: var(--color-text-muted, rgba(255, 255, 255, 0.55));
 }
+.study-content .study-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.study-content .study-sources a:hover { color: var(--color-gold, #d4af37); }
