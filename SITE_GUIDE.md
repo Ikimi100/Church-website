@@ -98,7 +98,7 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 ## Never Again page
 
 - **God's Eye View globe** (`js/godseye.js`, `css/godseye.css`, `data/godseye-wwl2026.json`).
-  - It loads CesiumJS 1.148.1 from jsDelivr only when someone opens it. On large screens it opens when scrolled into view.
+  - It loads CesiumJS 1.148.1 from jsDelivr only when someone presses "Open God's Eye View", so visitors on mobile data don't download it by surprise.
   - Imagery: NASA GIBS. Satellites: CelesTrak, positions worked out with satellite.js.
   - The night vision, thermal and CRT looks are the shaders of God's Eye View by Bilawal Sidhu, MIT licence, kept with the licence in `js/godseye-sensors.js`.
 - **Data.** Country scores come from the Open Doors World Watch List 2026. Borders are Natural Earth.

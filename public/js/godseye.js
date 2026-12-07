@@ -2,7 +2,7 @@
  * A CesiumJS globe showing the 50 countries of the Open Doors World Watch List 2026, with
  * night lights, live satellites and the sensor looks (night vision, thermal, CRT) of
  * God's Eye View by Bilawal Sidhu (MIT, see js/godseye-sensors.js).
- * Loads only when the visitor opens it (or scrolls to it on a large screen).
+ * Loads only when the visitor presses "Open God's Eye View".
  */
 (function () {
     'use strict';
@@ -601,13 +601,6 @@
 
     /* ---------------------------------------------------------------- launch */
     els.launch.addEventListener('click', start);
-    var big = window.matchMedia('(min-width: 900px)').matches && !coarse;
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (big && !saveData && 'IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (en) {
-            if (en[0].isIntersecting) { io.disconnect(); start(); }
-        }, { rootMargin: '200px 0px' });
-        io.observe(stage);
-    }
+    // The globe only downloads when someone asks for it: data is expensive for many of our visitors.
     window.GEV = { start: start, select: function (a3) { select(a3); }, state: S };
 })();
