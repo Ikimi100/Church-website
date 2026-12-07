@@ -84,6 +84,36 @@
   .pager{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:0.9rem;font-size:0.8rem;color:var(--text-2)}
   .pager .pg{display:flex;gap:0.4rem}
   .empty{text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:0.85rem}
+  .pill.approved{background:rgba(74,222,128,0.15);color:var(--green)}
+  .pill.dismissed{background:rgba(255,255,255,0.06);color:var(--muted)}
+  .pill.christians{background:rgba(255,84,84,0.15);color:#ff8a8a}
+  .pill.jews{background:rgba(120,185,255,0.15);color:#9cc9ff}
+  .pill.nigeria{background:rgba(245,170,60,0.15);color:#f5b65a}
+  td.wrap{white-space:normal;min-width:280px;max-width:520px;line-height:1.45}
+  td.wrap small{display:block;color:var(--muted);margin-top:2px}
+  .acts{display:flex;gap:6px}
+  .mini{font-family:inherit;cursor:pointer;font-size:0.76rem;font-weight:600;padding:0.4rem 0.7rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);white-space:nowrap}
+  .mini:hover{border-color:var(--border-gold);color:var(--gold)}
+  .mini.go{border-color:var(--border-gold);color:var(--gold);background:rgba(212,175,55,0.1)}
+  .badge{display:inline-block;min-width:1.4em;margin-left:4px;padding:0 0.4em;border-radius:999px;background:var(--gold);color:#1a1303;font-size:0.7rem;font-weight:700;text-align:center}
+  .note{font-size:0.8rem;color:var(--text-2);margin:-0.4rem 0 1rem;line-height:1.5}
+  dialog.ev{margin:auto;width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--text);border:1px solid var(--border-gold);border-radius:16px;padding:0}
+  dialog.ev::backdrop{background:rgba(0,0,0,0.7)}
+  dialog.ev form{padding:1.25rem 1.25rem 1rem}
+  dialog.ev h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.6rem;margin-bottom:0.2rem}
+  dialog.ev .from{font-size:0.8rem;color:var(--text-2);margin-bottom:1rem;line-height:1.45}
+  dialog.ev .from a{color:var(--gold)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem}
+  .fld{margin-bottom:0.7rem}
+  .fld label{display:block;font-size:0.74rem;color:var(--text-2);margin-bottom:0.3rem}
+  .fld small{display:block;font-size:0.72rem;color:var(--muted);margin-top:0.3rem;line-height:1.4}
+  textarea{width:100%;font-family:inherit;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.7rem 0.85rem;border-radius:10px;font-size:0.88rem;min-height:90px;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--gold)}
+  .check{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.82rem;color:var(--text);margin:0.4rem 0 0.8rem}
+  .check input{width:auto;margin-top:2px}
+  .ev-err{color:var(--red);font-size:0.82rem;min-height:1.1rem;margin-bottom:0.5rem}
+  .ev-acts{display:flex;gap:0.6rem;justify-content:flex-end}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
   @media(max-width:820px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:520px){.cards{grid-template-columns:1fr}}
 </style>
@@ -132,6 +162,7 @@
       <button data-tab="orders" class="active"><i class="fas fa-sack-dollar"></i> Sales &amp; Donations</button>
       <button data-tab="prayer_requests"><i class="fas fa-hands-praying"></i> Prayer requests</button>
       <button data-tab="incident_reports"><i class="fas fa-shield-halved"></i> Persecution reports</button>
+      <button data-tab="news_alerts"><i class="fas fa-newspaper"></i> News alerts<span class="badge hidden" id="newsBadge"></span></button>
       <button data-tab="registrations"><i class="fas fa-user-plus"></i> Registrations</button>
       <button data-tab="subscribers"><i class="fas fa-envelope-open-text"></i> Newsletter</button>
       <button data-tab="expenses"><i class="fas fa-money-bill-transfer"></i> Expenses (out)</button>
@@ -143,7 +174,9 @@
       <button class="btn" id="applyBtn"><i class="fas fa-filter"></i> Apply filters</button>
       <button class="btn ghost" id="clearBtn"><i class="fas fa-eraser"></i> Clear</button>
       <button class="btn ghost" id="exportBtn"><i class="fas fa-file-csv"></i> Export CSV</button>
+      <button class="btn ghost hidden" id="newsNowBtn"><i class="fas fa-satellite-dish"></i> Check the news now</button>
     </div>
+    <p class="note hidden" id="newsNote">Headlines found each morning in world news about attacks on Christians and churches, on Jewish people, and killings and kidnappings in Nigeria. Nothing here is public. Read the story, check it against another source, then add it to the archive on the Never Again page or dismiss it.</p>
 
     <!-- Table -->
     <div class="table-wrap">
@@ -161,6 +194,53 @@
     </div>
   </div>
 </div>
+
+<dialog class="ev" id="evDlg" aria-labelledby="evTitle">
+  <form id="evForm" method="dialog" novalidate>
+    <h2 id="evTitle">Add to the archive</h2>
+    <p class="from" id="evFrom"></p>
+    <div class="grid2">
+      <div class="fld"><label for="ev_d">Date it happened</label><input type="date" id="ev_d" required></div>
+      <div class="fld"><label for="ev_grp">Who was attacked</label><select id="ev_grp"><option value="christians">Christians</option><option value="jews">Jewish people</option><option value="muslims">Muslims</option><option value="communities">Whole communities</option></select></div>
+    </div>
+    <div class="fld"><label for="ev_t">Title</label><input id="ev_t" maxlength="120" placeholder="e.g. Attack on Bokkos villages"><small>Short and plain. Name the place, not the attackers.</small></div>
+    <div class="grid2">
+      <div class="fld"><label for="ev_c">Country</label><select id="ev_c"></select></div>
+      <div class="fld"><label for="ev_place">Place</label><input id="ev_place" maxlength="160" placeholder="e.g. Bokkos LGA, Plateau State"></div>
+    </div>
+    <div class="grid2" id="evNg">
+      <div class="fld"><label for="ev_st">State (Nigeria)</label><input id="ev_st" maxlength="60" placeholder="e.g. Plateau"><small>The state's name, so it is coloured on the Nigeria map: e.g. Plateau, Benue, Kaduna, FCT.</small></div>
+      <div class="fld"><label for="ev_lga">LGA (Nigeria)</label><input id="ev_lga" maxlength="60" placeholder="e.g. Bokkos"></div>
+    </div>
+    <div class="grid2">
+      <div class="fld"><label for="ev_ll">Map position</label><input id="ev_ll" placeholder="e.g. 9.30, 8.99"><small>In Google Maps, right-click the spot and click the two numbers at the top of the menu. That copies them; paste them here.</small></div>
+      <div class="fld"><label for="ev_prec">That position is</label><select id="ev_prec"><option value="town">the town or village itself</option><option value="lga">the centre of the LGA or district</option><option value="state">the centre of the state</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="fld"><label for="ev_k">Killed (lowest reported number)</label><input type="number" min="0" id="ev_k"></div>
+      <div class="fld"><label for="ev_a">Abducted</label><input type="number" min="0" id="ev_a"></div>
+    </div>
+    <div class="grid2">
+      <div class="fld"><label for="ev_kn">How to say the toll (optional)</label><input id="ev_kn" maxlength="80" placeholder="e.g. 40 to 51 killed"><small>Use this when reports differ.</small></div>
+      <div class="fld"><label for="ev_by">Attackers</label><input id="ev_by" maxlength="120" placeholder="e.g. Armed attackers"><small>Only what the sources say.</small></div>
+    </div>
+    <div class="fld"><label for="ev_s">What happened</label><textarea id="ev_s" maxlength="600" placeholder="One to three plain sentences, from the sources."></textarea></div>
+    <div class="grid2">
+      <div class="fld"><label for="ev_s1t">Source 1</label><input id="ev_s1t" maxlength="160"></div>
+      <div class="fld"><label for="ev_s1u">Link</label><input id="ev_s1u" type="url"></div>
+    </div>
+    <div class="grid2">
+      <div class="fld"><label for="ev_s2t">Source 2 (a different outlet)</label><input id="ev_s2t" maxlength="160" placeholder="e.g. Punch"></div>
+      <div class="fld"><label for="ev_s2u">Link</label><input id="ev_s2u" type="url" placeholder="https://"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="ev_ok"> I have checked this against at least one other source.</label>
+    <div class="ev-err" id="evErr" role="alert"></div>
+    <div class="ev-acts">
+      <button type="button" class="btn ghost" id="evCancel">Cancel</button>
+      <button type="submit" class="btn" id="evSave"><i class="fas fa-check"></i> Add to archive</button>
+    </div>
+  </form>
+</dialog>
 
 <script>
 const API = '';
@@ -211,6 +291,15 @@ const COLUMNS = {
     {k:'links',label:'Links',fmt:v=>'<span class="req" title="'+esc(v)+'">'+esc(String(v||'').slice(0,60))+'</span>'},
     {k:'email',label:'Contact'}
   ],
+  news_alerts: [
+    {k:'seen',label:'Seen',fmt:fmtDate},
+    {k:'topic',label:'About',fmt:v=>pill(v,{christians:'Christians',jews:'Jewish people',nigeria:'Nigeria'}[v]||v)},
+    {k:'title',label:'Headline',cls:'wrap',fmt:(v,r)=>'<a href="'+esc(safeUrl(r.url))+'" target="_blank" rel="noopener noreferrer">'+esc(v)+'</a><small>'+esc(r.domain)+(r.country?' &middot; '+esc(r.country):'')+(r.event?' &middot; in the archive as &ldquo;'+esc(r.event.t)+'&rdquo;':'')+'</small>'},
+    {k:'status',label:'Status',fmt:v=>pill(v,{new:'New',approved:'In archive',dismissed:'Dismissed'}[v]||v)},
+    {k:'acts',label:'',fmt:(v,r)=>'<div class="acts">'+(r.status==='new'?'<button class="mini go" data-act="add" data-id="'+esc(r.id)+'">Add to archive</button><button class="mini" data-act="dismiss" data-id="'+esc(r.id)+'">Dismiss</button>'
+      : r.status==='approved'?'<button class="mini" data-act="add" data-id="'+esc(r.id)+'">Edit</button><button class="mini" data-act="unpublish" data-id="'+esc(r.id)+'">Remove from archive</button>'
+      : '<button class="mini" data-act="restore" data-id="'+esc(r.id)+'">Restore</button>')+'</div>'}
+  ],
   subscribers: [
     {k:'createdAt',label:'Date',fmt:fmtDate},
     {k:'name',label:'Name'},
@@ -253,6 +342,12 @@ const FILTERS = {
     {k:'severity',label:'Severity',type:'select',opts:[['','All'],['critical','Life-threatening'],['high','Physical harm'],['medium','Threats'],['low','Discrimination']]},
     {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
   ],
+  news_alerts: [
+    {k:'status',label:'Show',type:'select',opts:[['new','New'],['approved','In the archive'],['dismissed','Dismissed'],['','All']]},
+    {k:'topic',label:'About',type:'select',opts:[['','All'],['christians','Christians'],['jews','Jewish people'],['nigeria','Nigeria']]},
+    {k:'q',label:'Search',type:'text'},
+    {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
+  ],
   subscribers: [
     {k:'q',label:'Search',type:'text'},
     {k:'source',label:'Signed up on',type:'select',opts:[['','All'],['home','Home page'],['store','Store page']]},
@@ -266,11 +361,14 @@ const FILTERS = {
   ]
 };
 let OPT = null;
+let LAST_ROWS = [];
 
 function fmtDate(v){ const d=new Date(v); return d.toLocaleDateString(undefined,{year:'2-digit',month:'short',day:'numeric'}); }
 function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
 function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function pill(cls,txt){ return '<span class="pill '+esc(String(cls||'').replace(/[^a-z0-9_-]/gi,''))+'">'+esc(txt)+'</span>'; }
+function safeUrl(u){ return /^https?:\/\//i.test(String(u||''))?u:'#'; }
+const COUNTRIES = {NGA:'Nigeria',AFG:'Afghanistan',AUS:'Australia',BFA:'Burkina Faso',CMR:'Cameroon',CAF:'Central African Republic',TCD:'Chad',CHN:'China',COD:'DR Congo',EGY:'Egypt',ERI:'Eritrea',ETH:'Ethiopia',FRA:'France',DEU:'Germany',IND:'India',IRN:'Iran',IRQ:'Iraq',ISR:'Israel',KEN:'Kenya',LBY:'Libya',MLI:'Mali',MOZ:'Mozambique',MMR:'Myanmar',NER:'Niger',PRK:'North Korea',PAK:'Pakistan',PSE:'Palestinian territories',SAU:'Saudi Arabia',SOM:'Somalia',SSD:'South Sudan',LKA:'Sri Lanka',SDN:'Sudan',SYR:'Syria',GBR:'United Kingdom',USA:'United States',YEM:'Yemen'};
 function labelOf(list,id){ const o=(list||[]).find(x=>x.id===id); return o?o.label:id; }
 function regDetail(r){
   if(r.type==='event') return esc(labelOf(OPT&&OPT.EVENTS,r.event))+(r.attendees?(' &middot; '+esc(r.attendees)+' pax'):'');
@@ -279,6 +377,13 @@ function regDetail(r){
   return '';
 }
 
+async function authedPost(url,body){
+  const res = await fetch(API+url,{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(res.status===401){ logout(); throw new Error('Session expired'); }
+  const d = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(d.error||'Something went wrong');
+  return d;
+}
 async function authedFetch(url){
   const res = await fetch(API+url,{headers:{'Authorization':'Bearer '+token}});
   if(res.status===401){ logout(); throw new Error('Session expired'); }
@@ -304,6 +409,7 @@ async function loadSummary(){
     card('','Activity','fa-list-check',plural(d.counts.prayer_requests||0,'prayer request'),plural(d.counts.registrations||0,'registration')+' &middot; '+plural(d.counts.subscribers||0,'subscriber')+' &middot; '+plural(d.counts.incident_reports||0,'persecution report'))
   ].join('');
   renderChart(d.months||[]);
+  const nb=$('#newsBadge'); const nn=d.counts.news_new||0; nb.textContent=nn; nb.classList.toggle('hidden',!nn);
 }
 function card(cls,lab,icon,val,sub){
   return '<div class="stat '+cls+'"><div class="lab"><i class="fas '+icon+'"></i>'+lab+'</div><div class="val">'+val+'</div><div class="sub">'+sub+'</div></div>';
@@ -334,15 +440,16 @@ async function loadTable(){
   const cols = COLUMNS[tab];
   $('#thead').innerHTML = '<tr>'+cols.map(c=>'<th data-sort="'+c.k+'">'+c.label+(c.k===sortBy?(' '+(sortOrder==='asc'?'&#9650;':'&#9660;')):'')+'</th>').join('')+'</tr>';
   $('#thead').querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{
-    const k=th.dataset.sort; if(k==='detail')return;
+    const k=th.dataset.sort; if(k==='detail'||k==='acts')return;
     if(sortBy===k) sortOrder=sortOrder==='asc'?'desc':'asc'; else {sortBy=k;sortOrder='desc';}
     page=1; loadTable();
   });
   const d = await (await authedFetch('/api/admin/'+tab+'?'+buildQuery())).json();
+  LAST_ROWS = d.rows;
   if(!d.rows.length){ $('#tbody').innerHTML='<tr><td colspan="'+cols.length+'"><div class="empty">No records match your filters.</div></td></tr>'; }
   else $('#tbody').innerHTML = d.rows.map(r=>'<tr>'+cols.map(c=>{
     const raw = r[c.k];
-    return '<td>'+(c.fmt?c.fmt(raw,r):esc(raw))+'</td>';
+    return '<td'+(c.cls&&c.cls!=='amt'?' class="'+c.cls+'"':'')+'>'+(c.fmt?c.fmt(raw,r):esc(raw))+'</td>';
   }).join('')+'</tr>').join('');
   $('#pageInfo').textContent = 'Showing '+d.rows.length+' of '+d.total+' &middot; page '+d.page+'/'+d.pages;
   $('#pageInfo').innerHTML = 'Showing '+d.rows.length+' of '+d.total+' &middot; page '+d.page+' / '+d.pages;
@@ -355,7 +462,69 @@ async function refresh(){ await loadSummary(); await loadTable(); }
 function setTab(t){
   tab=t; page=1; sortBy='createdAt'; sortOrder='desc';
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  $('#newsNowBtn').classList.toggle('hidden',t!=='news_alerts');
+  $('#newsNote').classList.toggle('hidden',t!=='news_alerts');
   renderFilters(); loadTable();
+}
+
+/* ---- news alerts: review and add to the archive ---- */
+let editing = null;
+function openEditor(r){
+  editing = r;
+  const e = r.event || {};
+  const seenDay = String(r.seen||r.createdAt||'').slice(0,10);
+  const set=(id,v)=>{ $('#'+id).value = v==null?'':v; };
+  set('ev_d', e.d||seenDay); set('ev_grp', e.grp||(r.topic==='jews'?'jews':r.topic==='christians'?'christians':'communities'));
+  set('ev_t', e.t||''); set('ev_c', e.c||(r.topic==='nigeria'?'NGA':'NGA')); set('ev_place', e.place||'');
+  set('ev_st', e.st||''); set('ev_lga', e.lga||''); set('ev_ll', e.ll?(e.ll[1]+', '+e.ll[0]):''); set('ev_prec', e.prec||'town');
+  set('ev_k', e.k||''); set('ev_a', e.a||''); set('ev_kn', e.kn&&e.kn!==(e.k+' killed')?e.kn:''); set('ev_by', e.by&&e.by!=='Not known'?e.by:'');
+  set('ev_s', e.s||'');
+  const src = e.src||[[r.domain||'Source', r.url]];
+  set('ev_s1t', src[0]?src[0][0]:''); set('ev_s1u', src[0]?src[0][1]:''); set('ev_s2t', src[1]?src[1][0]:''); set('ev_s2u', src[1]?src[1][1]:'');
+  $('#ev_ok').checked = !!r.event;
+  $('#evErr').textContent='';
+  $('#evTitle').textContent = r.event ? 'Edit the archive entry' : 'Add to the archive';
+  $('#evSave').innerHTML = '<i class="fas fa-check"></i> '+(r.event?'Save changes':'Add to archive');
+  $('#evFrom').innerHTML = 'From: <a href="'+esc(safeUrl(r.url))+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a> ('+esc(r.domain)+')';
+  ngFields();
+  $('#evDlg').showModal();
+}
+function ngFields(){ $('#evNg').style.display = $('#ev_c').value==='NGA' ? '' : 'none'; }
+async function saveEvent(ev){
+  ev.preventDefault();
+  const err=$('#evErr'); err.textContent='';
+  if(!$('#ev_ok').checked){ err.textContent='Please check the story against another source first, then tick the box.'; return; }
+  const ll = $('#ev_ll').value.split(/[,\s]+/).filter(Boolean).map(Number);
+  const v=id=>$('#'+id).value.trim();
+  const src=[[v('ev_s1t'),v('ev_s1u')]]; if(v('ev_s2u')) src.push([v('ev_s2t')||'Source',v('ev_s2u')]);
+  const event={d:v('ev_d'),t:v('ev_t'),grp:v('ev_grp'),c:v('ev_c'),place:v('ev_place'),st:v('ev_c')==='NGA'?v('ev_st'):'',lga:v('ev_c')==='NGA'?v('ev_lga'):'',
+    lat:ll[0],lon:ll[1],prec:v('ev_prec'),k:v('ev_k'),a:v('ev_a'),kn:v('ev_kn'),by:v('ev_by'),s:v('ev_s'),src};
+  const btn=$('#evSave'); btn.disabled=true;
+  try{
+    await authedPost('/api/admin/news_alerts',{id:editing.id,action:'approve',event});
+    $('#evDlg').close(); refresh();
+  }catch(e){ err.textContent=e.message; }
+  finally{ btn.disabled=false; }
+}
+async function newsAct(e){
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const r=LAST_ROWS.find(x=>x.id===b.dataset.id); if(!r) return;
+  if(b.dataset.act==='add') return openEditor(r);
+  if(b.dataset.act==='unpublish' && !confirm('Remove "'+(r.event?r.event.t:r.title)+'" from the archive on the Never Again page?')) return;
+  b.disabled=true;
+  try{ await authedPost('/api/admin/news_alerts',{id:r.id,action:b.dataset.act}); refresh(); }
+  catch(err){ alert(err.message); b.disabled=false; }
+}
+async function newsNow(){
+  const b=$('#newsNowBtn'); b.disabled=true; const old=b.innerHTML; b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Checking… (about 20 seconds)';
+  try{
+    const res=await fetch(API+'/api/cron/news',{headers:{'Authorization':'Bearer '+token}});
+    const d=await res.json().catch(()=>({}));
+    if(!res.ok && !('added' in d)) throw new Error(d.error||'The news check failed');
+    alert(d.added+' new headline'+(d.added===1?'':'s')+' found.'+(d.errors&&d.errors.length?'\n\nSome searches failed: '+d.errors.join('; '):''));
+    refresh();
+  }catch(e){ alert(e.message); }
+  finally{ b.disabled=false; b.innerHTML=old; }
 }
 
 async function exportCSV(){
@@ -379,6 +548,12 @@ async function boot(){
   $('#refreshBtn').onclick=refresh;
   $('#logoutBtn').onclick=logout;
   $('#prevBtn').onclick=()=>{ if(page>1){page--;loadTable();} };
+  $('#ev_c').innerHTML=Object.entries(COUNTRIES).map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');
+  $('#ev_c').onchange=ngFields;
+  $('#evForm').addEventListener('submit',saveEvent);
+  $('#evCancel').onclick=()=>$('#evDlg').close();
+  $('#tbody').addEventListener('click',newsAct);
+  $('#newsNowBtn').onclick=newsNow;
   $('#nextBtn').onclick=()=>{ if(page<window._pages){page++;loadTable();} };
   await refresh();
 }

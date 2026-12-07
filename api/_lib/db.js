@@ -9,7 +9,7 @@
 const { Pool } = require('pg');
 const crypto = require('crypto');
 
-const TABLES = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses', 'incident_reports'];
+const TABLES = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses', 'incident_reports', 'news_alerts'];
 const PG_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
 
 let pool = null;
@@ -43,6 +43,7 @@ async function ensureSchema() {
         await p.query(`create index if not exists ${t}_created_idx on ${t} (created_at desc)`);
       }
       await p.query(`create unique index if not exists subscribers_email_idx on subscribers ((lower(data->>'email')))`);
+      await p.query(`create unique index if not exists news_alerts_url_idx on news_alerts ((data->>'url'))`);
     })().catch((e) => { ready = null; throw e; });
   }
   return ready;
@@ -57,7 +58,9 @@ async function insert(table, data) {
   const id = newId();
   const sql = table === 'subscribers'
     ? `insert into subscribers (id, data) values ($1, $2) on conflict ((lower(data->>'email'))) do nothing returning id, created_at`
-    : `insert into ${table} (id, data) values ($1, $2) returning id, created_at`;
+    : table === 'news_alerts'
+      ? `insert into news_alerts (id, data) values ($1, $2) on conflict ((data->>'url')) do nothing returning id, created_at`
+      : `insert into ${table} (id, data) values ($1, $2) returning id, created_at`;
   const r = await getPool().query(sql, [id, data]);
   const row = r.rows[0];
   return row ? { id: row.id, createdAt: row.created_at, duplicate: false } : { id: null, duplicate: true };
@@ -87,4 +90,33 @@ async function count(table) {
   return r.rows[0].n;
 }
 
-module.exports = { configured, insert, list, recentFrom, count, TABLES };
+/** One row as a flat object, or null. */
+async function get(table, id) {
+  if (!TABLES.includes(table)) throw new Error('unknown table');
+  await ensureSchema();
+  const r = await getPool().query(`select id, created_at, data from ${table} where id = $1`, [String(id)]);
+  const x = r.rows[0];
+  return x ? { id: x.id, createdAt: new Date(x.created_at).toISOString(), ...x.data } : null;
+}
+
+/** Merge fields into a row's data. Returns the updated row, or null if there is no such row. */
+async function update(table, id, patch) {
+  if (!TABLES.includes(table)) throw new Error('unknown table');
+  await ensureSchema();
+  const r = await getPool().query(`update ${table} set data = data || $2::jsonb where id = $1 returning id, created_at, data`, [String(id), JSON.stringify(patch)]);
+  const x = r.rows[0];
+  return x ? { id: x.id, createdAt: new Date(x.created_at).toISOString(), ...x.data } : null;
+}
+
+/** Delete rows older than `days` whose status is one of `statuses` (keeps news alerts from piling up). */
+async function prune(table, days, statuses) {
+  if (!TABLES.includes(table)) throw new Error('unknown table');
+  await ensureSchema();
+  const r = await getPool().query(
+    `delete from ${table} where created_at < now() - ($1 || ' days')::interval and data->>'status' = any($2::text[])`,
+    [String(days), statuses]
+  );
+  return r.rowCount;
+}
+
+module.exports = { configured, insert, list, get, update, prune, recentFrom, count, TABLES };

@@ -1,14 +1,17 @@
 /**
  * GET /api/admin/<resource>  (needs the token from /api/admin/login)
- *   summary · registrations · prayer_requests · subscribers · orders · expenses · incident_reports
+ *   summary · registrations · prayer_requests · subscribers · orders · expenses · incident_reports · news_alerts
  *   export?collection=<one of the tables>   → CSV download
+ * POST /api/admin/news_alerts  { id, action: dismiss | restore | approve | unpublish, event }
+ *   approve adds a checked entry to the archive on the Never Again page (see api/_lib/archive.js)
  * Query: q, type, status, category, from, to, min, max, sort, order, page, limit
  */
 const db = require('../_lib/db');
-const { send } = require('../_lib/http');
+const { send, readBody } = require('../_lib/http');
+const archive = require('../_lib/archive');
 const { verify } = require('../_lib/auth');
 
-const LISTS = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses', 'incident_reports'];
+const LISTS = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses', 'incident_reports', 'news_alerts'];
 const PRIVATE = ['ipHash'];
 
 function strip(r) { const o = { ...r }; PRIVATE.forEach((k) => delete o[k]); return o; }
@@ -17,7 +20,7 @@ function applyFilters(rows, q) {
   let out = rows.slice();
   if (q.from) { const f = new Date(q.from).getTime(); out = out.filter((r) => new Date(r.createdAt).getTime() >= f); }
   if (q.to) { const t = new Date(q.to).getTime() + 86399999; out = out.filter((r) => new Date(r.createdAt).getTime() <= t); }
-  for (const k of ['type', 'status', 'channel', 'category', 'role', 'program', 'event', 'method', 'source', 'severity', 'country']) {
+  for (const k of ['type', 'status', 'channel', 'category', 'role', 'program', 'event', 'method', 'source', 'severity', 'country', 'topic']) {
     if (q[k]) out = out.filter((r) => String(r[k] || '').toLowerCase() === String(q[k]).toLowerCase());
   }
   if (q.min) out = out.filter((r) => Number(r.amount || 0) >= Number(q.min));
@@ -53,14 +56,35 @@ function toCSV(rows) {
   return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
 }
 
+async function newsAction(req, res) {
+  const b = await readBody(req);
+  if (!b || !b.id) return send(res, 400, { error: 'Missing alert' });
+  const row = await db.get('news_alerts', b.id);
+  if (!row) return send(res, 404, { error: 'That alert no longer exists.' });
+  const now = new Date().toISOString();
+  if (b.action === 'dismiss') return send(res, 200, await db.update('news_alerts', row.id, { status: 'dismissed', reviewedAt: now }));
+  if (b.action === 'restore') return send(res, 200, await db.update('news_alerts', row.id, { status: 'new', reviewedAt: now }));
+  if (b.action === 'unpublish') return send(res, 200, await db.update('news_alerts', row.id, { status: 'dismissed', reviewedAt: now, unpublishedAt: now }));
+  if (b.action === 'approve') {
+    const v = archive.validate(b.event, row.id);
+    if (v.error) return send(res, 400, { error: v.error });
+    return send(res, 200, await db.update('news_alerts', row.id, { status: 'approved', event: v.event, approvedAt: now, reviewedAt: now }));
+  }
+  send(res, 400, { error: 'Unknown action' });
+}
+
 module.exports = async (req, res) => {
-  if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
+  if (req.method !== 'GET' && req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
   if (!verify(req)) return send(res, 401, { error: 'Unauthorized' });
   if (!db.configured()) return send(res, 503, { error: 'Database not connected yet (Vercel → Storage → Neon).' });
 
   const url = new URL(req.url, 'http://x');
   const q = Object.fromEntries(url.searchParams);
   const resource = (req.query && req.query.resource) || url.pathname.split('/').pop();
+  if (req.method === 'POST') {
+    if (resource !== 'news_alerts') return send(res, 405, { error: 'Method not allowed' });
+    try { return await newsAction(req, res); } catch (e) { console.error('news action', e); return send(res, 500, { error: 'Something went wrong.' }); }
+  }
 
   try {
     if (resource === 'summary') {
@@ -82,6 +106,7 @@ module.exports = async (req, res) => {
           registrations: await db.count('registrations'), prayer_requests: await db.count('prayer_requests'),
           subscribers: await db.count('subscribers'),
           incident_reports: await db.count('incident_reports'),
+          news_new: (await db.list('news_alerts')).filter((r) => r.status === 'new').length,
           pendingOrders: orders.filter((o) => o.status === 'pending').length,
           refundedOrders: orders.filter((o) => o.status === 'refunded').length,
         },

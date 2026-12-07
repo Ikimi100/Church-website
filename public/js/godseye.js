@@ -43,6 +43,15 @@
 
     function status(t) { if (els.status) els.status.textContent = t; }
 
+    /* the archive: /api/archive adds entries the team approved in the admin page; the static file is the fallback */
+    var archivePromise = null;
+    function getArchive() {
+        if (!archivePromise) archivePromise = fetch('/api/archive').then(function (r) { if (!r.ok) throw new Error('api'); return r.json(); })
+            .catch(function () { return fetch(ARCHIVE).then(function (r) { if (!r.ok) throw new Error('archive'); return r.json(); }); })
+            .catch(function (e) { archivePromise = null; throw e; });
+        return archivePromise;
+    }
+
     var dataPromise = null;
     function getData() {
         if (!dataPromise) dataPromise = fetch(DATA).then(function (r) { if (!r.ok) throw new Error('data'); return r.json(); })
@@ -74,7 +83,7 @@
         var engine = window.Cesium ? Promise.resolve() : loadScript(CESIUM + 'Cesium.js');
         var sensors = window.GEV_SENSORS ? Promise.resolve() : loadScript('/js/godseye-sensors.js?v=' + V).catch(function () { });
         var data = getData();
-        var archive = fetch(ARCHIVE).then(function (r) { return r.ok ? r.json() : { events: [] }; }).catch(function () { return { events: [] }; });
+        var archive = getArchive().catch(function () { return { events: [] }; });
         Promise.all([engine, data, sensors, archive]).then(function (res) {
             status('Reading the World Watch List…');
             S.data = res[1];
@@ -585,12 +594,20 @@
         }).catch(function () { if (btn) btn.textContent = 'Nigeria close-up'; S.ngOn = false; });
     }
 
+    /* "Plateau State", "FCT", "Abuja" and "Nassarawa" all find the right state */
+    function stateKey(n) {
+        var k = String(n || '').toLowerCase().replace(/\bstate\b/g, '').replace(/[^a-z]+/g, ' ').trim();
+        if (/^(fct|abuja|federal capital territory|abuja federal capital territory|abuja fct)$/.test(k)) return 'fct';
+        if (k === 'nassarawa') return 'nasarawa';
+        return k;
+    }
+
     function buildNigeria(d) {
         var C = S.C, scene = S.viewer.scene, counts = {};
-        S.events.forEach(function (e) { if (e.c === 'NGA' && e.st) counts[e.st] = (counts[e.st] || 0) + 1; });
+        S.events.forEach(function (e) { if (e.c === 'NGA' && e.st) { var k = stateKey(e.st); counts[k] = (counts[k] || 0) + 1; } });
         var inst = [];
         d.states.forEach(function (st) {
-            var n = counts[st.n] || 0;
+            var n = counts[stateKey(st.n)] || 0;
             var col = n === 0 ? new C.Color(0.94, 0.82, 0.48, 0.08) : n === 1 ? new C.Color(0.96, 0.62, 0.2, 0.38) : n === 2 ? new C.Color(0.98, 0.4, 0.2, 0.5) : new C.Color(1, 0.22, 0.24, 0.62);
             st.g.forEach(function (ring, i) {
                 inst.push(new C.GeometryInstance({
@@ -640,7 +657,7 @@
     }
 
     function renderState(name) {
-        var list = S.events.filter(function (e) { return e.c === 'NGA' && e.st === name; });
+        var list = S.events.filter(function (e) { return e.c === 'NGA' && e.st && stateKey(e.st) === stateKey(name); });
         var k = list.reduce(function (a, e) { return a + (e.k || 0); }, 0), ab = list.reduce(function (a, e) { return a + (e.a || 0); }, 0);
         els.cardIn.innerHTML =
             '<p class="gev-card-rank">Nigeria · state</p>' +
@@ -1199,7 +1216,7 @@
         stage.classList.toggle('has-filter', !!S.viewer);
     }
     window.GEV = {
-        start: start, state: S,
+        start: start, state: S, archive: getArchive,
         select: function (a3) { select(a3); },
         show: function (key) {
             if (S.viewer) { select(key); return; }

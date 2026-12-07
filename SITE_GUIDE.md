@@ -58,6 +58,7 @@ The tables are created automatically the first time someone sends a form. There 
 | `NOTIFY_PRAYER_TO` | for email alerts | who receives new prayer requests (comma-separated) |
 | `NOTIFY_REGISTER_TO` | for email alerts | who receives new registrations |
 | `NOTIFY_REPORT_TO` | for email alerts | who receives new persecution reports from the Never Again page (falls back to `NOTIFY_PRAYER_TO`) |
+| `CRON_SECRET` | optional | if set, the daily news check accepts only Vercel's scheduler (with this secret) or a signed-in admin |
 | `CESIUM_ION_TOKEN` | for the 3D close-up | the Cesium ion token for the globe's street-level 3D view (see Never Again below). Without it the globe works and the 3D button stays hidden |
 
 After you change a setting, redeploy so it takes effect: Vercel → Deployments → ⋯ → Redeploy.
@@ -117,6 +118,14 @@ Spam protection: each form has a hidden trap field, and a connection can send on
   - After editing `archive.json`, run `python3 tools/archive_section.py`. It rebuilds the list on the page so it can be read without JavaScript and found by search engines.
   - The search box filters the list and the pins on the globe together. It matches every word typed against the title, place, state, LGA, country, year, month, who was attacked and the summary.
   - Link to one entry with `never_again#ev-` followed by its `id`.
+- **News alerts** (`api/cron/news.js`, admin page → "News alerts").
+  - Every morning at about 06:30 Nigerian time (Vercel cron in `vercel.json`), the site asks the free GDELT news index for the last two days of English-language reports. It looks for attacks on Christians and churches, on Jewish people, and for killings and kidnappings in Nigeria.
+  - New headlines are saved for review. Nothing is published automatically.
+  - In the admin page, open the story and check it against another outlet. Then either dismiss it, or press "Add to archive" and fill in the short form: date, place, map position, toll, summary and sources.
+  - Approved entries appear on the Never Again page (list and globe) within about five minutes, through `/api/archive`.
+  - "Remove from archive" takes one down again. "Check the news now" runs the search at once.
+  - Unread and dismissed alerts are deleted after 45 days. Approved ones are kept.
+  - Once a year, copy the approved entries into `data/archive.json` and run `tools/archive_section.py`, so they are in the page itself for search engines.
 - **Nigeria close-up.** States are shaded by how many archive attacks they hold; LGA lines appear when zoomed in. Boundaries: GRID3 via geoBoundaries (CC BY 4.0), in `data/nigeria-admin.json`.
 - **3D close-up** (needs `CESIUM_ION_TOKEN`).
   - The token belongs to the church's free Cesium ion account (ion.cesium.com, user Ikimi100), named "messianicrealities.org globe". It can only read four assets and only works on messianicrealities.org, www.messianicrealities.org and church-website-zeta-nine.vercel.app. If the site moves to another address, add it to the token in ion.
