@@ -30,6 +30,7 @@
             ['Global Response', 'fa-earth-africa', 'global_response']
         ]},
         { label: 'Grow', items: [
+            ['The Bible', 'fa-book-open', 'bible'],
             ['Ministry School', 'fa-graduation-cap', 'ministry_school'],
             ['Divine Episodes', 'fa-film', 'divine_episodes'],
             ['Holy Land Trip', 'fa-plane-departure', 'holy_land_adventure'],

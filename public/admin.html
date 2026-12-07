@@ -131,6 +131,7 @@
     <div class="tabs" id="tabs">
       <button data-tab="orders" class="active"><i class="fas fa-sack-dollar"></i> Sales &amp; Donations</button>
       <button data-tab="prayer_requests"><i class="fas fa-hands-praying"></i> Prayer requests</button>
+      <button data-tab="incident_reports"><i class="fas fa-shield-halved"></i> Persecution reports</button>
       <button data-tab="registrations"><i class="fas fa-user-plus"></i> Registrations</button>
       <button data-tab="subscribers"><i class="fas fa-envelope-open-text"></i> Newsletter</button>
       <button data-tab="expenses"><i class="fas fa-money-bill-transfer"></i> Expenses (out)</button>
@@ -199,6 +200,17 @@ const COLUMNS = {
     {k:'title',label:'Title'},
     {k:'request',label:'Request',fmt:v=>'<span class="req" title="'+esc(v)+'">'+esc(String(v||'').slice(0,140))+(String(v||'').length>140?'…':'')+'</span>'}
   ],
+  incident_reports: [
+    {k:'createdAt',label:'Received',fmt:fmtDate},
+    {k:'incidentDate',label:'Happened'},
+    {k:'type',label:'Type',fmt:v=>pill(v,v)},
+    {k:'severity',label:'Severity',fmt:v=>pill(v,v)},
+    {k:'country',label:'Country'},
+    {k:'place',label:'Place'},
+    {k:'description',label:'What happened',fmt:v=>'<span class="req" title="'+esc(v)+'">'+esc(String(v||'').slice(0,140))+(String(v||'').length>140?'…':'')+'</span>'},
+    {k:'links',label:'Links',fmt:v=>'<span class="req" title="'+esc(v)+'">'+esc(String(v||'').slice(0,60))+'</span>'},
+    {k:'email',label:'Contact'}
+  ],
   subscribers: [
     {k:'createdAt',label:'Date',fmt:fmtDate},
     {k:'name',label:'Name'},
@@ -234,6 +246,11 @@ const FILTERS = {
   prayer_requests: [
     {k:'q',label:'Search',type:'text'},
     {k:'category',label:'Category',type:'select',opts:[['','All'],['healing','Healing'],['financial','Financial'],['family','Family'],['deliverance','Deliverance'],['career','Career'],['salvation','Salvation'],['ministry','Ministry'],['other','Other']]},
+    {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
+  ],
+  incident_reports: [
+    {k:'q',label:'Search',type:'text'},
+    {k:'severity',label:'Severity',type:'select',opts:[['','All'],['critical','Life-threatening'],['high','Physical harm'],['medium','Threats'],['low','Discrimination']]},
     {k:'from',label:'From',type:'date'},{k:'to',label:'To',type:'date'}
   ],
   subscribers: [
@@ -284,7 +301,7 @@ async function loadSummary(){
     card('income','Income (in)','fa-arrow-down',money(d.incomeTotal),'Sales '+money(d.salesTotal)+' &middot; Donations '+money(d.donationsTotal)),
     card('expense','Expenses (out)','fa-arrow-up',money(d.expenseTotal),d.counts.expenses+' records'),
     card('net','Net balance','fa-scale-balanced',money(d.net),'Income minus expenses'),
-    card('','Activity','fa-list-check',plural(d.counts.prayer_requests||0,'prayer request'),plural(d.counts.registrations||0,'registration')+' &middot; '+plural(d.counts.subscribers||0,'subscriber'))
+    card('','Activity','fa-list-check',plural(d.counts.prayer_requests||0,'prayer request'),plural(d.counts.registrations||0,'registration')+' &middot; '+plural(d.counts.subscribers||0,'subscriber')+' &middot; '+plural(d.counts.incident_reports||0,'persecution report'))
   ].join('');
   renderChart(d.months||[]);
 }

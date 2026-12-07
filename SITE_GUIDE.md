@@ -57,6 +57,7 @@ The tables are created automatically the first time someone sends a form. There 
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | for email alerts | e.g. Gmail: `smtp.gmail.com`, `465`, the address, and a Google app password |
 | `NOTIFY_PRAYER_TO` | for email alerts | who receives new prayer requests (comma-separated) |
 | `NOTIFY_REGISTER_TO` | for email alerts | who receives new registrations |
+| `NOTIFY_REPORT_TO` | for email alerts | who receives new persecution reports from the Never Again page (falls back to `NOTIFY_PRAYER_TO`) |
 
 After you change a setting, redeploy so it takes effect: Vercel → Deployments → ⋯ → Redeploy.
 Spam protection: each form has a hidden trap field, and a connection can send only a few entries every 10 minutes.
@@ -79,3 +80,33 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 - Image files: `images/opt/art-<page>-1000/1600/2400.webp`.
 - The styles are in mm.css under "INNER PAGE HEROES · PAINTINGS". The page's old photo layer is hidden, not deleted.
 - The 47 weekly Torah pages each show a public-domain painting of their portion: `images/opt/wk-<portion>-1000/1600.webp`. The credit line is `.mm-art-credit` inside `.study-hero`.
+
+## The Bible (`/bible` and clickable references)
+
+- **Translations.** The Tanakh is the JPS TANAKH (1985), CC BY-NC 4.0, from Sefaria's export. The New Testament is the World Messianic Bible (public domain).
+- **Files.** One file per book in `bible/b/<book>.json`, e.g. `bible/b/john.json`. They are built by `tools/bible/build_bible.py`.
+- **Reader.** `bible.html` with `js/bible-reader.js` and `css/bible.css`. Links look like `/bible?b=john&c=3&v=16-18`, or `/bible?ref=John 3:16`.
+- **Clickable references.** `js/bible.js` is on every page and is added by `tools/mm_apply.py`.
+  - It turns references such as "John 3:16", "Deut 6:4-5" or "Psalm 23" into buttons that open the verse.
+  - Weekly cards, where the book and the verses sit in separate boxes, are handled too.
+  - To stop references in one area from becoming buttons, add `data-no-bible` to that area.
+- **Verse numbers.** The JPS Tanakh follows the Hebrew numbering, so a few chapters differ from English Bibles. For example, Malachi 4:5 is JPS 3:23, and many psalm titles count as verse 1.
+  - References in ordinary pages use English numbering and are converted automatically.
+  - Weekly Torah pages already use the JPS numbers.
+  - The rules are in `tools/bible/versification.py` and were checked against both texts. A copy sits in `js/bible.js`.
+
+## Never Again page
+
+- **God's Eye View globe** (`js/godseye.js`, `css/godseye.css`, `data/godseye-wwl2026.json`).
+  - It loads CesiumJS 1.148.1 from jsDelivr only when someone opens it. On large screens it opens when scrolled into view.
+  - Imagery: NASA GIBS. Satellites: CelesTrak, positions worked out with satellite.js.
+  - The night vision, thermal and CRT looks are the shaders of God's Eye View by Bilawal Sidhu, MIT licence, kept with the licence in `js/godseye-sensors.js`.
+- **Data.** Country scores come from the Open Doors World Watch List 2026. Borders are Natural Earth.
+  - Each January, update the scores in `tools/bible/build_gev_data.py` and run it.
+  - Also update the figures in never_again.html: the figures bar, the briefing and the table.
+- **Briefing.** Every figure is listed under Sources at the end of the briefing. Keep it that way when you edit.
+- **Report form.**
+  - Reports post to `/api/report` and are saved in the `incident_reports` table.
+  - They appear in the admin page under "Persecution reports".
+  - The form says nothing is published until checked. Keep it that way.
+- **Prayer wall.** "I will pray this week" is remembered only in the visitor's browser. There are no public counters.

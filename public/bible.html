@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bible | Messianic Realities</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Frank+Ruhl+Libre:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/bible.css?v=202612071">
+    <meta name="description" content="Read the Bible online: the Tanakh in the JPS translation and the New Covenant in the World Messianic Bible. Look up any verse, chapter by chapter.">
+    <link rel="canonical" href="https://messianicrealities.org/bible">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Messianic Realities">
+    <meta property="og:title" content="The Bible | Messianic Realities">
+    <meta property="og:description" content="Read the Bible online: the Tanakh in the JPS translation and the New Covenant in the World Messianic Bible. Look up any verse, chapter by chapter.">
+    <meta property="og:url" content="https://messianicrealities.org/bible">
+    <meta property="og:image" content="https://messianicrealities.org/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#060504">
+    <link rel="stylesheet" href="css/mm.css?v=202612071">
+</head>
+<body data-page="bible" data-no-bible-scan>
+<header class="mmh" id="mmHeader">
+    <div class="mmh-bar">
+        <a class="mmh-brand" href="/" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" srcset="images/brand/seal-64.webp 64w, images/brand/seal-128.webp 128w, images/brand/seal-256.webp 256w" sizes="(max-width: 767px) 40px, 54px" width="54" height="54" alt=""><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+        <nav class="mmh-nav" aria-label="Main">
+            <a href="about_church">About</a>
+            <a href="/#ministries">Ministries</a>
+            <a href="holy_ghost_assembly">Assembly</a>
+            <a href="/#torah">Torah</a>
+            <a href="bible">Bible</a>
+            <a href="/#calendar">Events</a>
+            <a href="items">Store</a>
+        </nav>
+        <div class="mmh-actions">
+            <a class="mmh-live" href="watch"><i aria-hidden="true"></i><span data-mm-live-label>Watch</span></a>
+            <a class="mmh-give" href="giving">Give</a>
+            <button class="mmh-icon mmh-cart is-empty" type="button" aria-label="Cart"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span class="mmh-badge" id="cartCount">0</span></button>
+            <button class="mmh-icon mmh-burger" type="button" data-mm-open aria-controls="mmMenu" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</header>
+<div class="mmm" id="mmMenu" hidden></div>
+
+<main class="bb" id="top">
+    <header class="bb-head">
+        <div class="bb-head-in">
+            <p class="bb-kicker">The Holy Scriptures</p>
+            <h1 class="bb-title"><span id="bbBook">Genesis</span> <span class="bb-title-ch" id="bbChap">1</span></h1>
+            <p class="bb-he" id="bbHe" lang="he" dir="rtl"></p>
+            <p class="bb-sub" id="bbSub">Torah · JPS TANAKH (1985)</p>
+        </div>
+    </header>
+
+    <div class="bb-bar" role="toolbar" aria-label="Bible navigation">
+        <div class="bb-bar-in">
+            <button type="button" class="bb-nav-btn" id="bbPrev" aria-label="Previous chapter"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="bb-pick" id="bbPick" aria-haspopup="dialog" aria-controls="bbPanel">
+                <span id="bbPickText">Genesis 1</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="bb-nav-btn" id="bbNext" aria-label="Next chapter"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            <form class="bb-go" id="bbGo" role="search" autocomplete="off">
+                <label class="mm-sr" for="bbGoInput">Go to a passage</label>
+                <input type="text" id="bbGoInput" placeholder="Go to… e.g. John 3:16" inputmode="text" spellcheck="false">
+                <button type="submit" aria-label="Go"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            </form>
+        </div>
+        <p class="bb-go-msg" id="bbGoMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <article class="bb-text" id="bbText" aria-live="polite" aria-busy="true">
+        <p class="bb-loading">Opening the scroll…</p>
+    </article>
+
+    <nav class="bb-pager" aria-label="Chapters">
+        <a class="bb-pager-link bb-pager-prev" id="bbPagerPrev" href="#"><small>Previous</small><span></span></a>
+        <a class="bb-pager-link bb-pager-next" id="bbPagerNext" href="#"><small>Next</small><span></span></a>
+    </nav>
+
+    <section class="bb-credits" aria-label="About these translations">
+        <p><b>Tanakh</b> (the Hebrew Bible): <em>The JPS TANAKH</em> translation, © 1985, 1999 The Jewish Publication Society, the text printed in <em>The Jewish Study Bible</em>. Used under a <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0</a> license; text from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a>. Chapters and verses follow the Hebrew numbering, so a few places differ from English Bibles (Malachi 4 is JPS Malachi 3:19–24). Letters in the text open the translators’ notes.</p>
+        <p><b>New Covenant</b>: the <em>World Messianic Bible</em>, public domain, from <a href="https://ebible.org/engwmb/" target="_blank" rel="noopener">eBible.org</a>.</p>
+    </section>
+</main>
+
+<div class="bb-panel" id="bbPanel" role="dialog" aria-modal="true" aria-labelledby="bbPanelTitle" hidden>
+    <div class="bb-panel-card">
+        <div class="bb-panel-head">
+            <button type="button" class="bb-panel-back" id="bbPanelBack" hidden><i class="fas fa-arrow-left" aria-hidden="true"></i> Books</button>
+            <h2 id="bbPanelTitle">Choose a book</h2>
+            <button type="button" class="bb-panel-x" id="bbPanelX" aria-label="Close">&times;</button>
+        </div>
+        <div class="bb-panel-body" id="bbPanelBody"></div>
+    </div>
+</div>
+
+<script src="js/bible-reader.js?v=202612071" defer></script>
+<footer class="mmf" id="contact">
+    <div class="mmf-wrap">
+        <div class="mmf-grid">
+            <div class="mmf-brand">
+                <a class="mmh-brand" href="/" aria-label="Messianic Realities — home"><img class="mmh-seal" src="images/brand/seal-128.webp" width="54" height="54" alt="" loading="lazy"><span class="mmh-word"><b>Messianic Realities</b><small>Powered by WHARM</small></span></a>
+                <p>Raising a generation of Spirit-filled believers who will transform nations through the power of the Holy Ghost.</p>
+                <div class="mmf-social">
+                    <a href="https://youtube.com/@messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/messianicmovement" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com/messianicmvmt" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="about_church">About the church</a></li>
+                    <li><a href="/#ministries">Ministries</a></li>
+                    <li><a href="holy_ghost_assembly">Holy Ghost Assembly</a></li>
+                    <li><a href="watch">Watch &amp; sermons</a></li>
+                    <li><a href="/#torah">Weekly Torah</a></li>
+                    <li><a href="bible">The Bible</a></li>
+                    <li><a href="/#calendar">Feasts &amp; events</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Get involved</h2>
+                <ul>
+                    <li><a href="prayer_request">Prayer request</a></li>
+                    <li><a href="giving">Give</a></li>
+                    <li><a href="register">Register / Volunteer</a></li>
+                    <li><a href="ministry_school">Ministry School</a></li>
+                    <li><a href="divine_episodes">Testimonies</a></li>
+                    <li><a href="items">Books &amp; store</a></li>
+                </ul>
+            </div>
+            <div class="mmf-contact-col">
+                <h2>Visit us</h2>
+                <ul class="mmf-contact">
+                    <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Miracle Land, Behind Sunbeth Filling Station, Rafinseyin, Suleja, Niger State</span></li>
+                    <li><i class="fas fa-clock" aria-hidden="true"></i><span>Sundays 8:00 AM, 10:30 AM &amp; 5:00 PM WAT</span></li>
+                    <!-- TODO: replace with the real church phone number and email -->
+                    <li><i class="fas fa-phone" aria-hidden="true"></i><span>+234 (0) 800 123 4567</span></li>
+                    <li><i class="fas fa-envelope" aria-hidden="true"></i><span>info@whgrministry.org</span></li>
+                </ul>
+                <div class="mmf-cta"><a class="mm-btn mm-btn--gold mm-btn--sm" href="register">Join us</a><a class="mm-btn mm-btn--line mm-btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Rafinseyin%2C%20Suleja%2C%20Niger%20State%2C%20Nigeria" target="_blank" rel="noopener">Directions</a></div>
+            </div>
+        </div>
+        <div class="mmf-bottom">
+            <p>&copy; <span data-mm-year>2026</span> Messianic Realities &middot; Powered by WHARM</p>
+            <p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a></p>
+        </div>
+    </div>
+</footer>
+<script src="js/mm.js?v=202612071" defer></script>
+<script src="js/bible.js?v=202612071" defer></script>
+</body>
+</html>

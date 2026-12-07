@@ -9,7 +9,7 @@
 const { Pool } = require('pg');
 const crypto = require('crypto');
 
-const TABLES = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses'];
+const TABLES = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses', 'incident_reports'];
 const PG_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
 
 let pool = null;

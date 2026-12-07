@@ -1,6 +1,6 @@
 /**
  * GET /api/admin/<resource>  (needs the token from /api/admin/login)
- *   summary · registrations · prayer_requests · subscribers · orders · expenses
+ *   summary · registrations · prayer_requests · subscribers · orders · expenses · incident_reports
  *   export?collection=<one of the tables>   → CSV download
  * Query: q, type, status, category, from, to, min, max, sort, order, page, limit
  */
@@ -8,7 +8,7 @@ const db = require('../_lib/db');
 const { send } = require('../_lib/http');
 const { verify } = require('../_lib/auth');
 
-const LISTS = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses'];
+const LISTS = ['registrations', 'prayer_requests', 'subscribers', 'orders', 'expenses', 'incident_reports'];
 const PRIVATE = ['ipHash'];
 
 function strip(r) { const o = { ...r }; PRIVATE.forEach((k) => delete o[k]); return o; }
@@ -17,7 +17,7 @@ function applyFilters(rows, q) {
   let out = rows.slice();
   if (q.from) { const f = new Date(q.from).getTime(); out = out.filter((r) => new Date(r.createdAt).getTime() >= f); }
   if (q.to) { const t = new Date(q.to).getTime() + 86399999; out = out.filter((r) => new Date(r.createdAt).getTime() <= t); }
-  for (const k of ['type', 'status', 'channel', 'category', 'role', 'program', 'event', 'method', 'source']) {
+  for (const k of ['type', 'status', 'channel', 'category', 'role', 'program', 'event', 'method', 'source', 'severity', 'country']) {
     if (q[k]) out = out.filter((r) => String(r[k] || '').toLowerCase() === String(q[k]).toLowerCase());
   }
   if (q.min) out = out.filter((r) => Number(r.amount || 0) >= Number(q.min));
@@ -81,6 +81,7 @@ module.exports = async (req, res) => {
           orders: orders.length, sales: sales.length, donations: donations.length, expenses: expenses.length,
           registrations: await db.count('registrations'), prayer_requests: await db.count('prayer_requests'),
           subscribers: await db.count('subscribers'),
+          incident_reports: await db.count('incident_reports'),
           pendingOrders: orders.filter((o) => o.status === 'pending').length,
           refundedOrders: orders.filter((o) => o.status === 'refunded').length,
         },

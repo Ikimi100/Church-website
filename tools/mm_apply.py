@@ -9,7 +9,7 @@ just refreshes them from the templates below.
 import re, glob, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-VER = '202612036'
+VER = '202612071'
 BRAND = 'Messianic Realities'
 SKIP = {'admin.html'}
 # Change this when the new domain is connected, then run the script again.
@@ -59,6 +59,7 @@ HEADER = '''<header class="mmh" id="mmHeader">
             <a href="/#ministries">Ministries</a>
             <a href="holy_ghost_assembly">Assembly</a>
             <a href="/#torah">Torah</a>
+            <a href="bible">Bible</a>
             <a href="/#calendar">Events</a>
             <a href="items">Store</a>
         </nav>
@@ -93,6 +94,7 @@ FOOTER = '''<footer class="mmf" id="contact">
                     <li><a href="holy_ghost_assembly">Holy Ghost Assembly</a></li>
                     <li><a href="watch">Watch &amp; sermons</a></li>
                     <li><a href="/#torah">Weekly Torah</a></li>
+                    <li><a href="bible">The Bible</a></li>
                     <li><a href="/#calendar">Feasts &amp; events</a></li>
                 </ul>
             </div>
@@ -133,7 +135,8 @@ HEAD_LINKS = (
     '    <meta name="theme-color" content="#060504">\n'
     f'    <link rel="stylesheet" href="css/mm.css?v={VER}">\n'
 )
-SCRIPT = f'<script src="js/mm.js?v={VER}" defer></script>\n'
+SCRIPT = (f'<script src="js/mm.js?v={VER}" defer></script>\n'
+          f'<script src="js/bible.js?v={VER}" defer></script>\n')
 
 
 def ids_in(block):
@@ -153,6 +156,7 @@ def apply(path):
     t = re.sub(r'\s*<script[^>]*site-mobile\.js[^>]*></script>', '', t)
     t = re.sub(r'\s*<link[^>]*css/mm\.css[^>]*>', '', t)
     t = re.sub(r'\s*<script[^>]*js/mm\.js[^>]*></script>', '', t)
+    t = re.sub(r'\s*<script[^>]*js/bible\.js[^>]*></script>', '', t)
 
     # 2. icons / manifest / theme colour: one standard set
     t = re.sub(r'\s*<link[^>]*rel="(?:shortcut )?icon"[^>]*>', '', t)
