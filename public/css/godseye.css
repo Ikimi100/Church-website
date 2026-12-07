@@ -192,6 +192,8 @@
 .gev-group button:focus-visible, .gev-card a:focus-visible, .gev-card button:focus-visible { outline: 2px solid var(--mm-gold); outline-offset: 1px; }
 .gev-credits { position: absolute; z-index: 4; right: 14px; bottom: 60px; max-width: 50%; font-size: 0.6rem; line-height: 1.3; text-align: right; color: rgba(246, 241, 231, 0.45); pointer-events: auto; }
 .gev-credits img { display: inline-block; height: 14px; width: auto; vertical-align: middle; opacity: 0.8; }
+.gev-credits .cesium-widget-credits { position: static; display: block; padding: 0; text-shadow: 0 0 3px #000; font-size: inherit; color: inherit; }
+.gev-stage.is-3d .gev-credits { color: rgba(246, 241, 231, 0.8); }
 .gev-credits a { color: inherit; }
 .gev-credits .cesium-credit-expand-link, .gev-credits .cesium-credit-delimiter { color: inherit; }
 
