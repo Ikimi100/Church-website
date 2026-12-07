@@ -47,8 +47,24 @@
 .gev-reticle::before { left: 0; right: 0; top: 50%; height: 1px; }
 .gev-reticle::after { top: 0; bottom: 0; left: 50%; width: 1px; }
 .gev-stage:not(.is-live) .gev-hud-tr, .gev-stage:not(.is-live) .gev-hud-bl { opacity: 0; }
+.gev-stage:not(.is-live) #gevMode { display: none; }
 
-/* start screen */
+/* start screen, with the light globe behind it */
+.gev-lite { position: absolute; inset: 0; z-index: 0; cursor: grab; touch-action: pan-y; }
+.gev-lite:active { cursor: grabbing; }
+.gev-stage.has-lite .gev-boot { background: none; }
+.gev-stage.has-lite .gev-boot-ring { display: none; }
+.gev-stage.has-lite .gev-boot-in { position: absolute; left: 0; right: 0; bottom: clamp(18px, 4vh, 36px); margin: 0 auto; gap: 10px; pointer-events: none; }
+.gev-stage.has-lite .gev-boot-in > * { pointer-events: auto; }
+.gev-stage.has-lite .gev-boot-status { padding: 6px 12px; border-radius: 8px; background: rgba(3, 3, 4, 0.6); }
+.gev-lite-tip {
+    position: absolute; z-index: 2; max-width: 240px; padding: 8px 11px; border-radius: 8px; pointer-events: none;
+    background: rgba(8, 7, 6, 0.9); border: 1px solid var(--mm-gold-line); color: var(--mm-text); font: 500 0.82rem/1.4 var(--mm-sans);
+}
+.gev-lite-tip b { display: block; font-family: var(--mm-serif); font-size: 1.15rem; font-weight: 600; color: var(--mm-gold-2); }
+.gev-lite-tip small { display: block; margin-top: 2px; font-size: 0.72rem; color: var(--mm-text-3); }
+.gev-lite-tip[hidden] { display: none; }
+
 .gev-boot {
     position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; text-align: center;
     background: radial-gradient(circle at 50% 50%, rgba(8, 20, 34, 0.2) 0%, rgba(2, 3, 5, 0.86) 70%);

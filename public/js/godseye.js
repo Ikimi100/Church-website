@@ -34,6 +34,13 @@
 
     function status(t) { if (els.status) els.status.textContent = t; }
 
+    var dataPromise = null;
+    function getData() {
+        if (!dataPromise) dataPromise = fetch(DATA).then(function (r) { if (!r.ok) throw new Error('data'); return r.json(); })
+            .catch(function (e) { dataPromise = null; throw e; });
+        return dataPromise;
+    }
+
     function loadScript(src) {
         return new Promise(function (ok, fail) {
             var s = document.createElement('script');
@@ -50,13 +57,14 @@
         if (S.started) return;
         S.started = true;
         els.launch.disabled = true;
+        els.launch.textContent = 'Opening\u2026';
         els.boot.classList.add('is-loading');
         status('Loading the globe engine… On a slow connection this can take a minute.');
         window.CESIUM_BASE_URL = CESIUM;
         loadCss(CESIUM + 'Widgets/widgets.css');
         var engine = window.Cesium ? Promise.resolve() : loadScript(CESIUM + 'Cesium.js');
         var sensors = window.GEV_SENSORS ? Promise.resolve() : loadScript('/js/godseye-sensors.js?v=' + V).catch(function () { });
-        var data = fetch(DATA).then(function (r) { if (!r.ok) throw new Error('data'); return r.json(); });
+        var data = getData();
         Promise.all([engine, data, sensors]).then(function (res) {
             status('Reading the World Watch List…');
             S.data = res[1];
@@ -64,6 +72,7 @@
         }).catch(function (e) {
             console.error(e);
             S.started = false;
+            els.launch.innerHTML = launchLabel;
             els.launch.disabled = false;
             els.boot.classList.remove('is-loading');
             status('The globe didn’t load. Check your connection and try again. The full list below has the same figures.');
@@ -128,7 +137,8 @@
         watchVisibility();
 
         els.boot.classList.add('is-done');
-        setTimeout(function () { els.boot.hidden = true; }, 700);
+        setTimeout(function () { els.boot.hidden = true; lite.stop(); }, 700);
+        if (lite.pending) { var p = lite.pending; lite.pending = null; setTimeout(function () { select(p); }, 400); }
         els.controls.hidden = false;
         stage.classList.add('is-live');
         resizeOverlay();
@@ -599,8 +609,188 @@
         setTimeout(resizeOverlay, 120);
     });
 
+
+    /* ------------------------------------------------------------ light globe
+       A small 2D globe drawn from the same data (about 100 KB with the library), shown
+       before the full 3D globe is opened, so the section is alive without the big download. */
+    var launchLabel = els.launch.innerHTML;
+    var lite = { on: false, raf: 0, stop: function () { lite.running = false; cancelAnimationFrame(lite.raf); }, pending: null };
+    function initLite() {
+        if (lite.on || S.started) return;
+        lite.on = true;
+        var lib = (window.d3 && window.d3.geoOrthographic) ? Promise.resolve() : loadScript('/js/vendor/d3-geo.min.js?v=' + V);
+        Promise.all([lib, getData()]).then(function (res) { if (!(S.viewer)) drawLite(res[1]); }).catch(function () { lite.on = false; });
+    }
+
+    function drawLite(data) {
+        var d3 = window.d3;
+        var canvas = document.createElement('canvas');
+        canvas.className = 'gev-lite';
+        canvas.setAttribute('aria-hidden', 'true');
+        els.boot.insertBefore(canvas, els.boot.firstChild);
+        var tip = document.createElement('div');
+        tip.className = 'gev-lite-tip'; tip.hidden = true;
+        els.boot.appendChild(tip);
+        stage.classList.add('has-lite');
+        var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1;
+        var wwl = {}; data.wwl.forEach(function (w) { wwl[w.a3] = w; });
+        var groups = {};
+        data.countries.forEach(function (c) {
+            var g = groups[c.a3] || (groups[c.a3] = { a3: c.a3, n: c.n, lx: c.lx, ly: c.ly, polys: [] });
+            c.g.forEach(function (flat) {
+                var ring = [];
+                for (var i = 0; i < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
+                ring.push(ring[0]);
+                if (d3.geoArea({ type: 'Polygon', coordinates: [ring] }) > 2 * Math.PI) ring.reverse();
+                g.polys.push([ring]);
+            });
+        });
+        var land = [], hot = [];
+        Object.keys(groups).forEach(function (k) {
+            var g = groups[k], f = { type: 'Feature', properties: g, geometry: { type: 'MultiPolygon', coordinates: g.polys } };
+            if (wwl[k]) { f.w = wwl[k]; hot.push(f); } else land.push(f);
+        });
+        var landAll = { type: 'MultiPolygon', coordinates: [].concat.apply([], land.map(function (f) { return f.geometry.coordinates; })) };
+        hot.sort(function (a, b) { return a.w.s - b.w.s; });
+        var proj = d3.geoOrthographic().clipAngle(90).precision(0.7).rotate([-18, -12, 0]);
+        var path = d3.geoPath(proj, ctx), grat = d3.geoGraticule10();
+        var hover = null, last = 0, dragging = null, moved = false;
+
+        function size() {
+            var r = stage.getBoundingClientRect();
+            dpr = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+            canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+            canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+            var phone = W < 768;
+            proj.scale(Math.min(W * (phone ? 0.43 : 0.36), H * 0.36)).translate([W / 2, H * (phone ? 0.42 : 0.43)]);
+        }
+        function colour(score, a) {
+            var t = Math.max(0, Math.min(1, (score - 65) / 32)), A = [212, 165, 55], B = [255, 122, 47], C2 = [255, 45, 60], f, to, k;
+            if (t < 0.5) { f = A; to = B; k = t * 2; } else { f = B; to = C2; k = (t - 0.5) * 2; }
+            return 'rgba(' + Math.round(f[0] + (to[0] - f[0]) * k) + ',' + Math.round(f[1] + (to[1] - f[1]) * k) + ',' + Math.round(f[2] + (to[2] - f[2]) * k) + ',' + a + ')';
+        }
+        function render() {
+            var r = proj.scale(), c = proj.translate();
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+            var glow = ctx.createRadialGradient(c[0], c[1], r * 0.96, c[0], c[1], r * 1.22);
+            glow.addColorStop(0, 'rgba(110, 170, 235, 0.32)'); glow.addColorStop(1, 'rgba(110, 170, 235, 0)');
+            ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(c[0], c[1], r * 1.22, 0, 2 * Math.PI); ctx.fill();
+            var sea = ctx.createRadialGradient(c[0] - r * 0.35, c[1] - r * 0.4, r * 0.1, c[0], c[1], r);
+            sea.addColorStop(0, '#16324f'); sea.addColorStop(1, '#050b14');
+            ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = sea; ctx.fill();
+            ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(240, 210, 122, 0.07)'; ctx.lineWidth = 0.6; ctx.stroke();
+            ctx.beginPath(); path(landAll); ctx.fillStyle = '#25231e'; ctx.fill();
+            ctx.strokeStyle = 'rgba(240, 210, 122, 0.2)'; ctx.lineWidth = 0.5; ctx.stroke();
+            hot.forEach(function (f) {
+                ctx.beginPath(); path(f);
+                ctx.fillStyle = colour(f.w.s, f === hover ? 1 : 0.82); ctx.fill();
+                ctx.strokeStyle = f === hover ? 'rgba(255, 245, 220, 0.95)' : 'rgba(255, 225, 170, 0.45)';
+                ctx.lineWidth = f === hover ? 1.4 : 0.6; ctx.stroke();
+            });
+            var shade = ctx.createRadialGradient(c[0] - r * 0.3, c[1] - r * 0.35, r * 0.2, c[0], c[1], r);
+            shade.addColorStop(0, 'rgba(255,255,255,0.06)'); shade.addColorStop(0.7, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,0.45)');
+            ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = shade; ctx.fill();
+            ctx.strokeStyle = 'rgba(240, 210, 122, 0.35)'; ctx.lineWidth = 1; ctx.stroke();
+            // the ten worst countries, marked like targets
+            var centre = proj.invert(c);
+            ctx.font = "500 10.5px 'Space Grotesk', system-ui, sans-serif"; ctx.textBaseline = 'middle';
+            var boxes = [];
+            hot.slice().sort(function (a, b) { return (a === hover ? -1 : a.w.r) - (b === hover ? -1 : b.w.r); }).forEach(function (f) {
+                var w = f.w; if (w.r > 10 && f !== hover) return;
+                var p = [f.properties.lx, f.properties.ly];
+                if (d3.geoDistance(p, centre) > Math.PI / 2 - 0.08) return;
+                var xy = proj(p), s = f === hover ? 9 : 6;
+                ctx.strokeStyle = w.s >= 81 ? 'rgba(255, 110, 110, 0.95)' : 'rgba(240, 210, 122, 0.95)'; ctx.lineWidth = 1;
+                ctx.beginPath();
+                var l = s * 0.55, x = xy[0], y = xy[1];
+                ctx.moveTo(x - s, y - s + l); ctx.lineTo(x - s, y - s); ctx.lineTo(x - s + l, y - s);
+                ctx.moveTo(x + s - l, y - s); ctx.lineTo(x + s, y - s); ctx.lineTo(x + s, y - s + l);
+                ctx.moveTo(x + s, y + s - l); ctx.lineTo(x + s, y + s); ctx.lineTo(x + s - l, y + s);
+                ctx.moveTo(x - s + l, y + s); ctx.lineTo(x - s, y + s); ctx.lineTo(x - s, y + s - l);
+                ctx.stroke();
+                var label = (w.r < 10 ? '0' : '') + w.r + ' ' + w.n.toUpperCase();
+                var tw = ctx.measureText(label).width, bx = [x + s + 4, y - 7, x + s + 10 + tw, y + 7];
+                if (boxes.some(function (o) { return bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]; })) return;
+                boxes.push(bx);
+                ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(x + s + 4, y - 7, tw + 6, 14);
+                ctx.fillStyle = w.s >= 81 ? '#ff8a8a' : '#f0d27a'; ctx.fillText(label, x + s + 7, y);
+            });
+        }
+        function frame(t) {
+            if (!lite.running) return;
+            lite.raf = requestAnimationFrame(frame);
+            if (t - last < 33) return;
+            var dt = last ? Math.min(0.1, (t - last) / 1000) : 0; last = t;
+            if (!dragging && !reduceMotion) { var rr = proj.rotate(); proj.rotate([rr[0] + 5 * dt, rr[1], 0]); }
+            render();
+        }
+        function countryAt(e) {
+            var b = canvas.getBoundingClientRect(), ll = proj.invert([e.clientX - b.left, e.clientY - b.top]);
+            if (!ll || d3.geoDistance(ll, proj.invert(proj.translate())) > Math.PI / 2) return null;
+            for (var i = hot.length - 1; i >= 0; i--) if (d3.geoContains(hot[i], ll)) return hot[i];
+            return null;
+        }
+        function showTip(f, e) {
+            if (!f) { tip.hidden = true; return; }
+            var b = stage.getBoundingClientRect(), w = f.w;
+            tip.innerHTML = '<b>' + esc(w.n) + '</b> No. ' + w.r + ' · ' + w.s + '/100<small>' + (coarse ? 'Tap again' : 'Click') + ' to open it in the full 3D view</small>';
+            tip.hidden = false;
+            var x = Math.min(b.width - tip.offsetWidth - 8, Math.max(8, e.clientX - b.left + 14));
+            var y = Math.min(b.height - tip.offsetHeight - 8, Math.max(8, e.clientY - b.top + 14));
+            tip.style.left = x + 'px'; tip.style.top = y + 'px';
+        }
+        canvas.addEventListener('pointerdown', function (e) {
+            dragging = { x: e.clientX, y: e.clientY, r: proj.rotate() }; moved = false;
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) { }
+        });
+        canvas.addEventListener('pointermove', function (e) {
+            if (dragging) {
+                var dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
+                if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+                var k = 0.35 * 250 / proj.scale();
+                proj.rotate([dragging.r[0] + dx * k, Math.max(-70, Math.min(70, dragging.r[1] - dy * k)), 0]);
+                if (reduceMotion) render();
+                return;
+            }
+            if (e.pointerType === 'mouse') {
+                var f = countryAt(e);
+                if (f !== hover) { hover = f; canvas.style.cursor = f ? 'pointer' : 'grab'; if (reduceMotion) render(); }
+                showTip(f, e);
+            }
+        });
+        function up(e) {
+            if (!dragging) return;
+            var wasDrag = moved; dragging = null;
+            if (wasDrag) return;
+            var f = countryAt(e);
+            if (!f) { hover = null; showTip(null); return; }
+            if (e.pointerType !== 'mouse' && hover !== f) { hover = f; showTip(f, e); if (reduceMotion) render(); return; }
+            lite.pending = f.properties.a3;
+            showTip(null);
+            start();
+        }
+        canvas.addEventListener('pointerup', up);
+        canvas.addEventListener('pointercancel', function () { dragging = null; });
+        canvas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !dragging) { hover = null; showTip(null); } });
+        size(); render();
+        if (window.ResizeObserver) new ResizeObserver(function () { size(); render(); }).observe(stage);
+        lite.running = true;
+        lite.raf = requestAnimationFrame(frame);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+            if (S.viewer) return;
+            if (en[0].isIntersecting) { if (!lite.running) { lite.running = true; last = 0; lite.raf = requestAnimationFrame(frame); } }
+            else lite.stop();
+        }).observe(stage);
+    }
+
     /* ---------------------------------------------------------------- launch */
     els.launch.addEventListener('click', start);
+    // the light globe loads when the section comes near
+    if ('IntersectionObserver' in window) {
+        var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { near.disconnect(); initLite(); } }, { rootMargin: '600px 0px' });
+        near.observe(stage);
+    } else initLite();
     // The globe only downloads when someone asks for it: data is expensive for many of our visitors.
     window.GEV = { start: start, select: function (a3) { select(a3); }, state: S };
 })();
