@@ -950,6 +950,14 @@
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
     <link rel="stylesheet" href="css/mm.css?v=202612071">
+    <style>
+        /* photo to come: an empty frame with initials (real photos will replace these) */
+        .mm-blank { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit;
+            background: radial-gradient(circle at 32% 26%, rgba(212,175,55,0.14), rgba(255,255,255,0.025) 62%), #13110e;
+            color: rgba(232,199,102,0.85); font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: lining-nums; user-select: none; }
+        .testimonial-avatar .mm-blank { border-radius: 50%; font-size: 2rem; }
+        .faculty-image .mm-blank { font-size: clamp(2.8rem, 6vw, 4.2rem); }
+    </style>
 </head>
 <body data-page="ministry_school">
     <!-- Film Grain Overlay -->
@@ -1240,7 +1248,7 @@
             </div>
             <div class="faculty-card">
                 <div class="faculty-image">
-                    <img src="images/opt/testimonial-david.webp" alt="David Okonkwo" loading="lazy" decoding="async">
+                    <span class="mm-blank" aria-hidden="true">DO</span>
                 </div>
                 <div class="faculty-info">
                     <h4>David Okonkwo</h4>
@@ -1250,7 +1258,7 @@
             </div>
             <div class="faculty-card">
                 <div class="faculty-image">
-                    <img src="images/opt/hero-worship.webp" alt="Rev. Michael Thompson" loading="lazy" decoding="async">
+                    <span class="mm-blank" aria-hidden="true">MT</span>
                 </div>
                 <div class="faculty-info">
                     <h4>Rev. Michael Thompson</h4>
@@ -1332,7 +1340,7 @@
         <div class="testimonial-carousel">
             <div class="testimonial-slide active">
                 <div class="testimonial-avatar">
-                    <img src="images/opt/testimonial-michael.webp" alt="Student Testimony" loading="lazy" decoding="async">
+                    <span class="mm-blank" aria-hidden="true">SA</span>
                 </div>
                 <p class="testimonial-text">"The Ministry School didn't just teach me theology—it ignited a fire in my bones. I entered as a confused believer and graduated as a confident minister ready to plant churches across Africa."</p>
                 <div class="testimonial-author">Samuel Adeyemi</div>
@@ -1341,7 +1349,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/opt/testimonial-sarah.webp" alt="Student Testimony" loading="lazy" decoding="async">
+                    <span class="mm-blank" aria-hidden="true">GE</span>
                 </div>
                 <p class="testimonial-text">"The depth of teaching on the Holy Ghost and the Messianic revelation transformed my understanding of Scripture. I now lead a thriving congregation with confidence and power."</p>
                 <div class="testimonial-author">Grace Emmanuel</div>
@@ -1350,7 +1358,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/opt/testimonial-david.webp" alt="Student Testimony" loading="lazy" decoding="async">
+                    <span class="mm-blank" aria-hidden="true">DO</span>
                 </div>
                 <p class="testimonial-text">"From the first day, I knew this was not an ordinary Bible school. The combination of rigorous academics and Spirit-filled impartation created an atmosphere where destinies are shaped."</p>
                 <div class="testimonial-author">Daniel Okafor</div>

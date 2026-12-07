@@ -31,6 +31,14 @@
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#060504">
     <link rel="stylesheet" href="css/mm.css?v=202612071">
+    <style>
+        /* photo to come: an empty frame with initials (real photos will replace these) */
+        .mm-blank { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit;
+            background: radial-gradient(circle at 32% 26%, rgba(212,175,55,0.14), rgba(255,255,255,0.025) 62%), #13110e;
+            color: rgba(232,199,102,0.85); font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: lining-nums; user-select: none; }
+        .testimonial-avatar .mm-blank { border-radius: 50%; font-size: 2rem; }
+        .faculty-image .mm-blank { font-size: clamp(2.8rem, 6vw, 4.2rem); }
+    </style>
 </head>
 <body data-page="index">
     <!-- Film Grain Overlay -->
@@ -566,7 +574,7 @@
         <div class="testimonial-carousel">
             <div class="testimonial-slide active">
                 <div class="testimonial-avatar">
-                    <img src="images/opt/testimonial-michael.webp" alt="Michael Thompson" loading="lazy" decoding="async">
+                    <img src="images/opt/testimonial-michael.webp" alt="Pastor John James" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"After attending the Holy Ghost Assembly, my life was completely transformed. I was delivered from a 10-year addiction and now serve in the ministry full-time. The power of God is real here!"</p>
                 <div class="testimonial-author">Pst.John James</div>
@@ -575,7 +583,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/opt/testimonial-sarah.webp" alt="Sarah Chen" loading="lazy" decoding="async">
+                    <img src="images/opt/testimonial-sarah.webp" alt="Pastor Mrs. Joice James" loading="lazy" decoding="async">
                 </div>
                 <p class="testimonial-text">"The teaching on divine regeneration opened my eyes to my true identity in Christ. I went from depression to destiny, from pain to purpose. This ministry saved my life."</p>
                 <div class="testimonial-author">Pst. Mrs. Joice James</div>
@@ -584,7 +592,7 @@
 
             <div class="testimonial-slide">
                 <div class="testimonial-avatar">
-                    <img src="images/opt/testimonial-david.webp" alt="David Okonkwo" loading="lazy" decoding="async">
+                    <span class="mm-blank" aria-hidden="true">DO</span>
                 </div>
                 <p class="testimonial-text">"I received a miracle healing during the online service. Doctors said it was impossible, but with God all things are possible! I am forever grateful for this ministry."</p>
                 <div class="testimonial-author">David Okonkwo</div>
