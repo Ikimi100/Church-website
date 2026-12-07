@@ -177,6 +177,22 @@
 .gev-filter button { flex: none; height: 30px; padding: 0 10px; border-radius: 7px; border: 0; background: rgba(212, 175, 55, 0.2); color: var(--mm-gold-2); font: 600 0.78rem var(--mm-sans); cursor: pointer; }
 .gev-filter button:focus-visible { outline: 2px solid var(--mm-gold); outline-offset: 1px; }
 .gev-stage.has-filter .gev-hint { top: 104px; }
+.gev-goto { position: absolute; z-index: 8; left: 50%; top: 58px; transform: translateX(-50%); width: min(30rem, calc(100% - 24px)); margin: 0; padding: 12px 12px 10px; border-radius: 12px; background: rgba(6, 5, 4, 0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--mm-gold-line); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); font-family: var(--mm-sans); }
+.gev-goto[hidden] { display: none; }
+.gev-goto label { display: block; margin: 0 0 6px; font-size: 0.82rem; font-weight: 600; color: var(--mm-text); }
+.gev-goto-row { display: flex; gap: 6px; }
+.gev-goto input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid rgba(246, 241, 231, 0.18); background: rgba(246, 241, 231, 0.05); color: var(--mm-text); font: 500 0.95rem var(--mm-sans); font-variant-numeric: tabular-nums; }
+.gev-goto input:focus { outline: 2px solid var(--mm-gold); outline-offset: 0; }
+.gev-goto button { flex: none; height: 40px; border-radius: 9px; border: 0; cursor: pointer; font: 600 0.86rem var(--mm-sans); }
+.gev-goto button[type="submit"] { padding: 0 16px; background: var(--mm-gold); color: #120f08; }
+.gev-goto .gev-goto-x { width: 40px; background: rgba(246, 241, 231, 0.08); color: var(--mm-text-2); font-size: 1.2rem; }
+.gev-goto button:focus-visible { outline: 2px solid var(--mm-gold); outline-offset: 1px; }
+.gev-goto-help { margin: 8px 0 0; font-size: 0.74rem; line-height: 1.45; color: var(--mm-text-3); }
+.gev-goto-err { margin: 6px 0 0; font-size: 0.78rem; color: #ff9a8a; }
+.gev-goto-err:empty { display: none; }
+.gev-stage.has-goto .gev-hint, .gev-stage.has-goto .gev-filter { display: none; }
+.gev-stage.has-goto .gev-globe canvas { cursor: crosshair; }
+.gev-card-note button { margin-left: 4px; padding: 0; border: 0; background: none; color: var(--mm-gold-2); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 
 /* controls */
 .gev-controls { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -239,6 +255,9 @@ html.gev-lock, html.gev-lock body { overflow: hidden; }
     .gev-stage.is-3d.has-card .gev-credits { display: block; bottom: auto; top: 64px; right: 12px; }
     .gev-hint { top: 70px; }
     .gev-filter { top: 64px; }
+    .gev-goto { top: 64px; }
+    .gev-stage.has-goto .gev-card { display: none; }
+    .gev-goto-help { font-size: 0.7rem; }
     .gev-stage.has-filter .gev-hint { top: 110px; }
 }
 @media (prefers-reduced-motion: reduce) { .gev-boot-ring::after { animation: none; } }

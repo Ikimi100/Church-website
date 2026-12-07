@@ -233,6 +233,9 @@
         }));
     }
 
+    /* a country's resting colour: flat while the Nigeria map or a marked position is shown inside it */
+    function rest(a3) { return (S.ngOn && a3 === 'NGA') || (G.lowered && G.lowered === a3) ? 0 : 0.42; }
+
     function paint(a3, alpha) {
         var C = S.C, w = S.byA3[a3]; if (!w || !S.prisms || !S.prisms.ready) return;
         (S.prismIds[a3] || []).forEach(function (id) {
@@ -271,10 +274,11 @@
     /* ------------------------------------------------------------- selection */
     function select(a3, opts) {
         opts = opts || {};
-        if (a3 && a3.indexOf('ev:') === 0) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, 0.42); S.sel = a3; renderEvent(a3.slice(3), opts); return; }
-        if (a3 && a3.indexOf('st:') === 0) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, 0.42); S.sel = a3; renderState(a3.slice(3)); return; }
+        if (a3 && a3.indexOf('ev:') === 0) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, rest(S.sel)); S.sel = a3; renderEvent(a3.slice(3), opts); return; }
+        if (a3 && a3.indexOf('st:') === 0) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, rest(S.sel)); S.sel = a3; renderState(a3.slice(3)); return; }
+        if (a3 === 'pt:here' && G.pt) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, rest(S.sel)); S.sel = a3; renderPoint(); return; }
         var w = S.byA3[a3];
-        if (S.sel && S.sel !== a3 && S.sel.indexOf(':') < 0) paint(S.sel, 0.42);
+        if (S.sel && S.sel !== a3 && S.sel.indexOf(':') < 0) paint(S.sel, rest(S.sel));
         if (!w) { S.sel = null; els.card.hidden = true; stage.classList.remove('has-card'); return; }
         S.sel = a3;
         paint(a3, 0.85);
@@ -373,6 +377,7 @@
         });
         drawNigeriaLabels(occ, dx, dy, height);
         drawEvents(occ, dx, dy, now, ground);
+        drawPoint(occ, dx, dy, now, ground);
         if (S.satPts && S.satPts.show && S.satLabels) S.satLabels.forEach(function (sl) {
             if (!sl.pos || !occ.isPointVisible(sl.pos)) return;
             var p = C.SceneTransforms.worldToWindowCoordinates(scene, sl.pos); if (!p) return;
@@ -417,15 +422,16 @@
         var C = S.C, h = new C.ScreenSpaceEventHandler(S.viewer.scene.canvas);
         h.setInputAction(function (e) {
             stopTour();
+            if (G.open) { pickSpot(e.position); return; }
             var a3 = pickAt(e.position);
             if (a3) select(a3); else if (S.sel) select(null);
         }, C.ScreenSpaceEventType.LEFT_CLICK);
         if (!coarse) h.setInputAction(function (e) {
             var a3 = pickAt(e.endPosition);
             if (a3 !== S.hover) {
-                if (S.hover && S.hover !== S.sel && S.hover.indexOf(':') < 0) paint(S.hover, S.ngOn && S.hover === 'NGA' ? 0 : 0.42);
+                if (S.hover && S.hover !== S.sel && S.hover.indexOf(':') < 0) paint(S.hover, rest(S.hover));
                 S.hover = a3;
-                if (a3 && a3 !== S.sel && a3.indexOf(':') < 0 && !(S.ngOn && a3 === 'NGA')) paint(a3, 0.7);
+                if (a3 && a3 !== S.sel && a3.indexOf(':') < 0 && rest(a3) !== 0) paint(a3, 0.7);
                 S.viewer.scene.canvas.style.cursor = a3 ? 'pointer' : '';
             }
         }, C.ScreenSpaceEventType.MOUSE_MOVE);
@@ -441,12 +447,15 @@
             b.addEventListener('click', function () { toggleLayer(b.getAttribute('data-layer'), b); });
         });
         els.tour.addEventListener('click', function () { if (S.tour) stopTour(); else startTour(); });
-        els.reset.addEventListener('click', function () { stopTour(); select(null); if (S.ngOn) nigeria(false); if (D3.on) set3D(false, true); homeView(); });
+        els.reset.addEventListener('click', function () { stopTour(); select(null); clearPoint(); if (S.ngOn) nigeria(false); if (D3.on) set3D(false, true); homeView(); });
         buildTimeline();
         var ngBtn = document.getElementById('gevNigeria');
         if (ngBtn) ngBtn.addEventListener('click', function () { stopTour(); nigeria(!S.ngOn); });
+        var goBtn = document.getElementById('gevGoto');
+        if (goBtn) goBtn.addEventListener('click', function () { stopTour(); gotoPanel(!G.open); });
         els.full.addEventListener('click', toggleFull);
         document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && G.open) { gotoPanel(false); return; }
             if (e.key === 'Escape' && stage.classList.contains('is-max')) setMax(false);
         });
     }
@@ -565,7 +574,7 @@
     }
 
     /* ------------------------------------------------------- Nigeria close-up */
-    function nigeria(on) {
+    function nigeria(on, noFly) {
         var btn = document.getElementById('gevNigeria'), C = S.C;
         S.ngOn = on;
         if (btn) { btn.setAttribute('aria-pressed', String(on)); }
@@ -579,6 +588,7 @@
         }
         var go = function () {
             S.ng.fill.show = S.ng.states.show = true;
+            if (noFly) return;
             S.viewer.camera.flyTo({
                 destination: C.Cartesian3.fromDegrees(8.6, stage.clientWidth < 768 ? -1.2 : 1.2, stage.clientWidth < 768 ? 1900000 : 1350000),
                 orientation: { heading: 0, pitch: C.Math.toRadians(-55), roll: 0 },
@@ -587,7 +597,7 @@
         };
         if (S.ng) { go(); return; }
         if (btn) btn.textContent = 'Loading Nigeria…';
-        fetch(NIGERIA).then(function (r) { return r.json(); }).then(function (d) {
+        getNigeria().then(function (d) {
             buildNigeria(d);
             if (btn) btn.textContent = 'Nigeria close-up';
             if (S.ngOn) go();
@@ -600,6 +610,13 @@
         if (/^(fct|abuja|federal capital territory|abuja federal capital territory|abuja fct)$/.test(k)) return 'fct';
         if (k === 'nassarawa') return 'nasarawa';
         return k;
+    }
+
+    var ngPromise = null;
+    function getNigeria() {
+        if (!ngPromise) ngPromise = fetch(NIGERIA).then(function (r) { if (!r.ok) throw new Error('ng'); return r.json(); })
+            .catch(function (e) { ngPromise = null; throw e; });
+        return ngPromise;
     }
 
     function buildNigeria(d) {
@@ -816,6 +833,242 @@
                 complete: function () { if (!D3.city || D3.fallback) return; hint('', 0); }
             });
         });
+    }
+
+    /* ------------------------------------------------------ go to coordinates
+       Type or paste a position (decimal, degrees-minutes-seconds, or a Google Maps link), or
+       tap the globe while the box is open. The globe flies there, marks it, and says which
+       country (and in Nigeria which state and LGA) it is in and which archived attacks are near. */
+    var G = { open: false, el: null, pt: null };
+
+    function fmtLat(v) { return Math.abs(v).toFixed(4) + '° ' + (v >= 0 ? 'N' : 'S'); }
+    function fmtLon(v) { return Math.abs(v).toFixed(4) + '° ' + (v >= 0 ? 'E' : 'W'); }
+
+    function parseCoords(raw) {
+        var t = String(raw || '').trim();
+        if (!t) return { error: 'Type a latitude and a longitude, for example 9.0765, 7.3986.' };
+        var m = /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/.exec(t) ||
+            /[?&](?:q|query|ll|center)=(-?\d+(?:\.\d+)?)(?:,|%2C)\s*(-?\d+(?:\.\d+)?)/i.exec(t) ||
+            /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(t);
+        if (m) return check(+m[1], +m[2], false);
+        var u = t.toUpperCase().replace(/NORTH/g, 'N').replace(/SOUTH/g, 'S').replace(/EAST/g, 'E').replace(/WEST/g, 'W')
+            .replace(/[A-Z]{2,}/g, ' ').replace(/(\d),(\d)/g, function (x, a, b) { return a + ', ' + b; });
+        var toks = [], re = /(-?\d+(?:\.\d+)?)|([NSEW])(?![A-Z])/g, k;
+        while ((k = re.exec(u))) toks.push(k[1] != null ? { n: parseFloat(k[1]) } : { h: k[2] });
+        var nums = toks.filter(function (x) { return 'n' in x; }), hs = toks.filter(function (x) { return x.h; });
+        var groups = [], hems = [];
+        if (hs.length === 2) {
+            var after = 'n' in toks[0];   // "9 4 35 N 7 23 55 E" or "N 9 4 35 E 7 23 55"
+            var cur = [];
+            toks.forEach(function (x) {
+                if (x.h) {
+                    if (after) { groups.push(cur); hems.push(x.h); cur = []; }
+                    else { if (cur.length || groups.length) groups.push(cur); hems.push(x.h); cur = []; }
+                } else cur.push(x.n);
+            });
+            if (!after) groups.push(cur);
+            groups = groups.filter(function (g) { return g.length; });
+        } else if (!hs.length) {
+            var half = nums.length / 2;
+            if ([1, 2, 3].indexOf(half) < 0) return { error: 'I couldn’t read that. Try latitude, then longitude: 9.0765, 7.3986.' };
+            groups = [nums.slice(0, half).map(function (x) { return x.n; }), nums.slice(half).map(function (x) { return x.n; })];
+        } else return { error: 'I couldn’t read that. Give both letters (9.08 N, 7.40 E) or neither (9.08, 7.40).' };
+        if (groups.length !== 2 || groups.some(function (g) { return g.length < 1 || g.length > 3; })) return { error: 'I couldn’t read that. Try latitude, then longitude: 9.0765, 7.3986.' };
+        var val = groups.map(function (g) {
+            var d = g[0], sign = d < 0 || Object.is(d, -0) ? -1 : 1;
+            if (g.slice(1).some(function (x) { return x < 0 || x >= 60; })) return NaN;
+            return sign * (Math.abs(d) + (g[1] || 0) / 60 + (g[2] || 0) / 3600);
+        });
+        if (val.some(isNaN)) return { error: 'Minutes and seconds must be under 60.' };
+        if (hems.length === 2) {
+            var latI = /[NS]/.test(hems[0]) ? 0 : 1, lonI = 1 - latI;
+            if (/[NS]/.test(hems[latI]) === false || /[EW]/.test(hems[lonI]) === false) return { error: 'Use one of N or S, and one of E or W.' };
+            var la = Math.abs(val[latI]) * (hems[latI] === 'S' ? -1 : 1), lo = Math.abs(val[lonI]) * (hems[lonI] === 'W' ? -1 : 1);
+            return check(la, lo, false);
+        }
+        return check(val[0], val[1], true);
+    }
+    function check(lat, lon, mayswap) {
+        var swapped = false;
+        if (mayswap && Math.abs(lat) > 90 && Math.abs(lon) <= 90) { var t = lat; lat = lon; lon = t; swapped = true; }
+        if (!(Math.abs(lat) <= 90)) return { error: 'Latitude must be between −90 and 90.' };
+        if (!(Math.abs(lon) <= 180)) return { error: 'Longitude must be between −180 and 180.' };
+        return { lat: lat, lon: lon, swapped: swapped };
+    }
+
+    function gotoPanel(on) {
+        var btn = document.getElementById('gevGoto');
+        if (!G.el) {
+            G.el = document.createElement('form');
+            G.el.className = 'gev-goto'; G.el.hidden = true; G.el.setAttribute('novalidate', '');
+            G.el.innerHTML = '<label for="gevGotoIn">Go to a position</label>' +
+                '<div class="gev-goto-row"><input id="gevGotoIn" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="e.g. 9.0765, 7.3986">' +
+                '<button type="submit">Go</button><button type="button" class="gev-goto-x" aria-label="Close">×</button></div>' +
+                '<p class="gev-goto-help">Latitude, then longitude. Decimals, degrees (9°04′35″N 7°23′55″E) or a Google Maps link all work. Or tap the globe to pick a spot.</p>' +
+                '<p class="gev-goto-err" role="alert"></p>';
+            stage.appendChild(G.el);
+            G.el.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                var r = parseCoords(G.el.querySelector('input').value), err = G.el.querySelector('.gev-goto-err');
+                if (r.error) { err.textContent = r.error; return; }
+                err.textContent = '';
+                setPoint(r.lat, r.lon, { swapped: r.swapped });
+                gotoPanel(false);
+            });
+            G.el.querySelector('.gev-goto-x').addEventListener('click', function () { gotoPanel(false); });
+        }
+        G.open = on;
+        G.el.hidden = !on;
+        stage.classList.toggle('has-goto', on);
+        if (btn) btn.setAttribute('aria-pressed', String(on));
+        if (on) {
+            var inp = G.el.querySelector('input');
+            if (G.pt && !inp.value) inp.value = G.pt.lat.toFixed(5) + ', ' + G.pt.lon.toFixed(5);
+            if (!coarse) setTimeout(function () { inp.focus(); inp.select(); }, 30);
+        }
+    }
+
+    /* tap the globe (or a 3D city) while the box is open */
+    function pickSpot(pos) {
+        var C = S.C, scene = S.viewer.scene, cart = null;
+        if (!scene.globe.show && scene.pickPositionSupported) { try { cart = scene.pickPosition(pos); } catch (e) { } }
+        if (!cart && scene.globe.show) cart = scene.globe.pick(S.viewer.camera.getPickRay(pos), scene);
+        if (!cart) cart = S.viewer.camera.pickEllipsoid(pos, C.Ellipsoid.WGS84);
+        if (!cart) return;
+        var c = C.Cartographic.fromCartesian(cart), lat = C.Math.toDegrees(c.latitude), lon = C.Math.toDegrees(c.longitude);
+        G.el.querySelector('input').value = lat.toFixed(5) + ', ' + lon.toFixed(5);
+        G.el.querySelector('.gev-goto-err').textContent = '';
+        setPoint(lat, lon, { fly: false });
+    }
+
+    function setPoint(lat, lon, opts) {
+        var C = S.C;
+        opts = opts || {};
+        G.pt = { lat: lat, lon: lon, swapped: !!opts.swapped, pos: C.Cartesian3.fromDegrees(lon, lat, 0), gh: null, gpos: null, where: null };
+        G.pt.where = whereIs(lat, lon);
+        lowerFor(G.pt.where.a3);
+        if (D3.terrain) D3.terrain.then(function (tp) {
+            if (!tp || !G.pt || G.pt.lat !== lat) return null;
+            return C.sampleTerrainMostDetailed(tp, [C.Cartographic.fromDegrees(lon, lat)]).then(function (r) { if (G.pt && G.pt.lat === lat) { G.pt.gh = r[0].height || 0; G.pt.gpos = null; } });
+        }).catch(function () { });
+        select('pt:here');
+        if (opts.fly === false) return;
+        if (D3.on) { flyLow(lon, lat); return; }
+        var phone = stage.clientWidth < 768;
+        S.viewer.camera.flyTo({
+            destination: C.Cartesian3.fromDegrees(lon + (phone ? 0 : 1.6), lat - (phone ? 3.6 : 2.9), 520000),
+            orientation: { heading: 0, pitch: C.Math.toRadians(-58), roll: 0 },
+            duration: reduceMotion ? 0 : 2.4
+        });
+    }
+
+    /* flatten the raised block of the country the position is in, so the view isn't inside it;
+       in Nigeria, show the state and LGA map instead */
+    function lowerFor(a3) {
+        var prev = G.lowered;
+        G.lowered = a3 && a3 !== 'NGA' && S.byA3[a3] ? a3 : null;
+        if (prev && prev !== G.lowered) { (S.topLines[prev] || []).forEach(function (l) { l.show = true; }); paint(prev, S.sel === prev ? 0.85 : rest(prev)); }
+        if (G.lowered) { (S.topLines[G.lowered] || []).forEach(function (l) { l.show = false; }); paint(G.lowered, 0); }
+        if (a3 === 'NGA' && !S.ngOn) nigeria(true, true);
+    }
+
+    function clearPoint() {
+        G.pt = null;
+        lowerFor(null);
+        if (S.sel === 'pt:here') select(null);
+        if (G.el) G.el.querySelector('input').value = '';
+    }
+
+    function inRing(lon, lat, r) {
+        var inside = false;
+        for (var i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+            var xi = r[i], yi = r[i + 1], xj = r[j], yj = r[j + 1];
+            if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+    }
+    function inShape(lon, lat, rings) { var n = 0; rings.forEach(function (r) { if (inRing(lon, lat, r)) n++; }); return n % 2 === 1; }
+
+    function whereIs(lat, lon) {
+        var country = null;
+        Object.keys(S.shapes).some(function (k) { if (inShape(lon, lat, S.shapes[k].g)) { country = S.shapes[k]; return true; } return false; });
+        var out = { a3: country ? country.a3 : null, name: country ? country.n : null, state: null, lga: null };
+        if (out.a3 === 'NGA') getNigeria().then(function (d) {
+            if (!G.pt || G.pt.where !== out) return;
+            d.lgas.some(function (l) { if (inShape(lon, lat, l.g)) { out.lga = l.n; out.state = l.s; return true; } return false; });
+            if (!out.state) d.states.some(function (st) { if (inShape(lon, lat, st.g)) { out.state = st.n; return true; } return false; });
+            if (S.sel === 'pt:here') renderPoint();
+        }).catch(function () { });
+        return out;
+    }
+
+    function kmBetween(a, b, c, d) {
+        var R = 6371, r = Math.PI / 180, dl = (c - a) * r, dn = (d - b) * r;
+        var h = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
+    function renderPoint() {
+        var p = G.pt; if (!p) return;
+        var w = p.where || {}, wl = w.a3 && S.byA3[w.a3];
+        var place = w.name ? esc(w.name) + (w.state ? ' · ' + esc(w.state.replace('Abuja Federal Capital Territory', 'FCT')) + (w.lga ? ' · ' + esc(w.lga) + ' LGA' : '') : '') : 'Open sea, or outside any country’s borders';
+        var near = S.events.map(function (e) { return { e: e, km: kmBetween(p.lat, p.lon, e.ll[1], e.ll[0]) }; })
+            .filter(function (x) { return x.km <= 150; }).sort(function (a, b) { return a.km - b.km; }).slice(0, 5);
+        els.cardIn.innerHTML =
+            '<p class="gev-card-rank">Marked position</p>' +
+            '<h3 class="gev-card-name gev-card-name--ev" id="gevCardName">' + fmtLat(p.lat) + ', ' + fmtLon(p.lon) + '</h3>' +
+            '<p class="gev-card-level">' + place + '</p>' +
+            (p.swapped ? '<p class="gev-card-note">The first number was over 90, so I read it as longitude, then latitude.</p>' : '') +
+            (wl ? '<p class="gev-card-note">' + esc(wl.n) + ' is No. ' + wl.r + ' of 50 on the World Watch List 2026, with a score of ' + wl.s + '. <button type="button" class="gev-pt-country">See ' + esc(wl.n) + '</button></p>' : '') +
+            (near.length
+                ? '<p class="gev-ev-toll">Archived attacks within 150 km</p><ul class="gev-ev-list">' + near.map(function (x) {
+                    return '<li><button type="button" data-ev="' + esc(x.e.id) + '"><b>' + (x.km < 10 ? x.km.toFixed(1) : Math.round(x.km)) + ' km · ' + fmtDate(x.e.d) + '</b> ' + esc(x.e.t) + '</button></li>';
+                }).join('') + '</ul>'
+                : '<p class="gev-card-note">No attacks in the archive within 150 km of here.</p>') +
+            '<p class="gev-card-acts">' + (S.ion ? '<button type="button" class="gev-pt-3d">See it in 3D</button>' : '') +
+            '<button type="button" class="gev-pt-copy">Copy position</button>' +
+            '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + p.lat.toFixed(6) + '%2C' + p.lon.toFixed(6) + '" target="_blank" rel="noopener">Open in Google Maps</a></p>';
+        Array.prototype.forEach.call(els.cardIn.querySelectorAll('[data-ev]'), function (b) {
+            b.addEventListener('click', function () { select('ev:' + b.getAttribute('data-ev')); });
+        });
+        var cb = els.cardIn.querySelector('.gev-pt-country');
+        if (cb) cb.addEventListener('click', function () { select(w.a3); });
+        var b3 = els.cardIn.querySelector('.gev-pt-3d');
+        if (b3) b3.addEventListener('click', function () { if (!D3.on) set3D(true, true); flyLow(p.lon, p.lat); });
+        var cp = els.cardIn.querySelector('.gev-pt-copy');
+        cp.addEventListener('click', function () {
+            var txt = p.lat.toFixed(6) + ', ' + p.lon.toFixed(6);
+            var done = function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy position'; }, 1800); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { window.prompt('Copy this position:', txt); });
+            else window.prompt('Copy this position:', txt);
+        });
+        els.card.hidden = false;
+        stage.classList.add('has-card');
+    }
+
+    function drawPoint(occ, dx, dy, now, ground) {
+        var p = G.pt; if (!p) return;
+        var C = S.C, scene = S.viewer.scene;
+        if (ground && !p.gpos) p.gpos = C.Cartesian3.fromDegrees(p.lon, p.lat, (p.gh || 0) + 2);
+        var at = ground ? p.gpos : p.pos;
+        if (!occ.isPointVisible(at)) return;
+        var q = C.SceneTransforms.worldToWindowCoordinates(scene, at); if (!q) return;
+        var x = q.x + dx, y = q.y + dy, sel = S.sel === 'pt:here';
+        anchors.push({ a3: 'pt:here', x: x, y: y });
+        var t = (now / 1000) % 1.8 / 1.8;
+        octx.strokeStyle = 'rgba(150, 235, 255, ' + (0.7 * (1 - t)) + ')'; octx.lineWidth = 1.5;
+        octx.beginPath(); octx.arc(x, y, 9 + t * 24, 0, Math.PI * 2); octx.stroke();
+        octx.strokeStyle = '#bff3ff'; octx.lineWidth = sel ? 2 : 1.5;
+        octx.beginPath(); octx.arc(x, y, 8, 0, Math.PI * 2); octx.stroke();
+        octx.beginPath();
+        octx.moveTo(x - 16, y); octx.lineTo(x - 4, y); octx.moveTo(x + 4, y); octx.lineTo(x + 16, y);
+        octx.moveTo(x, y - 16); octx.lineTo(x, y - 4); octx.moveTo(x, y + 4); octx.lineTo(x, y + 16);
+        octx.stroke();
+        octx.fillStyle = '#bff3ff'; octx.beginPath(); octx.arc(x, y, 1.8, 0, Math.PI * 2); octx.fill();
+        octx.font = "600 10.5px 'Space Grotesk', system-ui, sans-serif"; octx.textBaseline = 'middle'; octx.textAlign = 'left';
+        var label = fmtLat(p.lat) + '  ' + fmtLon(p.lon), tw = octx.measureText(label).width;
+        octx.fillStyle = 'rgba(0, 0, 0, 0.6)'; octx.fillRect(x + 20, y - 8, tw + 10, 16);
+        octx.fillStyle = '#bff3ff'; octx.fillText(label, x + 25, y);
     }
 
     /* --------------------------------------------------------------- sensors */
@@ -1216,7 +1469,8 @@
         stage.classList.toggle('has-filter', !!S.viewer);
     }
     window.GEV = {
-        start: start, state: S, archive: getArchive,
+        start: start, state: S, archive: getArchive, parseCoords: parseCoords,
+        goto: function (lat, lon) { if (S.viewer) setPoint(lat, lon); },
         select: function (a3) { select(a3); },
         show: function (key) {
             if (S.viewer) { select(key); return; }
