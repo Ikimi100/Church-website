@@ -190,10 +190,11 @@
 .gev-group button[aria-pressed="true"] { background: rgba(212, 175, 55, 0.2); color: var(--mm-gold-2); }
 .gev-group button[hidden] { display: none; }
 .gev-group button:focus-visible, .gev-card a:focus-visible, .gev-card button:focus-visible { outline: 2px solid var(--mm-gold); outline-offset: 1px; }
-.gev-credits { position: absolute; z-index: 4; right: 14px; bottom: 60px; max-width: 50%; font-size: 0.6rem; line-height: 1.3; text-align: right; color: rgba(246, 241, 231, 0.45); pointer-events: auto; }
+.gev-credits { position: absolute; z-index: 4; right: 16px; bottom: 116px; max-width: 36%; font-size: 0.6rem; line-height: 1.3; text-align: right; color: rgba(246, 241, 231, 0.45); pointer-events: auto; }
 .gev-credits img { display: inline-block; height: 14px; width: auto; vertical-align: middle; opacity: 0.8; }
 .gev-credits .cesium-widget-credits { position: static; display: block; padding: 0; text-shadow: 0 0 3px #000; font-size: inherit; color: inherit; }
 .gev-stage.is-3d .gev-credits { color: rgba(246, 241, 231, 0.8); }
+.gev-stage.is-3d .gev-card { max-height: calc(100% - 236px); }
 .gev-credits a { color: inherit; }
 .gev-credits .cesium-credit-expand-link, .gev-credits .cesium-credit-delimiter { color: inherit; }
 
@@ -222,7 +223,7 @@ html.gev-lock, html.gev-lock body { overflow: hidden; }
     .gev-hud-tl b { font-size: 1.05rem; }
     .gev-hud-tl span:nth-child(2) { display: none; }
     .gev-hud-tr { right: 12px; top: 12px; font-size: 0.6rem; }
-    .gev-hud-bl { left: 12px; bottom: 104px; max-width: calc(100% - 24px); }
+    .gev-hud-bl { left: 12px; bottom: 104px; max-width: 58%; }
     .gev-time { bottom: 52px; gap: 6px; padding: 5px 6px; }
     .gev-time-read { display: none; }
     .gev-stage.has-card .gev-time { display: none; }
@@ -233,7 +234,7 @@ html.gev-lock, html.gev-lock body { overflow: hidden; }
     .gev-card-name { font-size: 1.7rem; }
     .gev-card-score b { font-size: 2.4rem; }
     .gev-stage.has-card .gev-hud-bl { display: none; }
-    .gev-credits { bottom: 52px; max-width: 70%; }
+    .gev-credits { right: 12px; bottom: 104px; max-width: 40%; }
     .gev-stage.has-card .gev-credits { display: none; }
     .gev-stage.is-3d.has-card .gev-credits { display: block; bottom: auto; top: 64px; right: 12px; }
     .gev-hint { top: 70px; }
