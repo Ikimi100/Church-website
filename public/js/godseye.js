@@ -14,6 +14,14 @@
     var SATS = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=json';
     var GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
     var DATA = '/data/godseye-wwl2026.json';
+    var ARCHIVE = '/data/archive.json';
+    var NIGERIA = '/data/nigeria-admin.json';
+    var GROUPS = {
+        christians: { name: 'Christians', col: '255, 84, 84' },
+        jews: { name: 'Jewish people', col: '120, 185, 255' },
+        muslims: { name: 'Muslims', col: '110, 220, 160' },
+        communities: { name: 'Whole communities', col: '245, 170, 60' }
+    };
     var V = '202612071';
     var SPHERES = ['Private life', 'Family life', 'Community life', 'National life', 'Church life', 'Violence'];
     var HOME = { lon: 18, lat: 14, h: 17500000 };
@@ -28,7 +36,8 @@
     var coarse = window.matchMedia('(pointer: coarse)').matches;
     var S = {
         started: false, viewer: null, C: null, data: null, byA3: {}, shapes: {}, prisms: null, prismIds: {},
-        sel: null, hover: null, mode: 'eo', sensors: {}, layers: {}, sats: null, satTimer: null,
+        sel: null, hover: null, mode: 'eo', sensors: {}, layers: {}, sats: null, satTimer: null, topLines: {},
+        events: [], timeTo: Infinity, ng: null, ngOn: false, borders: null, tops: null, ion: false,
         tour: null, lastInput: Date.now(), visible: true, t0: performance.now()
     };
 
@@ -65,9 +74,12 @@
         var engine = window.Cesium ? Promise.resolve() : loadScript(CESIUM + 'Cesium.js');
         var sensors = window.GEV_SENSORS ? Promise.resolve() : loadScript('/js/godseye-sensors.js?v=' + V).catch(function () { });
         var data = getData();
-        Promise.all([engine, data, sensors]).then(function (res) {
+        var archive = fetch(ARCHIVE).then(function (r) { return r.ok ? r.json() : { events: [] }; }).catch(function () { return { events: [] }; });
+        Promise.all([engine, data, sensors, archive]).then(function (res) {
             status('Reading the World Watch List…');
             S.data = res[1];
+            S.events = (res[3].events || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+            S.events.forEach(function (e) { e.t0 = Date.parse(e.d); });
             build();
         }).catch(function (e) {
             console.error(e);
@@ -135,12 +147,14 @@
         scene.postRender.addEventListener(drawOverlay);
         setInterval(hud, 250);
         watchVisibility();
+        initIon();
 
         els.boot.classList.add('is-done');
         setTimeout(function () { els.boot.hidden = true; lite.stop(); }, 700);
         if (lite.pending) { var p = lite.pending; lite.pending = null; setTimeout(function () { select(p); }, 400); }
         els.controls.hidden = false;
         stage.classList.add('is-live');
+        filterPill();
         resizeOverlay();
         if (window.ResizeObserver) new ResizeObserver(resizeOverlay).observe(stage);
         else window.addEventListener('resize', resizeOverlay);
@@ -163,7 +177,7 @@
             Array.prototype.push.apply(s.g, c.g);
         });
         // country borders, faint, everywhere
-        var borders = scene.primitives.add(new C.PolylineCollection());
+        var borders = S.borders = scene.primitives.add(new C.PolylineCollection());
         var edgeMat = C.Material.fromType('Color', { color: C.Color.fromCssColorString('rgba(240, 210, 122, 0.28)') });
         Object.keys(S.shapes).forEach(function (k) {
             S.shapes[k].g.forEach(function (ring) {
@@ -174,7 +188,7 @@
             });
         });
         // the 50 countries, raised by their score
-        var instances = [], tops = scene.primitives.add(new C.PolylineCollection());
+        var instances = [], tops = S.tops = scene.primitives.add(new C.PolylineCollection());
         d.wwl.forEach(function (w) {
             var s = S.shapes[w.a3]; if (!s) return;
             var h = extrude(w.s), topMat = C.Material.fromType('Color', { color: colorFor(w.s, 0.95) });
@@ -195,7 +209,8 @@
                 var pts = [];
                 for (var j = 0; j < ring.length; j += 2) pts.push(ring[j], ring[j + 1], h + 500);
                 pts.push(ring[0], ring[1], h + 500);
-                tops.add({ positions: C.Cartesian3.fromDegreesArrayHeights(pts), width: 1.5, material: topMat });
+                var line = tops.add({ positions: C.Cartesian3.fromDegreesArrayHeights(pts), width: 1.5, material: topMat });
+                (S.topLines[w.a3] = S.topLines[w.a3] || []).push(line);
                 for (var q = 0; q < ring.length; q += 2) pos.push(C.Cartesian3.fromDegrees(ring[q], ring[q + 1], h));
             });
             w.sphere = C.BoundingSphere.fromPoints(pos);
@@ -247,8 +262,10 @@
     /* ------------------------------------------------------------- selection */
     function select(a3, opts) {
         opts = opts || {};
+        if (a3 && a3.indexOf('ev:') === 0) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, 0.42); S.sel = a3; renderEvent(a3.slice(3), opts); return; }
+        if (a3 && a3.indexOf('st:') === 0) { if (S.sel && S.sel.indexOf(':') < 0) paint(S.sel, 0.42); S.sel = a3; renderState(a3.slice(3)); return; }
         var w = S.byA3[a3];
-        if (S.sel && S.sel !== a3) paint(S.sel, 0.42);
+        if (S.sel && S.sel !== a3 && S.sel.indexOf(':') < 0) paint(S.sel, 0.42);
         if (!w) { S.sel = null; els.card.hidden = true; stage.classList.remove('has-card'); return; }
         S.sel = a3;
         paint(a3, 0.85);
@@ -304,13 +321,13 @@
         octx.setTransform(odpr, 0, 0, odpr, 0, 0);
         octx.clearRect(0, 0, ow, oh);
         anchors = [];
-        var showNames = height < 9000000, boxes = [];
+        var showNames = height < 9000000, boxes = [], ground = D3.on && height < D3_RAISED;
         var order = S.data.wwl.slice().sort(function (a, b) {
             var pa = a.a3 === S.sel ? -2 : a.a3 === S.hover ? -1 : a.r, pb = b.a3 === S.sel ? -2 : b.a3 === S.hover ? -1 : b.r;
             return pa - pb;
         });
-        order.forEach(function (w) {
-            if (!w.anchor) return;
+        if (!ground) order.forEach(function (w) {
+            if (!w.anchor || (S.ngOn && w.a3 === 'NGA')) return;
             if (!occ.isPointVisible(w.anchor)) return;
             var p = C.SceneTransforms.worldToWindowCoordinates(scene, w.anchor);
             if (!p) return;
@@ -345,6 +362,8 @@
                 octx.fillText(String(w.s), tx + octx.measureText(label + '  ').width, y);
             }
         });
+        drawNigeriaLabels(occ, dx, dy, height);
+        drawEvents(occ, dx, dy, now, ground);
         if (S.satPts && S.satPts.show && S.satLabels) S.satLabels.forEach(function (sl) {
             if (!sl.pos || !occ.isPointVisible(sl.pos)) return;
             var p = C.SceneTransforms.worldToWindowCoordinates(scene, sl.pos); if (!p) return;
@@ -366,7 +385,11 @@
 
     function nearestAnchor(x, y, max) {
         var best = null, bd = max * max;
-        anchors.forEach(function (a) { var d = (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y); if (d < bd) { bd = d; best = a.a3; } });
+        anchors.forEach(function (a) {
+            var d = (a.x - x) * (a.x - x) + (a.y - y) * (a.y - y);
+            if (a.a3.indexOf('ev:') === 0) d *= 0.45;   // pins win over the country brackets under them
+            if (d < bd) { bd = d; best = a.a3; }
+        });
         return best;
     }
 
@@ -377,6 +400,7 @@
         if (a3) return a3;
         var picked = S.viewer.scene.pick(pos);
         if (picked && typeof picked.id === 'string' && picked.id.indexOf('wwl:') === 0) return picked.id.split(':')[1];
+        if (picked && typeof picked.id === 'string' && picked.id.indexOf('st:') === 0) return picked.id;
         return null;
     }
 
@@ -390,9 +414,9 @@
         if (!coarse) h.setInputAction(function (e) {
             var a3 = pickAt(e.endPosition);
             if (a3 !== S.hover) {
-                if (S.hover && S.hover !== S.sel) paint(S.hover, 0.42);
+                if (S.hover && S.hover !== S.sel && S.hover.indexOf(':') < 0) paint(S.hover, S.ngOn && S.hover === 'NGA' ? 0 : 0.42);
                 S.hover = a3;
-                if (a3 && a3 !== S.sel) paint(a3, 0.7);
+                if (a3 && a3 !== S.sel && a3.indexOf(':') < 0 && !(S.ngOn && a3 === 'NGA')) paint(a3, 0.7);
                 S.viewer.scene.canvas.style.cursor = a3 ? 'pointer' : '';
             }
         }, C.ScreenSpaceEventType.MOUSE_MOVE);
@@ -408,10 +432,372 @@
             b.addEventListener('click', function () { toggleLayer(b.getAttribute('data-layer'), b); });
         });
         els.tour.addEventListener('click', function () { if (S.tour) stopTour(); else startTour(); });
-        els.reset.addEventListener('click', function () { stopTour(); select(null); homeView(); });
+        els.reset.addEventListener('click', function () { stopTour(); select(null); if (S.ngOn) nigeria(false); if (D3.on) set3D(false, true); homeView(); });
+        buildTimeline();
+        var ngBtn = document.getElementById('gevNigeria');
+        if (ngBtn) ngBtn.addEventListener('click', function () { stopTour(); nigeria(!S.ngOn); });
         els.full.addEventListener('click', toggleFull);
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && stage.classList.contains('is-max')) setMax(false);
+        });
+    }
+
+
+    /* ---------------------------------------------------------------- archive */
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function fmtDate(iso) { var p = iso.split('-'); return +p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]; }
+    function eventSize(e) { var n = Math.max(e.k || 0, (e.a || 0) * 0.6); return Math.min(16, 4 + Math.sqrt(n) * 0.75); }
+
+    function drawEvents(occ, dx, dy, now, ground) {
+        if (!S.events.length || stage.getAttribute('data-archive') === 'off') return;
+        var C = S.C, scene = S.viewer.scene;
+        S.events.forEach(function (e) {
+            if (e.t0 > S.timeTo) return;
+            if (S.filter && !S.filter[e.id]) return;
+            if (!e.pos) e.pos = C.Cartesian3.fromDegrees(e.ll[0], e.ll[1], 30000);
+            if (ground && !e.gpos) e.gpos = C.Cartesian3.fromDegrees(e.ll[0], e.ll[1], (e.gh || 0) + 30);
+            var at = ground ? e.gpos : e.pos;
+            if (!occ.isPointVisible(at)) return;
+            var p = C.SceneTransforms.worldToWindowCoordinates(scene, at); if (!p) return;
+            var x = p.x + dx, y = p.y + dy, key = 'ev:' + e.id, r = eventSize(e), col = GROUPS[e.grp] ? GROUPS[e.grp].col : '245, 170, 60';
+            anchors.push({ a3: key, x: x, y: y });
+            var fresh = S.playing && S.timeTo - e.t0 < 75 * 86400000;
+            if (S.sel === key || fresh) {
+                var t = (now / 1000) % 1.4 / 1.4;
+                octx.strokeStyle = 'rgba(' + col + ', ' + (0.8 * (1 - t)) + ')'; octx.lineWidth = 1.5;
+                octx.beginPath(); octx.arc(x, y, r + 4 + t * 22, 0, Math.PI * 2); octx.stroke();
+            }
+            octx.fillStyle = 'rgba(' + col + ', 0.85)';
+            octx.beginPath(); octx.arc(x, y, r, 0, Math.PI * 2); octx.fill();
+            octx.strokeStyle = S.sel === key || S.hover === key ? '#fff' : 'rgba(255,255,255,0.75)'; octx.lineWidth = S.sel === key ? 2 : 1;
+            octx.stroke();
+        });
+    }
+
+    function renderEvent(id, opts) {
+        var e = S.events.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+        var g = GROUPS[e.grp] || GROUPS.communities;
+        var toll = [e.kn, e.an].filter(Boolean).join(' · ');
+        var where = e.prec === 'town' ? '' : (e.prec === 'lga' ? 'Marked at the centre of ' + esc(e.lga || '') + ' LGA.' : 'Marked at the centre of ' + esc(e.st || 'the state') + ' State.');
+        els.cardIn.innerHTML =
+            '<p class="gev-card-rank">' + fmtDate(e.d) + '</p>' +
+            '<h3 class="gev-card-name gev-card-name--ev" id="gevCardName">' + esc(e.t) + '</h3>' +
+            '<p class="gev-card-level" style="color: rgb(' + g.col + ')">' + esc(e.place) + '</p>' +
+            (toll ? '<p class="gev-ev-toll">' + esc(toll) + '</p>' : '') +
+            '<dl class="gev-ev-facts"><div><dt>Victims</dt><dd>' + g.name + '</dd></div><div><dt>Attackers</dt><dd>' + esc(e.by || 'Not known') + '</dd></div></dl>' +
+            '<p class="gev-card-note">' + esc(e.s) + '</p>' +
+            (where ? '<p class="gev-ev-where">' + where + '</p>' : '') +
+            '<p class="gev-ev-src">Sources: ' + e.src.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(', ') + '</p>' +
+            '<p class="gev-card-acts"><a href="#pray">Pray for the families</a>' + (S.ion && e.prec === 'town' ? '<button type="button" class="gev-ev-3d">See the place in 3D</button>' : '') + '<a href="#archive">See the whole archive</a></p>';
+        var b3 = els.cardIn.querySelector('.gev-ev-3d');
+        if (b3) b3.addEventListener('click', function () { if (!D3.on) set3D(true); flyLow(e.ll[0], e.ll[1]); });
+        els.card.hidden = false;
+        stage.classList.add('has-card');
+        if (opts && opts.fly === false) return;
+        if (D3.on && e.prec === 'town' && S.viewer.camera.positionCartographic.height < D3_RAISED) { flyLow(e.ll[0], e.ll[1]); return; }
+        var C = S.C, close = e.c === 'NGA' && S.ngOn;
+        S.viewer.camera.flyTo({
+            destination: C.Cartesian3.fromDegrees(e.ll[0] + (stage.clientWidth < 768 ? 0 : (close ? 1.1 : 6)), e.ll[1] - (stage.clientWidth < 768 ? (close ? 1.4 : 7) : 0) - (close ? 2.2 : 9), close ? 520000 : 2600000),
+            orientation: { heading: 0, pitch: C.Math.toRadians(-58), roll: 0 },
+            duration: reduceMotion ? 0 : 2
+        });
+    }
+
+    /* timeline: show the archive up to a month, or play it through */
+    var tl = {};
+    function monthIndex(t) { var d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth(); }
+    function buildTimeline() {
+        if (!S.events.length) return;
+        var first = monthIndex(Date.parse('2019-01-01')), last = monthIndex(Date.now());
+        var wrap = document.createElement('div');
+        wrap.className = 'gev-time';
+        wrap.innerHTML = '<button type="button" class="gev-time-play" aria-label="Play the archive from 2019">▶</button>' +
+            '<label class="mm-sr" for="gevTimeRange">Show attacks up to</label>' +
+            '<input type="range" id="gevTimeRange" min="' + first + '" max="' + last + '" value="' + last + '" step="1">' +
+            '<span class="gev-time-read" aria-live="off"></span>' +
+            '<button type="button" class="gev-time-toggle" aria-pressed="true">Archive</button>';
+        stage.appendChild(wrap);
+        tl = { wrap: wrap, range: wrap.querySelector('input'), play: wrap.querySelector('.gev-time-play'), read: wrap.querySelector('.gev-time-read'), first: first, last: last };
+        tl.range.addEventListener('input', function () { stopPlay(); setMonth(+tl.range.value); });
+        tl.play.addEventListener('click', function () { if (S.playing) stopPlay(); else play(); });
+        wrap.querySelector('.gev-time-toggle').addEventListener('click', function () {
+            var on = this.getAttribute('aria-pressed') !== 'true';
+            this.setAttribute('aria-pressed', String(on));
+            stage.setAttribute('data-archive', on ? 'on' : 'off');
+            tl.range.disabled = tl.play.disabled = !on;
+        });
+        setMonth(last);
+    }
+    function setMonth(m) {
+        tl.range.value = m;
+        var y = Math.floor(m / 12), mo = m % 12;
+        S.timeTo = m >= tl.last ? Infinity : Date.UTC(y, mo + 1, 0, 23, 59);
+        var shown = S.events.filter(function (e) { return e.t0 <= S.timeTo; });
+        var k = shown.reduce(function (a, e) { return a + (e.k || 0); }, 0), a = shown.reduce(function (a, e) { return a + (e.a || 0); }, 0);
+        tl.read.textContent = 'To ' + MONTHS[mo] + ' ' + y + ': ' + shown.length + ' attacks · ' + k.toLocaleString('en') + '+ killed · ' + a.toLocaleString('en') + ' abducted';
+        tl.range.setAttribute('aria-valuetext', MONTHS[mo] + ' ' + y);
+    }
+    function play() {
+        S.playing = true;
+        tl.play.textContent = '❚❚'; tl.play.setAttribute('aria-label', 'Pause');
+        var m = +tl.range.value >= tl.last ? tl.first : +tl.range.value;
+        (function step() {
+            if (!S.playing) return;
+            setMonth(m);
+            if (m >= tl.last) { stopPlay(); return; }
+            m++;
+            S.playTimer = setTimeout(step, reduceMotion ? 120 : 220);
+        })();
+    }
+    function stopPlay() {
+        if (!S.playing) return;
+        S.playing = false; clearTimeout(S.playTimer);
+        tl.play.textContent = '▶'; tl.play.setAttribute('aria-label', 'Play the archive from 2019');
+    }
+
+    /* ------------------------------------------------------- Nigeria close-up */
+    function nigeria(on) {
+        var btn = document.getElementById('gevNigeria'), C = S.C;
+        S.ngOn = on;
+        if (btn) { btn.setAttribute('aria-pressed', String(on)); }
+        stage.classList.toggle('is-nigeria', on);
+        (S.topLines.NGA || []).forEach(function (l) { l.show = !on; });
+        paint('NGA', on ? 0 : 0.42);   // the state map replaces Nigeria's raised column
+        if (!on) {
+            if (S.ng) { S.ng.fill.show = S.ng.states.show = S.ng.lgas.show = false; }
+            if (S.sel && S.sel.indexOf('st:') === 0) select(null);
+            return;
+        }
+        var go = function () {
+            S.ng.fill.show = S.ng.states.show = true;
+            S.viewer.camera.flyTo({
+                destination: C.Cartesian3.fromDegrees(8.6, stage.clientWidth < 768 ? -1.2 : 1.2, stage.clientWidth < 768 ? 1900000 : 1350000),
+                orientation: { heading: 0, pitch: C.Math.toRadians(-55), roll: 0 },
+                duration: reduceMotion ? 0 : 2.4
+            });
+        };
+        if (S.ng) { go(); return; }
+        if (btn) btn.textContent = 'Loading Nigeria…';
+        fetch(NIGERIA).then(function (r) { return r.json(); }).then(function (d) {
+            buildNigeria(d);
+            if (btn) btn.textContent = 'Nigeria close-up';
+            if (S.ngOn) go();
+        }).catch(function () { if (btn) btn.textContent = 'Nigeria close-up'; S.ngOn = false; });
+    }
+
+    function buildNigeria(d) {
+        var C = S.C, scene = S.viewer.scene, counts = {};
+        S.events.forEach(function (e) { if (e.c === 'NGA' && e.st) counts[e.st] = (counts[e.st] || 0) + 1; });
+        var inst = [];
+        d.states.forEach(function (st) {
+            var n = counts[st.n] || 0;
+            var col = n === 0 ? new C.Color(0.94, 0.82, 0.48, 0.08) : n === 1 ? new C.Color(0.96, 0.62, 0.2, 0.38) : n === 2 ? new C.Color(0.98, 0.4, 0.2, 0.5) : new C.Color(1, 0.22, 0.24, 0.62);
+            st.g.forEach(function (ring, i) {
+                inst.push(new C.GeometryInstance({
+                    id: 'st:' + st.n,
+                    geometry: new C.PolygonGeometry({ polygonHierarchy: new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(ring)), height: 8000, vertexFormat: C.PerInstanceColorAppearance.VERTEX_FORMAT }),
+                    attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(col) }
+                }));
+            });
+            st.count = n;
+            st.pos = C.Cartesian3.fromDegrees(st.c[0], st.c[1], 12000);
+        });
+        var fill = scene.primitives.add(new C.Primitive({ geometryInstances: inst, appearance: new C.PerInstanceColorAppearance({ translucent: true, flat: true }), asynchronous: true }));
+        var states = scene.primitives.add(new C.PolylineCollection()), lgas = scene.primitives.add(new C.PolylineCollection());
+        var sm = C.Material.fromType('Color', { color: C.Color.fromCssColorString('rgba(255, 228, 160, 0.9)') });
+        var lm = C.Material.fromType('Color', { color: C.Color.fromCssColorString('rgba(255, 228, 160, 0.28)') });
+        function lines(coll, ring, h, w, m) {
+            var pts = []; for (var i = 0; i < ring.length; i += 2) pts.push(ring[i], ring[i + 1], h);
+            pts.push(ring[0], ring[1], h);
+            coll.add({ positions: C.Cartesian3.fromDegreesArrayHeights(pts), width: w, material: m });
+        }
+        d.states.forEach(function (st) { st.g.forEach(function (r) { lines(states, r, 9000, 1.6, sm); }); });
+        d.lgas.forEach(function (l) { l.g.forEach(function (r) { lines(lgas, r, 8500, 1, lm); }); });
+        fill.show = states.show = lgas.show = false;
+        S.ng = { fill: fill, states: states, lgas: lgas, data: d };
+    }
+
+    function drawNigeriaLabels(occ, dx, dy, height) {
+        if (!S.ngOn || !S.ng) return;
+        var C = S.C, scene = S.viewer.scene, flat = D3.on && height < D3_FLAT;
+        S.ng.lgas.show = height < 1600000 && !flat;
+        if (flat) return;
+        if (height > 4500000) return;
+        octx.font = "600 10.5px 'Space Grotesk', system-ui, sans-serif"; octx.textAlign = 'center'; octx.textBaseline = 'middle';
+        S.ng.data.states.forEach(function (st) {
+            if (!occ.isPointVisible(st.pos)) return;
+            var p = C.SceneTransforms.worldToWindowCoordinates(scene, st.pos); if (!p) return;
+            var x = p.x + dx, y = p.y + dy, name = st.n.replace('Abuja Federal Capital Territory', 'FCT').toUpperCase();
+            octx.fillStyle = 'rgba(0,0,0,0.5)';
+            var w = octx.measureText(name).width;
+            octx.fillRect(x - w / 2 - 4, y - 8, w + 8, st.count ? 28 : 16);
+            octx.fillStyle = S.sel === 'st:' + st.n ? '#fff' : 'rgba(255, 236, 190, 0.95)';
+            octx.fillText(name, x, y);
+            if (st.count) { octx.fillStyle = '#ff8a7a'; octx.fillText(st.count + (st.count === 1 ? ' attack' : ' attacks'), x, y + 12); }
+            anchors.push({ a3: 'st:' + st.n, x: x, y: y });
+        });
+        octx.textAlign = 'left';
+    }
+
+    function renderState(name) {
+        var list = S.events.filter(function (e) { return e.c === 'NGA' && e.st === name; });
+        var k = list.reduce(function (a, e) { return a + (e.k || 0); }, 0), ab = list.reduce(function (a, e) { return a + (e.a || 0); }, 0);
+        els.cardIn.innerHTML =
+            '<p class="gev-card-rank">Nigeria · state</p>' +
+            '<h3 class="gev-card-name" id="gevCardName">' + esc(name.replace('Abuja Federal Capital Territory', 'Federal Capital Territory')) + '</h3>' +
+            (list.length
+                ? '<p class="gev-ev-toll">' + list.length + (list.length === 1 ? ' attack' : ' attacks') + ' in the archive · ' + k.toLocaleString('en') + '+ killed' + (ab ? ' · ' + ab + ' abducted' : '') + '</p>' +
+                  '<ul class="gev-ev-list">' + list.map(function (e) { return '<li><button type="button" data-ev="' + esc(e.id) + '"><b>' + fmtDate(e.d) + '</b> ' + esc(e.t) + '</button></li>'; }).join('') + '</ul>'
+                : '<p class="gev-card-note">No attacks from this state are in the archive yet. Entries are added only after they are checked against sources.</p>') +
+            '<p class="gev-card-acts"><a href="#report">Report an incident here</a></p>';
+        Array.prototype.forEach.call(els.cardIn.querySelectorAll('[data-ev]'), function (b) {
+            b.addEventListener('click', function () { select('ev:' + b.getAttribute('data-ev')); });
+        });
+        els.card.hidden = false;
+        stage.classList.add('has-card');
+    }
+
+    /* ------------------------------------------------------------ 3D close-up
+       With a Cesium ion token (Vercel setting CESIUM_ION_TOKEN, served by /api/config) the
+       globe can go down to street level: Cesium World Terrain below 420 km, and Google
+       Photorealistic 3D Tiles below 30 km. The free ion plan allows 1,000 Google loads a
+       month, so the city tiles are fetched only when someone actually goes that low, and
+       at most once per visit. If Google's tiles are not available (for example the month's
+       loads are used up), it falls back to Bing aerial photos and OpenStreetMap buildings. */
+    var D3_RAISED = 420000, D3_FLAT = 70000, D3_CITY = 30000;
+    var D3 = { on: false, dirty: false, terrain: null, tp: null, city: null, cityTried: false, fallback: false, osm: null, bing: null, sun: null, hintEl: null, hintT: 0 };
+
+    function initIon() {
+        if (window.GEV_TEST && !window.GEV_ION_TEST) return;
+        fetch('/api/config').then(function (r) { return r.ok ? r.json() : {}; }).then(function (c) {
+            if (!c || !c.cesiumToken) return;
+            S.C.Ion.defaultAccessToken = c.cesiumToken;
+            S.ion = true;
+            var b = $('gev3d');
+            if (b) { b.hidden = false; b.addEventListener('click', function () { stopTour(); set3D(!D3.on); }); }
+            if (S.sel && S.sel.indexOf('ev:') === 0) renderEvent(S.sel.slice(3), { fly: false });
+        }).catch(function () { });
+    }
+
+    function hint(t, ms) {
+        if (!D3.hintEl) {
+            D3.hintEl = document.createElement('p');
+            D3.hintEl.className = 'gev-hint'; D3.hintEl.setAttribute('role', 'status');
+            stage.appendChild(D3.hintEl);
+        }
+        clearTimeout(D3.hintT);
+        D3.hintEl.textContent = t || '';
+        D3.hintEl.hidden = !t;
+        if (t && ms) D3.hintT = setTimeout(function () { D3.hintEl.hidden = true; }, ms);
+    }
+
+    function set3D(on, noFly) {
+        var C = S.C, v = S.viewer, scene = v.scene, ctl = scene.screenSpaceCameraController, b = $('gev3d');
+        D3.on = on; D3.dirty = true;
+        if (b) b.setAttribute('aria-pressed', String(on));
+        stage.classList.toggle('is-3d', on);
+        if (!D3.sun) D3.sun = scene.light;
+        if (on) {
+            ctl.minimumZoomDistance = 60;
+            if (!D3.terrain) {
+                D3.terrain = C.CesiumTerrainProvider.fromIonAssetId(1, { requestVertexNormals: true }).then(function (tp) {
+                    D3.tp = tp;
+                    if (D3.on) scene.terrainProvider = tp;
+                    // lift the archive pins onto the ground
+                    C.sampleTerrainMostDetailed(tp, S.events.map(function (e) { return C.Cartographic.fromDegrees(e.ll[0], e.ll[1]); })).then(function (res) {
+                        res.forEach(function (c, i) { S.events[i].gh = c.height || 0; S.events[i].gpos = null; });
+                    }).catch(function () { });
+                    return tp;
+                }).catch(function (e) { console.warn(e); D3.terrain = null; return null; });
+            } else if (D3.tp) scene.terrainProvider = D3.tp;
+            if (!noFly) hint('3D close-up is on. Zoom in on a place, or open an attack and press “See the place in 3D”.', 6000);
+        } else {
+            ctl.minimumZoomDistance = 250000;
+            scene.terrainProvider = new C.EllipsoidTerrainProvider();
+            S.events.forEach(function (e) { e.gpos = null; });
+            hint('');
+            var c = v.camera.positionCartographic;
+            if (!noFly && c.height < 300000) {
+                v.camera.flyTo({
+                    destination: C.Cartesian3.fromDegrees(C.Math.toDegrees(c.longitude), C.Math.toDegrees(c.latitude), 1500000),
+                    orientation: { heading: 0, pitch: -C.Math.PI_OVER_TWO, roll: 0 }, duration: reduceMotion ? 0 : 2
+                });
+            }
+        }
+        d3Apply();
+    }
+
+    /* what to show at the camera's height; runs every frame while 3D is on */
+    function d3Apply() {
+        var C = S.C, scene = S.viewer.scene, cam = S.viewer.camera, h = cam.positionCartographic.height;
+        var raised = D3.on && h < D3_RAISED, flat = D3.on && h < D3_FLAT, low = D3.on && h < D3_CITY;
+        if (low && !D3.cityTried) loadCity();
+        var city = low && D3.city && !D3.fallback;
+        if (D3.city) D3.city.show = !!city;
+        scene.globe.show = !city;
+        if (D3.osm) D3.osm.show = low;
+        if (D3.bing) D3.bing.show = flat;
+        if (S.prisms) S.prisms.show = !raised;
+        if (S.tops) S.tops.show = !raised;
+        if (S.borders) S.borders.show = !flat;
+        if (S.ng && S.ngOn) S.ng.fill.show = S.ng.states.show = !flat;
+        // near the ground, light the view from the camera so a place is visible even at night
+        if (flat) {
+            if (!D3.head) D3.head = new C.DirectionalLight({ direction: cam.directionWC });
+            D3.head.direction = C.Cartesian3.clone(cam.directionWC, D3.head.direction);
+            scene.light = D3.head;
+            scene.globe.enableLighting = false;
+        } else if (D3.sun) {
+            scene.light = D3.sun;
+            scene.globe.enableLighting = true;
+        }
+        if (!D3.on) D3.dirty = false;
+    }
+
+    function loadCity() {
+        var C = S.C, scene = S.viewer.scene;
+        D3.cityTried = true;
+        hint('Loading the 3D city…');
+        C.createGooglePhotorealistic3DTileset({ onlyUsingWithGoogleGeocoder: true }, {
+            cacheBytes: (coarse ? 192 : 384) * 1024 * 1024, maximumCacheOverflowBytes: 128 * 1024 * 1024,
+            maximumScreenSpaceError: coarse ? 24 : 16
+        }).then(function (ts) {
+            D3.city = scene.primitives.add(ts);
+            D3.city.show = false;
+            hint('3D city from Google. Drag to turn, scroll or pinch to move closer.', 5000);
+        }).catch(function (e) {
+            console.warn(e);
+            cityFallback();
+        });
+    }
+
+    function cityFallback() {
+        var C = S.C, scene = S.viewer.scene;
+        D3.fallback = true;
+        hint('The Google 3D city isn’t available right now, so this shows aerial photos and building shapes instead.', 7000);
+        C.createOsmBuildingsAsync().then(function (ts) { D3.osm = scene.primitives.add(ts); D3.osm.show = false; }).catch(function (e) { console.warn(e); });
+        C.IonImageryProvider.fromAssetId(2).then(function (p) {
+            D3.bing = S.viewer.imageryLayers.addImageryProvider(p, 1);
+            D3.bing.show = false;
+        }).catch(function (e) { console.warn(e); });
+    }
+
+    /* fly down to a place, looking north at it from a little south */
+    function flyLow(lon, lat) {
+        var C = S.C, phone = stage.clientWidth < 768;
+        if (phone) { els.card.hidden = true; stage.classList.remove('has-card'); }
+        hint('Flying in…');
+        var ground = (D3.terrain || Promise.resolve(null)).then(function (tp) {
+            if (!tp) return 0;
+            return C.sampleTerrainMostDetailed(tp, [C.Cartographic.fromDegrees(lon, lat)]).then(function (r) { return r[0].height || 0; });
+        }).catch(function () { return 0; });
+        ground.then(function (gh) {
+            S.viewer.camera.flyTo({
+                destination: C.Cartesian3.fromDegrees(lon, lat - (phone ? 0.022 : 0.0118), gh + 950),
+                orientation: { heading: 0, pitch: C.Math.toRadians(-36), roll: 0 },
+                duration: reduceMotion ? 0 : 4.5,
+                complete: function () { if (!D3.city || D3.fallback) return; hint('', 0); }
+            });
         });
     }
 
@@ -560,6 +946,7 @@
         var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
         var C = S.C;
         Object.keys(S.sensors).forEach(function (k) { if (S.sensors[k].stage.enabled) S.sensors[k].vals.time = (now - S.t0) / 1000; });
+        if (D3.on || D3.dirty) d3Apply();
         if (!reduceMotion && !S.sel && !S.tour && Date.now() - S.lastInput > 6000) {
             var cam = S.viewer.camera;
             if (cam.positionCartographic.height > 6000000) cam.rotate(C.Cartesian3.UNIT_Z, -0.035 * dt);
@@ -575,7 +962,7 @@
         if (els.cam && c) {
             var lat = C.Math.toDegrees(c.latitude), lon = C.Math.toDegrees(c.longitude);
             els.cam.textContent = Math.abs(lat).toFixed(2) + '°' + (lat >= 0 ? 'N' : 'S') + '  ' + Math.abs(lon).toFixed(2) + '°' + (lon >= 0 ? 'E' : 'W') +
-                '  ALT ' + Math.round(c.height / 1000).toLocaleString('en') + ' km';
+                '  ALT ' + (c.height < 10000 ? Math.round(c.height).toLocaleString('en') + ' m' : Math.round(c.height / 1000).toLocaleString('en') + ' km');
         }
     }
 
@@ -583,7 +970,7 @@
     function watchVisibility() {
         if (!('IntersectionObserver' in window)) return;
         new IntersectionObserver(function (en) {
-            S.visible = en[0].isIntersecting || stage.classList.contains('is-max');
+            S.visible = en[en.length - 1].isIntersecting || stage.classList.contains('is-max');   // the last entry is the current one
             if (S.viewer) S.viewer.useDefaultRenderLoop = S.visible;
         }, { threshold: 0.02 }).observe(stage);
     }
@@ -779,7 +1166,7 @@
         lite.raf = requestAnimationFrame(frame);
         if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
             if (S.viewer) return;
-            if (en[0].isIntersecting) { if (!lite.running) { lite.running = true; last = 0; lite.raf = requestAnimationFrame(frame); } }
+            if (en[en.length - 1].isIntersecting) { if (!lite.running) { lite.running = true; last = 0; lite.raf = requestAnimationFrame(frame); } }
             else lite.stop();
         }).observe(stage);
     }
@@ -788,9 +1175,41 @@
     els.launch.addEventListener('click', start);
     // the light globe loads when the section comes near
     if ('IntersectionObserver' in window) {
-        var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { near.disconnect(); initLite(); } }, { rootMargin: '600px 0px' });
+        var near = new IntersectionObserver(function (en) { if (en[en.length - 1].isIntersecting) { near.disconnect(); initLite(); } }, { rootMargin: '600px 0px' });
         near.observe(stage);
     } else initLite();
     // The globe only downloads when someone asks for it: data is expensive for many of our visitors.
-    window.GEV = { start: start, select: function (a3) { select(a3); }, state: S };
+    /* the archive search below the globe filters the pins too */
+    function filterPill() {
+        var el = stage.querySelector('.gev-filter');
+        if (!S.filter) { if (el) el.hidden = true; stage.classList.remove('has-filter'); return; }
+        if (!el) {
+            el = document.createElement('div');
+            el.className = 'gev-filter';
+            el.innerHTML = '<span></span><button type="button">Show all</button>';
+            el.querySelector('button').addEventListener('click', function () {
+                S.filter = null; filterPill();
+                document.dispatchEvent(new CustomEvent('gev:clearfilter'));
+            });
+            stage.appendChild(el);
+        }
+        var n = Object.keys(S.filter).length;
+        el.querySelector('span').textContent = (n ? 'Showing ' + n + (n === 1 ? ' attack' : ' attacks') : 'No attacks') + (S.filterLabel ? ' for \u201c' + S.filterLabel + '\u201d' : '');
+        el.hidden = !S.viewer;
+        stage.classList.toggle('has-filter', !!S.viewer);
+    }
+    window.GEV = {
+        start: start, state: S,
+        select: function (a3) { select(a3); },
+        show: function (key) {
+            if (S.viewer) { select(key); return; }
+            lite.pending = key;
+            start();
+        },
+        filter: function (ids, label) {
+            if (ids) { S.filter = {}; ids.forEach(function (id) { S.filter[id] = 1; }); } else S.filter = null;
+            S.filterLabel = label || '';
+            filterPill();
+        }
+    };
 })();

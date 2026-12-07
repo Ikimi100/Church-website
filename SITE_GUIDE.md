@@ -58,6 +58,7 @@ The tables are created automatically the first time someone sends a form. There 
 | `NOTIFY_PRAYER_TO` | for email alerts | who receives new prayer requests (comma-separated) |
 | `NOTIFY_REGISTER_TO` | for email alerts | who receives new registrations |
 | `NOTIFY_REPORT_TO` | for email alerts | who receives new persecution reports from the Never Again page (falls back to `NOTIFY_PRAYER_TO`) |
+| `CESIUM_ION_TOKEN` | for the 3D close-up | the Cesium ion token for the globe's street-level 3D view (see Never Again below). Without it the globe works and the 3D button stays hidden |
 
 After you change a setting, redeploy so it takes effect: Vercel → Deployments → ⋯ → Redeploy.
 Spam protection: each form has a hidden trap field, and a connection can send only a few entries every 10 minutes.
@@ -110,3 +111,15 @@ Spam protection: each form has a hidden trap field, and a connection can send on
   - They appear in the admin page under "Persecution reports".
   - The form says nothing is published until checked. Keep it that way.
 - **Prayer wall.** "I will pray this week" is remembered only in the visitor's browser. There are no public counters.
+- **The archive** (`data/archive.json`, the list under the briefing, and the pins on the globe).
+  - Add an attack only after checking it against its sources. Each entry lists them in `src`.
+  - `prec` says how exact the place is: `town` (the real spot), `lga` or `state` (the centre of the area; the page says so).
+  - After editing `archive.json`, run `python3 tools/archive_section.py`. It rebuilds the list on the page so it can be read without JavaScript and found by search engines.
+  - The search box filters the list and the pins on the globe together. It matches every word typed against the title, place, state, LGA, country, year, month, who was attacked and the summary.
+  - Link to one entry with `never_again#ev-` followed by its `id`.
+- **Nigeria close-up.** States are shaded by how many archive attacks they hold; LGA lines appear when zoomed in. Boundaries: GRID3 via geoBoundaries (CC BY 4.0), in `data/nigeria-admin.json`.
+- **3D close-up** (needs `CESIUM_ION_TOKEN`).
+  - The token belongs to the church's free Cesium ion account (ion.cesium.com, user Ikimi100), named "messianicrealities.org globe". It can only read four assets and only works on messianicrealities.org, www.messianicrealities.org and church-website-zeta-nine.vercel.app. If the site moves to another address, add it to the token in ion.
+  - It is served to visitors by `api/config.js`. That is safe because of those limits; it can't change the account.
+  - Free plan limits each month: 15 GB of streaming, 1,000 Google 3D city loads and 1,000 imagery sessions, and non-commercial use only. To stay inside them the terrain loads only when someone turns 3D on, and the Google city loads only when they go below 30 km, once per visit. Check use at ion.cesium.com → Usage.
+  - If the Google city can't load (for example the month's loads are used up), the globe shows Bing aerial photos and OpenStreetMap buildings instead.
