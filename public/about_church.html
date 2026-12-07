@@ -487,6 +487,17 @@
             margin-bottom: 0.75rem;
         }
 
+        /* Ministry leadership: name cards without photos */
+        .team-grid--text .team-card { border-top: 2px solid rgba(212,175,55,0.45); }
+        .team-grid--text .team-card:hover { transform: translateY(-4px); }
+        .team-grid--text .team-card-content { margin-top: 0; padding: 2rem 1.75rem 2.1rem; text-align: left; }
+        .team-grid--text .team-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.15; margin-bottom: 0.45rem; }
+        body .team-grid--text.mm-bento > .mm-b-wide.team-card { display: block !important; }
+        body .team-grid--text .team-card-content p, body .team-grid--text.mm-bento > .mm-b-wide.team-card p { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; }
+        @media (max-width: 767px) {
+            body .team-grid--text .team-card-content { padding: 16px 14px 18px !important; }
+            body .team-grid--text .team-card-content h3 { font: 600 1.2rem/1.2 'Cormorant Garamond', serif !important; }
+        }
         .team-card p {
             color: var(--color-text-secondary);
             font-size: 0.85rem;
@@ -996,11 +1007,8 @@
             <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3.5rem);">Ministry Leadership</h2>
         </div>
 
-        <div class="team-grid">
+        <div class="team-grid team-grid--text">
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-david.webp" alt="David Okonkwo" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>David Okonkwo</h3>
                     <div class="role">Executive Pastor</div>
@@ -1008,9 +1016,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-michael.webp" alt="Rev. Michael Thompson" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Rev. Michael Thompson</h3>
                     <div class="role">Worship Pastor</div>
@@ -1018,9 +1023,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-sarah.webp" alt="Dr. Sarah Chen" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Dr. Sarah Chen</h3>
                     <div class="role">Head of Bible School</div>
@@ -1028,9 +1030,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-david.webp" alt="Pastor Emmanuel Adeyemi" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Pastor Emmanuel Adeyemi</h3>
                     <div class="role">Youth & Missions Pastor</div>
@@ -1038,9 +1037,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-sarah.webp" alt="Prophetess Grace Okafor" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Prophetess Grace Okafor</h3>
                     <div class="role">Prophetic Ministry</div>
@@ -1048,9 +1044,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-michael.webp" alt="Elder Thomas Williams" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Elder Thomas Williams</h3>
                     <div class="role">Church Administrator</div>
@@ -1058,9 +1051,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-david.webp" alt="Pastor Daniel Mensah" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Pastor Daniel Mensah</h3>
                     <div class="role">Evangelism Director</div>
@@ -1068,9 +1058,6 @@
                 </div>
             </div>
             <div class="team-card">
-                <div class="team-card-image">
-                    <img src="images/opt/testimonial-sarah.webp" alt="Minister Rebecca Nwosu" loading="lazy" decoding="async">
-                </div>
                 <div class="team-card-content">
                     <h3>Minister Rebecca Nwosu</h3>
                     <div class="role">Children's Ministry</div>
