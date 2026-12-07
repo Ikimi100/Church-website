@@ -51,7 +51,7 @@
         S.started = true;
         els.launch.disabled = true;
         els.boot.classList.add('is-loading');
-        status('Loading the globe engine…');
+        status('Loading the globe engine… On a slow connection this can take a minute.');
         window.CESIUM_BASE_URL = CESIUM;
         loadCss(CESIUM + 'Widgets/widgets.css');
         var engine = window.Cesium ? Promise.resolve() : loadScript(CESIUM + 'Cesium.js');
