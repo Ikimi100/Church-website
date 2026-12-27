@@ -15,7 +15,7 @@
             ['About', 'fa-church', 'about_church'],
             ['Watch', 'fa-circle-play', 'watch'],
             ['Weekly Torah', 'fa-scroll', '/#torah'],
-            ['Events', 'fa-calendar-days', '/#calendar'],
+            ['Feasts', 'fa-calendar-days', 'feasts'],
             ['Prayer', 'fa-hands-praying', 'prayer_request'],
             ['Give', 'fa-hand-holding-heart', 'giving'],
             ['Store', 'fa-bag-shopping', 'items'],

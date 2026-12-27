@@ -25,3 +25,4 @@ donations.json
 
 # FUSE / mount temp artifacts
 .fuse_hidden*
+__pycache__/

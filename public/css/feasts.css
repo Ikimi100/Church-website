@@ -1,0 +1,301 @@
+/* Messianic feast pages (feast-*.html) and the Feasts overview (feasts.html).
+   Built on the weekly study page design; these are the parts that page does not have. */
+
+/* hero: plain background when a feast has no painting yet */
+.hero-bg--plain {
+    background:
+        radial-gradient(ellipse 70% 60% at 70% 30%, rgba(212, 175, 55, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(124, 58, 237, 0.14), transparent 60%),
+        #07060a;
+}
+
+/* when the feast begins (filled in from the dates by js/feasts.js) */
+.feast-when {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    margin-top: 1.75rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 14px;
+    background: rgba(5, 5, 5, 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease-out-expo) 0.9s forwards;
+}
+.feast-when-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-gold-light);
+    font-variant-numeric: lining-nums;
+}
+.feast-when-date { font-size: 0.95rem; color: var(--color-text-secondary); }
+.feast-greeting {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease-out-expo) 1s forwards;
+}
+.feast-greeting [lang="he"] { font-size: 1.15rem; color: var(--color-gold); margin-right: 0.35rem; }
+
+.readings-also {
+    max-width: 1100px;
+    margin: 1.25rem auto 0;
+    padding: 0 4%;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+
+/* Keeping it at home */
+.feast-prep {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 18px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+}
+.feast-prep-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin: 0 0 0.75rem;
+}
+.feast-prep li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin: 0.6rem 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+.feast-prep li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.62em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    border: 2px solid var(--color-gold);
+}
+.feast-steps {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    counter-reset: step;
+}
+.feast-steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.75rem 4rem;
+}
+.feast-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.1rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-gold-light);
+    font-variant-numeric: lining-nums;
+}
+.feast-steps li::after {
+    content: '';
+    position: absolute;
+    left: 1.3rem;
+    top: 2.75rem;
+    bottom: 0.4rem;
+    width: 1px;
+    background: linear-gradient(rgba(212, 175, 55, 0.35), transparent);
+}
+.feast-steps li:last-child::after { display: none; }
+.feast-steps h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-text);
+    margin: 0.35rem 0 0.35rem;
+}
+.feast-steps p { margin: 0 !important; font-size: 1.05rem !important; line-height: 1.75 !important; }
+
+/* Blessings */
+.blessing {
+    margin: 0 0 1.25rem;
+    padding: 1.6rem 1.75rem 1.5rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), rgba(124, 58, 237, 0.04));
+    border: 1px solid rgba(212, 175, 55, 0.18);
+}
+.blessing-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    margin: 0 0 0.9rem;
+}
+.blessing-he {
+    font-family: 'SBL Hebrew', 'Taamey Frank CLM', 'Frank Ruehl CLM', 'David', 'Times New Roman', serif;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    text-align: right;
+    margin: 0 0 0.75rem;
+}
+.blessing-tr { font-style: italic; color: var(--color-text-secondary); margin: 0 0 0.4rem; line-height: 1.65; }
+.blessing-en { color: var(--color-text-secondary); margin: 0; line-height: 1.65; }
+
+/* Coming dates */
+.feast-dates { list-style: none; margin: 0; padding: 0; }
+.feast-dates li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+.feast-dates li[hidden] { display: none; }
+.feast-dates li:first-child { border-top: 1px solid var(--glass-border); }
+.feast-date-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    color: var(--color-text);
+    font-variant-numeric: lining-nums;
+}
+.feast-date-sub { grid-column: 1; font-size: 0.92rem; color: var(--color-text-muted); }
+.feast-date-status {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--glass-border);
+    white-space: nowrap;
+}
+.feast-date-status:empty { display: none; }
+.feast-dates li.is-next .feast-date-status { color: #120f08; background: var(--color-gold); border-color: var(--color-gold); }
+.feast-dates-note { margin-top: 1.25rem !important; font-size: 0.95rem !important; color: var(--color-text-muted) !important; }
+
+/* second CTA button */
+.cta-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.cta-button--ghost { background: transparent !important; color: var(--color-gold) !important; border: 1px solid rgba(212, 175, 55, 0.5) !important; box-shadow: none !important; }
+
+/* ------------------------------------------------------------------ overview page */
+.feast-next {
+    max-width: 1100px;
+    margin: -60px auto 0;
+    padding: 0 4%;
+    position: relative;
+    z-index: 5;
+}
+.feast-next-inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--glass-border);
+    border: 1px solid var(--glass-border);
+}
+.feast-next a {
+    display: block;
+    padding: 1.6rem 1.75rem;
+    background: rgba(10, 10, 10, 0.92);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.3s;
+}
+.feast-next a:hover, .feast-next a:focus-visible { background: rgba(212, 175, 55, 0.08); }
+.feast-next a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
+.feast-next-label { font-size: 0.8rem; font-weight: 600; color: var(--color-gold); margin: 0 0 0.5rem; }
+.feast-next-name { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.1; color: var(--color-text); margin: 0 0 0.4rem; }
+.feast-next-when { font-size: 0.92rem; color: var(--color-text-secondary); margin: 0; }
+.feast-next a:first-child .feast-next-name { color: var(--color-gold-light); }
+
+.feast-season { margin: 3.5rem 0 1.25rem; }
+.feast-season:first-of-type { margin-top: 0; }
+.feast-season h3 { font-size: 2rem; color: var(--color-text); margin: 0 0 0.25rem; }
+.feast-season p { font-size: 1rem !important; margin: 0 !important; color: var(--color-text-muted) !important; }
+.feast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.feast-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.6rem 1.4rem;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s, transform 0.3s var(--ease-out-expo);
+}
+.feast-card:hover { border-color: rgba(212, 175, 55, 0.45); transform: translateY(-3px); }
+.feast-card:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.feast-card-he {
+    font-family: 'SBL Hebrew', 'Frank Ruehl CLM', 'David', 'Times New Roman', serif;
+    font-size: 1.5rem;
+    color: var(--color-gold);
+    direction: rtl;
+    text-align: left;
+    margin: 0 0 0.3rem;
+}
+.feast-card h4 { font-size: 1.75rem; line-height: 1.1; color: var(--color-text); margin: 0 0 0.25rem; }
+.feast-card-tr { font-size: 0.9rem; color: var(--color-text-muted); margin: 0 0 0.85rem; }
+.feast-card-blurb { font-size: 1rem; line-height: 1.65; color: var(--color-text-secondary); margin: 0 0 1.1rem; flex: 1; }
+.feast-card-when { font-size: 0.88rem; font-weight: 600; color: var(--color-gold-light); margin: 0; }
+.feast-card-when span { display: block; }
+.section-body .feast-card-when .js-date { font-weight: 400; color: var(--color-text-secondary); }
+
+@media (max-width: 1024px) {
+    .feast-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .feast-when { margin-top: 1.25rem; }
+    .feast-when-left { font-size: 1.35rem; }
+    .feast-next { margin-top: -40px; }
+    .feast-next-inner { grid-template-columns: 1fr; }
+    .feast-steps li { padding-left: 3.4rem; }
+    .blessing { padding: 1.3rem 1.2rem; }
+    .blessing-he { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .feast-when, .feast-greeting { animation: none; opacity: 1; }
+    .feast-card { transition: none; }
+}
+
+/* Hero: same painting treatment as the weekly studies, and room under the fixed header
+   (the feast hero carries a countdown and greeting, so it runs taller) */
+body[data-page^="feast"] .study-hero { isolation: isolate; padding-top: calc(var(--mmh-h, 84px) + 2.5rem); }
+body[data-page^="feast"] .study-hero .hero-image { opacity: 1; filter: brightness(0.6) saturate(0.95); }
+body[data-page^="feast"] .study-hero .hero-title { filter: drop-shadow(0 2px 18px rgba(5, 4, 3, 0.6)); }
+body[data-page^="feast"] .study-hero .hero-hebrew { font-size: clamp(3.5rem, 9vw, 7.5rem); }
+body[data-page^="feast"] .study-hero .mm-art-credit { bottom: 76px; }
+@media (max-width: 767px) {
+    body[data-page^="feast"] .study-hero { padding-top: calc(var(--mmh-h, 56px) + 2.75rem); }
+    body[data-page^="feast"] .study-hero .mm-art-credit {
+        top: calc(var(--mmh-h, 56px) + 8px); bottom: auto; left: auto; right: var(--mm-g, 20px);
+        max-width: 80%; text-align: right; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+}
+
+/* the study body sets large, airy paragraphs; cards and the strip need tighter text */
+.section-body .feast-card p { margin-bottom: 0; }
+.section-body .feast-card .feast-card-he { margin-bottom: 0.6rem; }
+.section-body .feast-card .feast-card-tr { font-size: 0.9rem; line-height: 1.45; margin-bottom: 0.85rem; }
+.section-body .feast-card .feast-card-blurb { font-size: 1rem; line-height: 1.6; margin-bottom: 1.1rem; }
+.section-body .feast-card .feast-card-when { font-size: 0.9rem; line-height: 1.5; }

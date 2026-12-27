@@ -70,6 +70,14 @@ Spam protection: each form has a hidden trap field, and a connection can send on
 - Scripture quote blocks are word for word: the Tanakh from the JPS TANAKH translation as printed in *The Jewish Study Bible* (used under Creative Commons BY-NC 4.0, credited on each page), and the New Testament from the World Messianic Bible (public domain).
 - If you edit a quote, copy it exactly from one of those two translations, so the note stays true.
 
+## Feasts (`/feasts` and `/feast-<name>`)
+- Ten pages: Passover, Unleavened Bread, Firstfruits, Shavuot, Trumpets, Atonement, Tabernacles, the Eighth Day (Shemini Atzeret · Simchat Torah), Hanukkah and Purim, plus the overview `/feasts` (in the menu as **Feasts**, and in the footer).
+- The words live in `tools/content/feasts.py`: readings, "The appointed time", "Messiah in the feast", "Keeping it at home", the blessings and the hero painting. Scripture quotes give a book, chapter and verses; the words are copied from the site Bible when the pages are built, so they always match it.
+- Build: `pip install pyluach --break-system-packages`, then `python3 tools/gen_feasts.py`, then `python3 tools/mm_apply.py`. The dates are worked out from the Hebrew calendar for the years in `YEARS` at the top of `tools/gen_feasts.py` (now 5787–5791, which runs to spring 2031). Add a year there and rebuild every year or two.
+- In the browser, `js/feasts.js` keeps "In N days" and the next date up to date by itself, hides dates that have passed, and orders the "coming up" strip on `/feasts`. Sundown is taken as 6:30 pm.
+- Firstfruits follows the traditional date (16 Nisan); the page says some keep it on the Sunday after Passover instead.
+- The home page calendar cards (`calendarEvents` in `script.js`) each have a `page` that links to the feast's page ("About this feast"). When you add next year's dates there, keep the `page`.
+
 ## Home hero image
 
 - The painting is *Jerusalem from the Mount of Olives* by Frederic Edwin Church (1870). It's public domain, from Wikimedia Commons (Google Art Project scan).

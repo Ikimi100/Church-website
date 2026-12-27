@@ -550,14 +550,17 @@ if (torahPhoneQuery.addEventListener) {
 // ==================== CALENDAR ====================
 const calendarEvents = [
     // 2026–27 biblical feasts. Dates are the first full day (each feast begins at sundown the evening before).
-    {id:1,name:"Feast of Dedication",hebrewName:"Hanukkah",date:"2026-12-05",end:"2026-12-12",month:"DEC",day:"05-12",year:"2026",description:"Eight days remembering the rededication of the Temple and the light that would not go out — the feast Yeshua kept in Jerusalem.",scripture:"John 10:22-23"},
-    {id:2,name:"Feast of Lots",hebrewName:"Purim",date:"2027-03-23",month:"MAR",day:"23",year:"2027",description:"Celebrating God's hidden hand in delivering His people through the courage of Queen Esther.",scripture:"Esther 9:20-28"},
-    {id:3,name:"Passover",hebrewName:"Pesach",date:"2027-04-21",month:"APR",day:"21",year:"2027",description:"Commemorating the liberation of the Israelites from Egypt. A feast of redemption and new beginnings.",scripture:"Exodus 12:1-28"},
-    {id:4,name:"Feast of Unleavened Bread",hebrewName:"Chag HaMatzot",date:"2027-04-22",end:"2027-04-28",month:"APR",day:"22-28",year:"2027",description:"Seven days of eating unleavened bread, symbolizing purity and separation from sin.",scripture:"Leviticus 23:6-8"},
-    {id:5,name:"Pentecost",hebrewName:"Shavuot",date:"2027-06-11",month:"JUN",day:"11",year:"2027",description:"The giving of the Torah and the outpouring of the Holy Spirit upon the believers.",scripture:"Acts 2:1-4"},
-    {id:6,name:"Feast of Trumpets",hebrewName:"Rosh Hashanah",date:"2027-10-02",month:"OCT",day:"02",year:"2027",description:"The blowing of the shofar announces the new year and calls the people to repentance.",scripture:"Leviticus 23:23-25"},
-    {id:7,name:"Day of Atonement",hebrewName:"Yom Kippur",date:"2027-10-11",month:"OCT",day:"11",year:"2027",description:"The holiest day of the year. A time of fasting, prayer, and seeking forgiveness.",scripture:"Leviticus 23:26-32"},
-    {id:8,name:"Feast of Tabernacles",hebrewName:"Sukkot",date:"2027-10-16",end:"2027-10-22",month:"OCT",day:"16-22",year:"2027",description:"Dwelling in temporary shelters to remember God's provision in the wilderness.",scripture:"Leviticus 23:33-43"}
+    {id:1,page:"hanukkah",name:"Feast of Dedication",hebrewName:"Hanukkah",date:"2026-12-05",end:"2026-12-12",month:"DEC",day:"05-12",year:"2026",description:"Eight days remembering the rededication of the Temple and the light that would not go out — the feast Yeshua kept in Jerusalem.",scripture:"John 10:22-23"},
+    {id:2,page:"purim",name:"Feast of Lots",hebrewName:"Purim",date:"2027-03-23",month:"MAR",day:"23",year:"2027",description:"Celebrating God's hidden hand in delivering His people through the courage of Queen Esther.",scripture:"Esther 9:20-28"},
+    {id:3,page:"passover",name:"Passover",hebrewName:"Pesach",date:"2027-04-21",month:"APR",day:"21",year:"2027",description:"Commemorating the liberation of the Israelites from Egypt. A feast of redemption and new beginnings.",scripture:"Exodus 12:1-28"},
+    {id:4,page:"unleavened-bread",name:"Feast of Unleavened Bread",hebrewName:"Chag HaMatzot",date:"2027-04-22",end:"2027-04-28",month:"APR",day:"22-28",year:"2027",description:"Seven days of eating unleavened bread, symbolizing purity and separation from sin.",scripture:"Leviticus 23:6-8"},
+    {id:9,page:"firstfruits",name:"Firstfruits",hebrewName:"Reishit Katzir",date:"2027-04-23",month:"APR",day:"23",year:"2027",description:"The first sheaf of the barley harvest is lifted before God, and the fifty-day count to Shavuot begins. Messiah rose as the firstfruits from the dead.",scripture:"1 Corinthians 15:20"},
+    {id:5,page:"shavuot",name:"Pentecost",hebrewName:"Shavuot",date:"2027-06-11",month:"JUN",day:"11",year:"2027",description:"The giving of the Torah and the outpouring of the Holy Spirit upon the believers.",scripture:"Acts 2:1-4"},
+    {id:6,page:"trumpets",name:"Feast of Trumpets",hebrewName:"Rosh Hashanah",date:"2027-10-02",month:"OCT",day:"02",year:"2027",description:"The blowing of the shofar announces the new year and calls the people to repentance.",scripture:"Leviticus 23:23-25"},
+    {id:7,page:"atonement",name:"Day of Atonement",hebrewName:"Yom Kippur",date:"2027-10-11",month:"OCT",day:"11",year:"2027",description:"The holiest day of the year. A time of fasting, prayer, and seeking forgiveness.",scripture:"Leviticus 23:26-32"},
+    {id:8,page:"tabernacles",name:"Feast of Tabernacles",hebrewName:"Sukkot",date:"2027-10-16",end:"2027-10-22",month:"OCT",day:"16-22",year:"2027",description:"Dwelling in temporary shelters to remember God's provision in the wilderness.",scripture:"Leviticus 23:33-43"},
+    {id:10,page:"shemini-atzeret",name:"The Eighth Day",hebrewName:"Shemini Atzeret · Simchat Torah",date:"2027-10-23",end:"2027-10-24",month:"OCT",day:"23-24",year:"2027",description:"One more day with God after Sukkot, and the joy of finishing the Torah and beginning it again with \u201cIn the beginning.\u201d",scripture:"John 1:1"},
+    {id:11,page:"hanukkah",name:"Feast of Dedication",hebrewName:"Hanukkah",date:"2027-12-25",end:"2028-01-01",month:"DEC",day:"25-01",year:"2027",description:"Eight nights of light remembering the Temple rededicated, the feast at which Yeshua walked in Solomon\u2019s porch.",scripture:"John 10:22-23"}
 ];
 
 // Upcoming / status are worked out from today's date, so the calendar never goes stale mid-year.
@@ -606,6 +609,7 @@ function renderCalendar(filter) {
             <h3>${event.name}</h3>
             <p class="calendar-description">${event.description}</p>
             <div class="calendar-scripture"><i class="fas fa-book-open"></i><span>${event.scripture}</span></div>
+            ${event.page ? `<a class="calendar-link" href="feast-${event.page}">About this feast</a>` : ''}
         `;
         grid.appendChild(card);
     });

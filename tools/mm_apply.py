@@ -9,7 +9,7 @@ just refreshes them from the templates below.
 import re, glob, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
-VER = '202612071'
+VER = '202612271'
 BRAND = 'Messianic Realities'
 SKIP = {'admin.html'}
 # Change this when the new domain is connected, then run the script again.
@@ -60,7 +60,7 @@ HEADER = '''<header class="mmh" id="mmHeader">
             <a href="holy_ghost_assembly">Assembly</a>
             <a href="/#torah">Torah</a>
             <a href="bible">Bible</a>
-            <a href="/#calendar">Events</a>
+            <a href="feasts">Feasts</a>
             <a href="items">Store</a>
         </nav>
         <div class="mmh-actions">
@@ -95,7 +95,7 @@ FOOTER = '''<footer class="mmf" id="contact">
                     <li><a href="watch">Watch &amp; sermons</a></li>
                     <li><a href="/#torah">Weekly Torah</a></li>
                     <li><a href="bible">The Bible</a></li>
-                    <li><a href="/#calendar">Feasts &amp; events</a></li>
+                    <li><a href="feasts">The feasts</a></li>
                 </ul>
             </div>
             <div>
