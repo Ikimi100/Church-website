@@ -421,16 +421,26 @@ function parseTorahDate(str) {
     return isNaN(d) ? null : d;
 }
 
-// Index of the current/most-recent portion (latest date that is today or earlier).
+// The week (Sunday to Saturday) is named after the portion read on the coming Shabbat,
+// as in the synagogue calendar and at First Fruits of Zion. On Shabbat itself it is that
+// day's portion; from Sunday it moves on to the next one.
 function getCurrentTorahIndex() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    let idx = 0;
     for (let i = 0; i < torahPortions.length; i++) {
         const d = parseTorahDate(torahPortions[i].date);
-        if (d && d <= today) idx = i;
+        if (d && d >= today) return i;
     }
-    return idx;
+    return torahPortions.length - 1;
+}
+
+// In a festival week (Pesach, Shavuot, Sukkot) the coming Shabbat has its own reading, so the
+// next regular portion is more than six days away: call it the next reading, not this week's.
+function torahIsThisWeek(index) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const d = parseTorahDate(torahPortions[index].date);
+    return !!d && d >= today && (d - today) / 86400000 <= 6;
 }
 
 // Weekly study pages that actually exist in the project.
@@ -466,7 +476,7 @@ function torahCardHTML(portion, index, isCurrent) {
         : `<span class="torah-study-link soon">Study guide coming soon</span>`;
     return `
         <div class="torah-card${isCurrent ? ' current' : ''}">
-            ${isCurrent ? '<div class="torah-current-badge">This Week</div>' : ''}
+            ${isCurrent ? `<div class="torah-current-badge">${torahIsThisWeek(index) ? 'This Week' : 'Next reading'}</div>` : ''}
             <div class="torah-week-badge"><i class="fas fa-scroll"></i> Week ${index + 1} of ${torahPortions.length}</div>
             <div class="torah-hebrew-name">${portion.hebrew}</div>
             <h3>${portion.week}</h3>
@@ -503,7 +513,7 @@ function renderTorah() {
             );
         if (resetBtn) resetBtn.style.display = 'inline-flex';
     } else {
-        // Default: current/most-recent reading plus the upcoming ones.
+        // Default: this week's reading plus the ones after it.
         const visible = getTorahVisibleCount();
         let start = currentIdx;
         if (start + visible > torahPortions.length) {
