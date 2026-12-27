@@ -456,8 +456,8 @@ FEASTS = [
  'blurb': 'Esther’s courage and God’s hidden hand saved the Jewish people. A day of joy and gifts to the poor.',
  'hebdate': '14 Adar (Adar II in a leap year)', 'calc': {'month': 'adar', 'day': 14, 'days': 1},
  'greeting': ('פּוּרִים שָׂמֵחַ', 'Purim sameach', 'A joyful Purim'),
- 'img': None,
- 'credit': '',
+ 'img': ('feast-purim', 1600, 1118, True, 'Mordecai in royal robes on the king’s horse, led through the city by Haman'),
+ 'credit': 'Pieter Lastman, <i>The Triumph of Mordecai</i>, 1624',
  'readings': [('Torah', 'fa-book', 'Exodus 17:8-16'), ('Megillah', 'fa-scroll', 'Esther 1:1 – 10:3'), ('Gospel', 'fa-cross', 'Romans 11:25-32')],
  'meaning': [
   ('p', '<strong>Purim celebrates a rescue that happened in Persia, far from the Promised Land.</strong> Haman, the king’s chief minister, cast lots, purim, to pick a day to destroy every Jew in the empire. The king signed the decree. Mordecai, a Jew at the palace gate, sent word to his young cousin Esther, who had become queen without telling anyone who her people were.'),

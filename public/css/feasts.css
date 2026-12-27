@@ -299,3 +299,8 @@ body[data-page^="feast"] .study-hero .mm-art-credit { bottom: 76px; }
 .section-body .feast-card .feast-card-tr { font-size: 0.9rem; line-height: 1.45; margin-bottom: 0.85rem; }
 .section-body .feast-card .feast-card-blurb { font-size: 1rem; line-height: 1.6; margin-bottom: 1.1rem; }
 .section-body .feast-card .feast-card-when { font-size: 0.9rem; line-height: 1.5; }
+body[data-page^="feast"] .study-hero .meta-badge { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 767px) {
+    /* a long Hebrew date drops under the badge instead of squeezing into a narrow column */
+    body[data-page^="feast"] .study-hero .hero-meta { flex-wrap: wrap; row-gap: 0.75rem; }
+}

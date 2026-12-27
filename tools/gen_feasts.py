@@ -26,7 +26,7 @@ from feasts import FEASTS  # noqa: E402
 
 YEARS = range(5787, 5792)          # Hebrew years to compute (5787 = 2026–27)
 TODAY = dt.date.today()
-VER = '202612272'
+VER = '202612274'
 SUNDOWN, NIGHTFALL = '18:30', '19:30'
 MONTHS = {1: 'Nisan', 2: 'Iyar', 3: 'Sivan', 4: 'Tammuz', 5: 'Av', 6: 'Elul', 7: 'Tishrei', 8: 'Cheshvan',
           9: 'Kislev', 10: 'Tevet', 11: 'Shevat', 12: 'Adar', 13: 'Adar II'}
